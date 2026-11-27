@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <!-- ARQUI Sprints placeholder: a stack of three branded boxes, isometric, bone and clay -->
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="75%">
+      <stop offset="0" stop-color="#F6F3EC"/>
+      <stop offset=".6" stop-color="#E7E1D5"/>
+      <stop offset="1" stop-color="#CFC6B6"/>
+    </radialGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FBF9F4"/><stop offset="1" stop-color="#ECE6DA"/>
+    </linearGradient>
+    <linearGradient id="left" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E9E2D4"/><stop offset="1" stop-color="#D9D0BF"/>
+    </linearGradient>
+    <linearGradient id="right" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#CFC5B2"/><stop offset="1" stop-color="#B9AE99"/>
+    </linearGradient>
+    <linearGradient id="clayL" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#B9583A"/><stop offset="1" stop-color="#9C4228"/>
+    </linearGradient>
+    <linearGradient id="clayR" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8E3B22"/><stop offset="1" stop-color="#6F2C18"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="22"/></filter>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <!-- soft floor shadow -->
+  <ellipse cx="410" cy="712" rx="230" ry="44" fill="#6b5f4c" opacity=".35" filter="url(#soft)"/>
+
+  <!-- box helper geometry: a = 170, b = 98, h = 92; faces drawn bottom box first -->
+  <!-- BOTTOM box (y = 438), clay lid band on the lower half -->
+  <g>
+    <polygon points="230,536 400,634 400,726 230,628" fill="url(#left)"/>
+    <polygon points="400,634 570,536 570,628 400,726" fill="url(#right)"/>
+    <polygon points="230,592 400,690 400,726 230,628" fill="url(#clayL)"/>
+    <polygon points="400,690 570,592 570,628 400,726" fill="url(#clayR)"/>
+    <polygon points="400,438 570,536 400,634 230,536" fill="url(#top)"/>
+  </g>
+  <!-- MIDDLE box (y = 346) -->
+  <g>
+    <polygon points="230,444 400,542 400,634 230,536" fill="url(#left)"/>
+    <polygon points="400,542 570,444 570,536 400,634" fill="url(#right)"/>
+    <polygon points="230,500 400,598 400,634 230,536" fill="url(#clayL)"/>
+    <polygon points="400,598 570,500 570,536 400,634" fill="url(#clayR)"/>
+    <polygon points="400,346 570,444 400,542 230,444" fill="url(#top)"/>
+    <line x1="400" y1="634" x2="230" y2="536" stroke="#000" stroke-opacity=".12"/>
+  </g>
+  <!-- TOP box: slightly offset, taller, all bone, with the name on its face -->
+  <g transform="translate(14 -6)">
+    <polygon points="230,330 400,428 400,540 230,442" fill="url(#left)"/>
+    <polygon points="400,428 570,330 570,442 400,540" fill="url(#right)"/>
+    <polygon points="400,232 570,330 400,428 230,330" fill="url(#top)"/>
+    <line x1="400" y1="428" x2="400" y2="540" stroke="#fff" stroke-opacity=".5"/>
+    <!-- label set on the left face (skewed to the face's slope) -->
+    <g transform="matrix(1 0.5765 0 1 230 330)">
+      <text x="30" y="58" font-family="Didot, 'Bodoni 72', Georgia, serif" font-size="22" letter-spacing="4" fill="#3a332a">ARQUI</text>
+      <rect x="30" y="70" width="30" height="1.5" fill="#3a332a" opacity=".6"/>
+      <text x="30" y="88" font-family="Menlo, monospace" font-size="8" letter-spacing="2" fill="#3a332a" opacity=".7">SPRINT 01</text>
+    </g>
+  </g>
+  <!-- light falling from the left -->
+  <rect width="800" height="800" fill="url(#bg)" opacity="0"/>
+</svg>

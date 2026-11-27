@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 1000" width="768" height="1000">
+  <!-- ARQUI Experiments · fictional brand · STOA ATELIER (architecture). Stone, shadow and a colonnade of arches. -->
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E2DDD4"/><stop offset="1" stop-color="#C9C2B6"/>
+    </linearGradient>
+    <linearGradient id="void" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3A3833"/><stop offset=".7" stop-color="#23221F"/><stop offset="1" stop-color="#181715"/>
+    </linearGradient>
+    <linearGradient id="light" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F3E9D6" stop-opacity=".0"/><stop offset=".5" stop-color="#F3E9D6" stop-opacity=".55"/><stop offset="1" stop-color="#F3E9D6" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="arches">
+      <path d="M94 760 V420 a55 55 0 0 1 110 0 V760 Z M234 760 V420 a55 55 0 0 1 110 0 V760 Z M374 760 V420 a55 55 0 0 1 110 0 V760 Z M514 760 V420 a55 55 0 0 1 110 0 V760 Z"/>
+    </clipPath>
+  </defs>
+  <rect width="768" height="1000" fill="url(#wall)"/>
+
+  <!-- wordmark -->
+  <text x="384" y="176" text-anchor="middle" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="96" font-weight="300" letter-spacing="34" fill="#23221F">STOA</text>
+  <text x="384" y="214" text-anchor="middle" font-family="Menlo, monospace" font-size="12" letter-spacing="6" fill="#23221F" opacity=".75">ATELIER D'ARCHITECTURE</text>
+  <rect x="94" y="262" width="530" height="1" fill="#23221F" opacity=".3"/>
+
+  <!-- arcade: four arches cut into the stone, light falling diagonally through them -->
+  <g clip-path="url(#arches)">
+    <rect x="80" y="360" width="560" height="420" fill="url(#void)"/>
+    <path d="M60 420 L380 760 L520 760 L200 420 Z" fill="url(#light)"/>
+    <path d="M330 420 L650 760 L700 760 L380 420 Z" fill="url(#light)" opacity=".7"/>
+  </g>
+  <!-- floor and the arches' shadows on it -->
+  <rect x="0" y="760" width="768" height="240" fill="#BDB5A8"/>
+  <g fill="#8E8678" opacity=".55">
+    <path d="M94 760 h110 l70 70 h-110 z"/><path d="M234 760 h110 l70 70 h-110 z"/><path d="M374 760 h110 l70 70 h-110 z"/><path d="M514 760 h110 l70 70 h-110 z"/>
+  </g>
+  <rect x="0" y="760" width="768" height="2" fill="#fff" opacity=".4"/>
+
+  <!-- caption -->
+  <g font-family="Menlo, monospace" font-size="12" letter-spacing="3" fill="#23221F">
+    <text x="94" y="900">PROJECT 07</text>
+    <text x="94" y="922" opacity=".7">COURTYARD HOUSE</text>
+    <text x="624" y="900" text-anchor="end">1 : 50</text>
+    <text x="624" y="922" text-anchor="end" opacity=".7">SECTION A—A</text>
+  </g>
+</svg>

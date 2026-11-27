@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <!-- ARQUI Intelligence placeholder: dark faceted glass with lime light running through it -->
+  <defs>
+    <radialGradient id="bg" cx="45%" cy="55%" r="80%">
+      <stop offset="0" stop-color="#121a12"/><stop offset=".6" stop-color="#060806"/><stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b332d" stop-opacity=".6"/><stop offset="1" stop-color="#050605" stop-opacity=".72"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a4439" stop-opacity=".55"/><stop offset=".6" stop-color="#0c0f0c" stop-opacity=".7"/><stop offset="1" stop-color="#1c241a" stop-opacity=".6"/>
+    </linearGradient>
+    <linearGradient id="g3" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#0a0d09" stop-opacity=".72"/><stop offset="1" stop-color="#47513f" stop-opacity=".5"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#D9FF65"/><stop offset=".45" stop-color="#D9FF65" stop-opacity=".15"/><stop offset="1" stop-color="#ffffff" stop-opacity=".25"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="16" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="haze" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="40"/></filter>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#bg)"/>
+
+  <!-- lime light behind the glass -->
+  <g filter="url(#haze)" opacity=".55">
+    <path d="M-80 760 L860 150" stroke="#C8F03A" stroke-width="90"/>
+  </g>
+  <g filter="url(#glow)" stroke-linecap="round">
+    <path d="M-60 730 L860 170" stroke="#D9FF65" stroke-width="16"/>
+    <path d="M60 880 L880 400" stroke="#D9FF65" stroke-width="7" opacity=".9"/>
+    <path d="M-40 420 L520 -40" stroke="#D9FF65" stroke-width="4" opacity=".7"/>
+  </g>
+
+  <!-- glass shards: one shared set of corner points so the facets tile the frame -->
+  <g stroke="url(#edge)" stroke-width="2" stroke-linejoin="round">
+    <polygon points="0,0 260,0 210,180 0,230" fill="url(#g1)"/>
+    <polygon points="260,0 520,0 470,250 210,180" fill="url(#g2)"/>
+    <polygon points="520,0 800,0 800,260 650,140" fill="url(#g3)"/>
+    <polygon points="520,0 650,140 470,250" fill="url(#g1)"/>
+    <polygon points="650,140 800,260 800,560 560,500 470,250" fill="url(#g2)"/>
+    <polygon points="210,180 470,250 560,500 300,430" fill="url(#g3)"/>
+    <polygon points="0,230 210,180 300,430 0,520" fill="url(#g2)"/>
+    <polygon points="0,520 300,430 180,640 0,800" fill="url(#g1)"/>
+    <polygon points="300,430 560,500 420,700 180,640" fill="url(#g1)"/>
+    <polygon points="180,640 420,700 300,800 0,800" fill="url(#g3)"/>
+    <polygon points="420,700 560,500 680,720 560,800 300,800" fill="url(#g2)"/>
+    <polygon points="560,500 800,560 800,800 680,720" fill="url(#g3)"/>
+    <polygon points="680,720 800,800 560,800" fill="url(#g1)"/>
+  </g>
+
+  <!-- the light bends as it passes through: a shifted streak on top of the glass -->
+  <g filter="url(#glow)" opacity=".75" stroke-linecap="round">
+    <path d="M-60 760 L300 520 L330 495 L860 200" stroke="#D9FF65" stroke-width="10" fill="none"/>
+  </g>
+
+  <!-- bright lime edges where the light catches the glass -->
+  <g stroke="#E6FF8A" stroke-linecap="round" filter="url(#glow)">
+    <path d="M0 520 L300 430" stroke-width="3"/>
+    <path d="M300 430 L560 500" stroke-width="2" opacity=".8"/>
+    <path d="M470 250 L650 140" stroke-width="2.5"/>
+    <path d="M180 640 L420 700" stroke-width="2" opacity=".7"/>
+  </g>
+  <!-- white specular glints -->
+  <g fill="#fff">
+    <circle cx="300" cy="430" r="3"/><circle cx="470" cy="250" r="2.5"/><circle cx="560" cy="500" r="2"/>
+  </g>
+</svg>

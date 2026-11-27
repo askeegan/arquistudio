@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 1000" width="768" height="1000">
+  <!-- ARQUI Experiments · fictional brand · TUTTI (gelato). Cobalt, tangerine, pink, butter and mint; bold and glossy. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2F4BFF"/><stop offset="1" stop-color="#1D33D6"/>
+    </linearGradient>
+    <radialGradient id="pink" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#FFC2D8"/><stop offset="1" stop-color="#FF7FAE"/></radialGradient>
+    <radialGradient id="mango" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#FFB27E"/><stop offset="1" stop-color="#FF6A2B"/></radialGradient>
+    <radialGradient id="mint" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#C9F7E3"/><stop offset="1" stop-color="#6FD9AE"/></radialGradient>
+    <linearGradient id="cup" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFD84D"/><stop offset=".5" stop-color="#FFEFA0"/><stop offset="1" stop-color="#F2C21E"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  </defs>
+  <rect width="768" height="1000" fill="url(#bg)"/>
+
+  <!-- chunky wordmark -->
+  <text x="384" y="208" text-anchor="middle" font-family="Futura, 'Avenir Next', 'Arial Black', sans-serif" font-size="176" font-weight="900" letter-spacing="-4" fill="#FFE38A">TUTTI</text>
+  <text x="384" y="252" text-anchor="middle" font-family="Didot, 'Bodoni 72', serif" font-style="italic" font-size="30" fill="#FFC2D8">gelato di stagione</text>
+
+  <!-- shadow -->
+  <ellipse cx="392" cy="852" rx="150" ry="18" fill="#0b1680" opacity=".6" filter="url(#soft)"/>
+  <!-- three scoops -->
+  <circle cx="316" cy="560" r="96" fill="url(#mint)"/>
+  <circle cx="460" cy="566" r="96" fill="url(#mango)"/>
+  <circle cx="388" cy="452" r="104" fill="url(#pink)"/>
+  <!-- drips -->
+  <path d="M248 612 q8 40 22 6 M520 622 q10 46 24 4" fill="none" stroke="#FF8FB8" stroke-width="0"/>
+  <!-- sprinkles -->
+  <g stroke-linecap="round" stroke-width="7">
+    <path d="M352 404 l16 -10" stroke="#FFE38A"/><path d="M412 420 l18 8" stroke="#2F4BFF"/><path d="M380 470 l4 18" stroke="#FFFFFF"/>
+    <path d="M430 480 l14 -12" stroke="#6FD9AE"/><path d="M340 470 l-14 -8" stroke="#FF6A2B"/><path d="M398 380 l-6 -14" stroke="#2F4BFF"/>
+  </g>
+  <!-- cup -->
+  <path d="M232 600 h312 l-40 250 h-232 z" fill="url(#cup)"/>
+  <rect x="222" y="590" width="332" height="30" rx="10" fill="#FFE38A"/>
+  <text x="388" y="740" text-anchor="middle" font-family="Futura, 'Avenir Next', 'Arial Black', sans-serif" font-size="46" font-weight="900" fill="#2F4BFF">TUTTI</text>
+  <text x="388" y="774" text-anchor="middle" font-family="Menlo, monospace" font-size="11" letter-spacing="4" fill="#2F4BFF">PISTACHIO · MANGO · ROSE</text>
+
+  <!-- footer line -->
+  <g font-family="Menlo, monospace" font-size="12" letter-spacing="3" fill="#FFE38A">
+    <text x="48" y="950">Nº 03</text>
+    <text x="720" y="950" text-anchor="end">SUMMER EDITION</text>
+  </g>
+</svg>

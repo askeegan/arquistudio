@@ -3,115 +3,596 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ARQUISTUDIO — Something new is taking shape</title>
-  <meta name="description" content="Building brand architectures & digital futures. Strategy. Design. Commerce. Growth. Bali based. Worldwide. Coming soon.">
-  <meta name="theme-color" content="#F3F0E8">
-  <meta property="og:title" content="ARQUISTUDIO — Something new is taking shape">
-  <meta property="og:description" content="Building brand architectures & digital futures. Coming soon.">
-  <meta property="og:url" content="https://arquistudio.co">
+  <title>ARQUI STUDIO — We arquitect brands</title>
+  <meta name="description" content="ARQUI is a branding, growth &amp; intelligence agency: brand identity, websites, AI systems and growth. Based in Bali, working worldwide.">
+  <meta name="theme-color" content="#E9E9E6">
+  <link rel="canonical" href="https://arquistudio.co/">
   <meta property="og:type" content="website">
-  <link rel="icon" type="image/jpeg" href="assets/favicon.jpg">
-  <link rel="canonical" href="https://arquistudio.co">
-
+  <meta property="og:url" content="https://arquistudio.co/">
+  <meta property="og:title" content="ARQUI STUDIO — We arquitect brands">
+  <meta property="og:description" content="Branding, growth &amp; intelligence agency. Brand identity, websites, AI systems and growth.">
+  <meta property="og:image" content="https://arquistudio.co/assets/img/instagram/arqui-notebook.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-a-32.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/favicon-a.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Space+Mono&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script>document.documentElement.classList.add('js');</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&family=Baskervville:ital,wght@0,400;1,400&family=Space+Mono&family=Montserrat:wght@300;500;800&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/open-sauce-sans-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="v3.css">
+  <script>document.documentElement.classList.add('js', 'is-loading');</script>
+  <!-- three.js for the 3D "a" in the hero, loaded as modules from the CDN (version pinned) -->
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+  <script type="module" src="v3-a3d.js"></script>
 </head>
 <body>
-  <div class="page">
+  <a class="skip" href="#main">Skip to content</a>
 
-    <div class="bg" aria-hidden="true">
-      <video class="bg-video" autoplay muted loop playsinline preload="auto" poster="assets/bg-poster.jpg">
-        <source src="assets/bg-loop.mp4" type="video/mp4">
-      </video>
-      <div class="bg-veil"></div>
-    </div>
+  <!-- LOADER: black screen, ARQUI / STUDIO in the centre, splitting apart to open the page -->
+  <div class="ld" aria-hidden="true"><span class="ld-a">ARQUI</span><span class="ld-b">STUDIO</span></div>
 
-    <header class="top">
-      <a class="brand" href="./" aria-label="ARQUISTUDIO home" data-cursor-dot>
-        <img src="assets/arqui-wordmark.png" alt="ARQUI" width="1320" height="450">
-      </a>
-      <p class="tag">Coming soon</p>
-    </header>
-
-    <main class="hero">
-      <img class="mark" src="assets/arqui-a-lime.png" alt="" width="1120" height="1200" aria-hidden="true">
-
-      <aside class="aside reveal" style="--d:1.35s" aria-label="Studio details">
-        <p class="clock">Bali <time id="clock">--:--</time> <span>UTC+8</span></p>
-        <ul class="services">
-          <li data-info="Positioning, naming and the thinking behind a brand, set out before a single pixel is drawn."><span>Strategy</span><em>Brand architecture</em></li>
-          <li data-info="Brand identity, websites and email design that share one visual language, from the logo to the last page."><span>Design</span><em>Brand &amp; web design</em></li>
-          <li data-info="Fast, fixed-price Shopify stores built to sell, with checkout, payments and shipping ready at launch."><span>Commerce</span><em>Shopify builds</em></li>
-          <li data-info="Launch plans, email marketing and paid media that put the brand in front of the right people."><span>Growth</span><em>Email &amp; paid media</em></li>
-        </ul>
-      </aside>
-
-      <p class="eyebrow reveal" style="--d:.05s">Brand architecture studio</p>
-
-      <h1 class="headline" aria-label="Something new is taking shape.">
-        <span class="line"><span class="word">Something</span> <span class="word">new</span></span>
-        <span class="line"><span class="word">is</span> <span class="word it">taking</span></span>
-        <span class="line"><span class="word hl">shape.</span></span>
-      </h1>
-
-      <p class="sub reveal" style="--d:.9s">Building brand architectures &amp; digital futures.</p>
-
-      <div class="launch-note reveal" style="--d:1.05s" id="launch-note">
-        <a class="follow" id="cta" href="mailto:anna@arquistudio.co?subject=New%20project%20enquiry" data-cursor-dot="light"><span>Start a project</span><span class="arrow" aria-hidden="true">↗</span></a>
-      </div>
-    </main>
-
-    <footer class="meta reveal" style="--d:1.2s">
-      <p>Bali based. Worldwide.</p>
-      <a href="https://instagram.com/arquistudio.co" target="_blank" rel="noopener" data-cursor-dot>Instagram ↗</a>
-      <p>© <span id="year">2026</span> ARQUISTUDIO</p>
-    </footer>
-
-    <div class="marquee" aria-hidden="true" data-cursor-scheme="dark">
-      <div class="track">
-        <span>Strategy</span><i>✦</i><span>Design</span><i>✦</i><span>Commerce</span><i>✦</i><span>Growth</span><i>✦</i>
-        <span>Strategy</span><i>✦</i><span>Design</span><i>✦</i><span>Commerce</span><i>✦</i><span>Growth</span><i>✦</i>
-        <span>Strategy</span><i>✦</i><span>Design</span><i>✦</i><span>Commerce</span><i>✦</i><span>Growth</span><i>✦</i>
-        <span>Strategy</span><i>✦</i><span>Design</span><i>✦</i><span>Commerce</span><i>✦</i><span>Growth</span><i>✦</i>
-      </div>
-    </div>
-
-  </div>
-  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
-    <div class="modal-backdrop" data-close></div>
-    <div class="modal-card">
-      <button class="modal-x" type="button" data-close aria-label="Close" data-cursor-dot>×</button>
-      <form id="enquiry" novalidate>
-        <p class="eyebrow">New project</p>
-        <h2 id="modal-title">Let&rsquo;s build <em>something.</em></h2>
-        <p class="modal-sub">Three quick details and we&rsquo;ll be in touch.</p>
-        <label class="fld"><span>Name</span><input name="name" type="text" autocomplete="name" required data-cursor-text></label>
-        <label class="fld"><span>Company</span><input name="company_name" type="text" autocomplete="organization" data-cursor-text></label>
-        <label class="fld"><span>Email</span><input name="email" type="email" inputmode="email" autocomplete="email" required data-cursor-text></label>
-        <input class="vh" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="follow send" type="submit" data-cursor-dot="light"><span>Send it</span><span class="arrow" aria-hidden="true">→</span></button>
-        <p class="note" id="enq-note" role="status" aria-live="polite"></p>
-      </form>
-    </div>
-  </div>
-  <svg class="lg-defs" width="0" height="0" aria-hidden="true" focusable="false">
-    <filter id="lg" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" x="0" y="0" width="300" height="150" color-interpolation-filters="sRGB">
-      <feImage id="lg-map" x="0" y="0" width="300" height="150" preserveAspectRatio="none" result="map"/>
-      <!-- three passes at slightly different strengths split red, green and blue along the curved edge -->
-      <feDisplacementMap id="lg-dr" in="SourceGraphic" in2="map" scale="90" xChannelSelector="R" yChannelSelector="G" result="dr"/>
-      <feColorMatrix in="dr" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/>
-      <feDisplacementMap id="lg-dg" in="SourceGraphic" in2="map" scale="96" xChannelSelector="R" yChannelSelector="G" result="dg"/>
-      <feColorMatrix in="dg" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>
-      <feDisplacementMap id="lg-db" in="SourceGraphic" in2="map" scale="102" xChannelSelector="R" yChannelSelector="G" result="db"/>
-      <feColorMatrix in="db" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>
-      <feBlend in="r" in2="g" mode="screen" result="rg"/>
-      <feBlend in="rg" in2="b" mode="screen"/>
+  <!-- SVG filter that turns the lime "a" into a thin white outline -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="outline" x="-5%" y="-5%" width="110%" height="110%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="1" result="fat"/>
+      <feComposite in="fat" in2="SourceAlpha" operator="out" result="ring"/>
+      <feFlood flood-color="#000000"/>
+      <feComposite in2="ring" operator="in"/>
     </filter>
   </svg>
-  <div class="cursor" aria-hidden="true"><div class="cursor-dot"></div><div class="cursor-ring"><span class="cursor-label"></span><div class="cursor-info"><span class="ci-kicker"></span><strong class="ci-title"></strong><p class="ci-text"></p></div></div></div>
-  <script src="main.js"></script>
+
+  <header class="hd">
+    <a class="hd-logo" href="#top" aria-label="ARQUI, back to top"><span class="wordmark" aria-hidden="true"></span></a>
+    <nav class="hd-nav" aria-label="Main">
+      <a class="pill" href="#work">Experiments</a>
+      <a class="pill" href="#services">Services</a>
+      <a class="pill" href="#prices">Packages</a>
+      <a class="pill" href="#studio">Studio</a>
+      <a class="pill" href="#brief">Contact</a>
+    </nav>
+    <!-- iPad and phone: the pills above are hidden and this button opens the full-screen menu below -->
+    <button class="hd-burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><i></i><i></i></button>
+  </header>
+
+  <!-- full-screen menu for iPad and phone (opened by .hd-burger, see v3.js) -->
+  <div class="mnav" id="mnav" aria-label="Menu" role="dialog" aria-modal="true" hidden>
+    <nav class="mnav-links" aria-label="Main">
+      <a href="#work"><span class="mono">01</span>Experiments</a>
+      <a href="#services"><span class="mono">02</span>Services</a>
+      <a href="#prices"><span class="mono">03</span>Packages</a>
+      <a href="#studio"><span class="mono">04</span>Studio</a>
+      <a href="#brief"><span class="mono">05</span>Contact</a>
+    </nav>
+    <div class="mnav-foot">
+      <a class="hero-cta" href="https://calendly.com/anna-arquistudio/30min" target="_blank" rel="noopener">Chat to Founder <i aria-hidden="true"></i></a>
+      <p class="mnav-social mono">
+        <a href="#brief">Send brief</a>
+        <a href="https://www.instagram.com/arquistudio.co/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://wa.me/6281215667208?text=Hi%20ARQUI%2C%20I%E2%80%99d%20love%20to%20talk%20about%20my%20brand." target="_blank" rel="noopener">WhatsApp</a>
+      </p>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <!-- 01 HERO (white): black statement words; stays put while the next section slides over it.
+         A green 3D version of the logo's "a" floats above the words (drawn by v3-a3d.js); moving the pointer over it
+         sends soft water ripples across it. -->
+    <section class="hero" id="top" data-light aria-labelledby="hero-title">
+      <canvas class="hx-3d" aria-hidden="true" data-a3d></canvas>
+      <img class="hx-fallback" src="assets/arqui-a-lime.png" alt="" width="1120" height="1200" aria-hidden="true">
+      <h1 class="hero-title" id="hero-title">
+        <span class="hw hw-1">We don&rsquo;t just</span>
+        <span class="hw hw-2">design <em class="hw-g">brands</em>.</span>
+        <span class="hw hw-3">We <mark class="hl hl-blue">ar<i class="sf">qu</i>itect</mark></span>
+        <span class="hw hw-4">them.</span>
+      </h1>
+      <div class="hero-foot">
+        <a class="hero-cta" href="https://calendly.com/anna-arquistudio/30min" target="_blank" rel="noopener">Chat to Founder <i aria-hidden="true"></i></a>
+        <span>Scroll</span><span>Your time <time data-local-clock>--:--</time></span>
+      </div>
+    </section>
+
+    <!-- 02 INTRO (white): slides up over the hero; the inset photo flicks through images.
+         Exit transition: the content pins, the headline blows apart letter by letter towards the viewer,
+         the photo rushes at the screen, the copy melts away and a lime shockwave clears the page for the "a". -->
+    <section class="intro" data-light id="studio" aria-labelledby="intro-title" data-blast>
+      <div class="in-stick">
+      <div class="in-wave" aria-hidden="true"></div>
+      <h2 class="intro-title" id="intro-title">
+        <span class="it-line" data-rise>Brand arquitectures.</span>
+        <span class="it-img" data-rise data-flick aria-hidden="true">
+          <img class="is-on" src="assets/img/intro-freckles.jpg" alt="" width="1000" height="1294" style="object-position: 50% 42%" loading="lazy">
+          <img src="assets/img/intro-diary.jpg?v=2" alt="" width="1080" height="1350" style="object-position: 50% 50%" loading="lazy">
+          <img src="assets/img/intro-motion.jpg" alt="" width="1000" height="1174" style="object-position: 50% 48%" loading="lazy">
+        </span>
+        <span class="it-line" data-rise>Digital futures.</span>
+      </h2>
+      <p class="intro-copy" data-rise>We combine <mark class="hl hl-blue">h<i class="sf">u</i>man imagi<i class="sf">n</i>ation</mark> with <mark class="hl hl-yellow"><i class="sf">a</i>rtificial in<i class="sf">te</i>lligence</mark> to create distinctive identities, immersive <mark class="hl hl-pink"><i class="sf">b</i>rand w<i class="sf">o</i>rlds</mark> and exceptional digital experiences. No recycled ideas. No predictable aesthetics. We don&rsquo;t follow the future. We <mark class="hl hl-orange"><i class="sf">d</i>es<i class="sf">i</i>gn</mark> it.</p>
+      <a class="pill pill-arrow" href="#brief" data-rise>Send brief</a>
+      </div>
+    </section>
+
+    <!-- 03 ARQUI EXPERIMENTS (white, straight after the intro): self-initiated brand concepts for fictional brands. None of these are clients.
+         Modelled on the reference's work list: the list scrolls normally; a poster is fixed in the middle of the screen;
+         whichever name crosses the middle becomes active. Grey names pass behind the poster, the active name sits on top
+         of it: black on white, inverted where it crosses the image. Rows have their own sideways offset (--x) and drift. -->
+    <section class="work" data-light id="work" aria-labelledby="work-title">
+      <header class="wk-head">
+        <h2 class="mono" id="work-title">ARQUI Experiments</h2>
+        <p class="mono">Self-initiated brand concepts · Fictional brands, not clients</p>
+      </header>
+      <ol class="wk-list" data-work>
+        <li class="wk-row" style="--x: -5vw; --ink-d: #F4D6CF; --ink-l: #B8645A">
+          <a class="wk-link" href="#work" aria-label="Bad Muse, lingerie label concept"><span class="wk-n">01</span><span class="wk-t">Bad Muse</span></a>
+          <div class="wk-poster" aria-hidden="true">
+            <img src="assets/img/experiments/bad-muse.jpg" alt="" width="1000" height="1294" loading="lazy">
+          </div>
+          <span class="wk-ink" aria-hidden="true"><span><span class="wk-n">01</span><span class="wk-t">Bad Muse</span></span></span>
+          <span class="wk-ink is-l" aria-hidden="true"><span><span class="wk-n">01</span><span class="wk-t">Bad Muse</span></span></span>
+        </li>
+        <li class="wk-row" style="--x: 6vw; --ink-d: #F2F2F2; --ink-l: #3A3A3A">
+          <a class="wk-link" href="#work" aria-label="Court Cult, tennis club concept"><span class="wk-n">02</span><span class="wk-t">Court Cult</span></a>
+          <div class="wk-poster" aria-hidden="true">
+            <img src="assets/img/experiments/court-cult.jpg" alt="" width="1000" height="1294" loading="lazy">
+          </div>
+          <span class="wk-ink" aria-hidden="true"><span><span class="wk-n">02</span><span class="wk-t">Court Cult</span></span></span>
+          <span class="wk-ink is-l" aria-hidden="true"><span><span class="wk-n">02</span><span class="wk-t">Court Cult</span></span></span>
+        </li>
+        <li class="wk-row" style="--x: -2vw; --ink-d: #E9C98A; --ink-l: #1A1A1A">
+          <a class="wk-link" href="#work" aria-label="Somé, jewellery studio concept"><span class="wk-n">03</span><span class="wk-t">Somé</span></a>
+          <div class="wk-poster" aria-hidden="true">
+            <img src="assets/img/experiments/some.jpg" alt="" width="1000" height="1294" loading="lazy">
+          </div>
+          <span class="wk-ink" aria-hidden="true"><span><span class="wk-n">03</span><span class="wk-t">Somé</span></span></span>
+          <span class="wk-ink is-l" aria-hidden="true"><span><span class="wk-n">03</span><span class="wk-t">Somé</span></span></span>
+        </li>
+        <li class="wk-row" style="--x: 9vw; --ink-d: #FF4A3D; --ink-l: #8B3A1E">
+          <a class="wk-link" href="#work" aria-label="mu, creative studio concept"><span class="wk-n">04</span><span class="wk-t">mu</span></a>
+          <div class="wk-poster" aria-hidden="true">
+            <img src="assets/img/experiments/mu.jpg" alt="" width="1000" height="1294" loading="lazy">
+          </div>
+          <span class="wk-ink" aria-hidden="true"><span><span class="wk-n">04</span><span class="wk-t">mu</span></span></span>
+          <span class="wk-ink is-l" aria-hidden="true"><span><span class="wk-n">04</span><span class="wk-t">mu</span></span></span>
+        </li>
+        <li class="wk-row" style="--x: -7vw; --ink-d: #23FFE6; --ink-l: #6A5CFF">
+          <a class="wk-link" href="#work" aria-label="Aftr Human, future-tech brand concept"><span class="wk-n">05</span><span class="wk-t">Aftr Human</span></a>
+          <div class="wk-poster" aria-hidden="true">
+            <img src="assets/img/experiments/aftr-human.jpg" alt="" width="1000" height="1294" loading="lazy">
+          </div>
+          <span class="wk-ink" aria-hidden="true"><span><span class="wk-n">05</span><span class="wk-t">Aftr Human</span></span></span>
+          <span class="wk-ink is-l" aria-hidden="true"><span><span class="wk-n">05</span><span class="wk-t">Aftr Human</span></span></span>
+        </li>
+      </ol>
+      <div class="wk-bar">
+        <span class="mono">ARQUI Experiments · 05 brand concepts</span>
+        <a class="pill pill-arrow" href="#brief">Send brief</a>
+      </div>
+    </section>
+
+    <!-- 04 LETTER (white): the "a" draws in as an outline, becomes a window of images, grows to fill the screen,
+         then hands over to a pink scribble that draws itself as you keep scrolling -->
+    <section class="letter" data-light aria-hidden="true">
+      <div class="lt-stick">
+        <img class="lt-outline" src="assets/arqui-a-lime.png" alt="" width="1120" height="1200">
+        <div class="lt-window">
+          <div class="lt-slides" data-flick>
+            <img class="is-on" src="assets/img/blur-portrait.jpg" alt="" width="1545" height="1999" loading="lazy">
+            <img src="assets/img/shell.jpg" alt="" width="1545" height="1999" loading="lazy">
+            <img src="assets/img/braids-portrait.jpg" alt="" width="1080" height="1350" loading="lazy">
+          </div>
+        </div>
+        <div class="lt-final">
+          <!-- The ARQUI journey, drawn by hand in fine pink line as you scroll, in four stages:
+               01 branding (the brand brief), 02 AI systems (a chip wired to its tools), 03 website (a wireframe),
+               04 scaling (a growth chart). One pen line runs from stage to stage.
+               Each stage gets its own stretch of the scroll; within a stage the pen draws stroke after stroke,
+               and a dot rides the pen tip. -->
+          <svg class="lt-ring" viewBox="10 170 900 360" fill="none" data-ring>
+            <defs>
+              <filter id="hand" x="-5%" y="-5%" width="110%" height="110%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="7" result="n"/>
+                <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+              </filter>
+            </defs>
+            <g class="rg-lines" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand)">
+              <g class="rg-stage" data-stage="branding">
+                <path d="M20 512 C55 510 85 522 106.4 531.2"/>
+                <path d="M106.4 531.2 L84.1 212.0 L243.7 200.9 L275.7 228.7 L295.9 518.0 Z"/>
+                <path d="M243.7 200.9 L245.8 230.8 L275.7 228.7"/>
+                <path d="M103.8 236.7 L203.6 229.7"/>
+                <path d="M104.2 241.7 L182.0 236.2"/>
+                <path d="M148.2 282.7 L148.0 287.0 L146.9 291.1 L144.8 294.8 L142.1 298.0 L138.6 300.5 L134.7 302.2 L130.5 303.0 L126.3 302.8 L122.2 301.7 L118.4 299.7 L115.2 296.9 L112.7 293.5 L111.0 289.6 L110.3 285.4 L110.4 281.1 L111.6 277.0 L113.6 273.3 L116.4 270.1 L119.8 267.5 L123.7 265.9 L127.9 265.1 L132.1 265.3 L136.2 266.4 L140.0 268.4 L143.2 271.2 L145.7 274.6 L147.4 278.5 L148.2 282.7"/>
+                <path d="M133.3 284.8 L133.2 286.1 L132.9 287.4 L132.2 288.6 L131.3 289.6 L130.3 290.4 L129.0 290.9 L127.7 291.2 L126.4 291.1 L125.1 290.8 L123.9 290.1 L122.9 289.2 L122.1 288.2 L121.5 286.9 L121.3 285.6 L121.4 284.3 L121.7 283.0 L122.3 281.8 L123.2 280.8 L124.3 280.0 L125.5 279.4 L126.9 279.2 L128.2 279.3 L129.5 279.6 L130.7 280.2 L131.7 281.1 L132.5 282.2 L133.0 283.4 L133.3 284.8"/>
+                <path d="M132.8 278.8 L133.8 292.7 L137.0 294.5"/>
+                <path class="rg-fine" d="M160.7 275.0 L168.5 275.1 L176.3 274.7 L184.1 273.9 L191.9 272.8 L199.7 271.5 L207.5 270.6 L215.3 270.1 L223.1 270.0 L231.0 270.2 L238.8 270.2 L246.7 269.8 L254.5 269.0"/>
+                <path class="rg-fine" d="M161.7 290.6 L167.4 289.8 L173.0 288.9 L178.6 288.1 L184.2 287.3 L189.9 286.8 L195.5 286.6 L201.2 286.5 L206.9 286.6 L212.6 286.7 L218.3 286.7 L223.9 286.4 L229.6 285.9"/>
+                <path class="rg-fine" d="M110.6 333.0 L123.3 330.9 L136.1 329.6 L148.9 329.6 L161.8 329.8 L174.6 328.9 L187.3 327.0 L200.1 325.1 L212.9 324.6 L225.8 324.9 L238.6 324.6 L251.4 323.0 L264.1 321.0"/>
+                <path class="rg-fine" d="M111.5 346.3 L123.3 346.0 L135.2 346.3 L147.1 346.0 L158.8 344.7 L170.6 342.8 L182.3 341.4 L194.2 341.1 L206.1 341.4 L217.9 341.1 L229.7 339.6 L241.4 337.7 L253.2 336.4"/>
+                <path class="rg-fine" d="M112.7 362.8 L121.2 362.8 L129.7 362.3 L138.1 361.1 L146.5 359.7 L155.0 358.5 L163.4 357.8 L171.9 357.6 L180.5 357.8 L189.0 357.9 L197.5 357.5 L205.9 356.6 L214.4 355.2"/>
+                <path class="rg-fine" d="M145.8 406.2 L145.6 409.3 L144.8 412.3 L143.3 415.1 L141.3 417.5 L138.7 419.3 L135.9 420.6 L132.8 421.1 L129.6 421.0 L126.6 420.2 L123.9 418.7 L121.5 416.6 L119.6 414.1 L118.4 411.2 L117.8 408.1 L118.0 405.0 L118.8 402.0 L120.3 399.2 L122.3 396.9 L124.9 395.0 L127.7 393.8 L130.8 393.2 L134.0 393.3 L137.0 394.2 L139.7 395.6 L142.1 397.7 L144.0 400.2 L145.2 403.1 L145.8 406.2"/>
+                <path class="rg-fine" d="M181.7 403.7 L181.5 406.8 L180.7 409.8 L179.2 412.6 L177.2 415.0 L174.7 416.8 L171.8 418.0 L168.7 418.6 L165.6 418.5 L162.5 417.7 L159.8 416.2 L157.4 414.1 L155.6 411.6 L154.3 408.7 L153.7 405.6 L153.9 402.5 L154.7 399.5 L156.2 396.7 L158.2 394.3 L160.8 392.5 L163.7 391.3 L166.7 390.7 L169.9 390.8 L172.9 391.6 L175.7 393.1 L178.0 395.2 L179.9 397.7 L181.1 400.6 L181.7 403.7"/>
+                <path class="rg-fine" d="M217.6 401.2 L217.5 404.3 L216.6 407.3 L215.2 410.1 L213.1 412.5 L210.6 414.3 L207.7 415.5 L204.6 416.1 L201.5 416.0 L198.4 415.1 L195.7 413.7 L193.3 411.6 L191.5 409.1 L190.2 406.2 L189.7 403.1 L189.8 400.0 L190.6 397.0 L192.1 394.2 L194.2 391.8 L196.7 390.0 L199.6 388.7 L202.6 388.2 L205.8 388.3 L208.8 389.1 L211.6 390.6 L213.9 392.7 L215.8 395.2 L217.0 398.1 L217.6 401.2"/>
+                <path class="rg-fine" d="M121.1 397.9 L122.5 417.8"/>
+                <path class="rg-fine" d="M126.0 396.5 L127.6 418.5"/>
+                <path class="rg-fine" d="M131.0 395.2 L132.6 419.1"/>
+                <path class="rg-fine" d="M136.0 395.8 L137.6 417.8"/>
+                <path class="rg-fine" d="M141.1 396.5 L142.5 416.4"/>
+                <path class="rg-fine" d="M118.8 450.2 L130.7 449.3 L131.6 461.3 L119.6 462.1 Z"/>
+                <path class="rg-fine" d="M121.2 456.0 L125.5 459.7 L133.5 445.1"/>
+                <path class="rg-fine" d="M141.2 455.6 L150.3 454.8 L159.4 453.5 L168.5 452.1 L177.6 451.1 L186.8 450.7 L196.0 450.8 L205.2 450.9 L214.4 450.5 L223.5 449.5 L232.6 448.1 L241.7 446.8 L250.8 446.0"/>
+                <path class="rg-fine" d="M120.6 476.1 L132.6 475.3 L133.4 487.2 L121.4 488.1 Z"/>
+                <path class="rg-fine" d="M123.0 482.0 L127.3 485.7 L135.3 471.1"/>
+                <path class="rg-fine" d="M142.9 480.4 L150.2 479.3 L157.5 478.5 L164.8 478.2 L172.2 478.2 L179.5 478.3 L186.9 478.3 L194.2 478.0 L201.5 477.2 L208.8 476.1 L216.1 475.0 L223.4 474.0 L230.7 473.5"/>
+                <path class="rg-fine" d="M122.4 502.0 L134.4 501.2 L135.2 513.2 L123.2 514.0 Z"/>
+                <path class="rg-fine" d="M144.7 505.7 L153.1 505.7 L161.4 505.8 L169.8 505.7 L178.1 505.1 L186.3 503.9 L194.6 502.6 L202.9 501.5 L211.2 500.9 L219.5 500.8 L227.9 500.9 L236.3 500.9 L244.6 500.5"/>
+              </g>
+              <g class="rg-stage" data-stage="ai">
+                <path d="M291.0 448.2 C320 470 315 450 318 440"/>
+                <path d="M380.0 318.0 L424.0 318.0 Q434.0 318.0 434.0 328.0 L434.0 372.0 Q434.0 382.0 424.0 382.0 L380.0 382.0 Q370.0 382.0 370.0 372.0 L370.0 328.0 Q370.0 318.0 380.0 318.0 Z"/>
+                <path d="M402 330 C404 344 408 348 422 350 C408 352 404 356 402 370 C400 356 396 352 382 350 C396 348 400 344 402 330 Z"/>
+                <path d="M339.0 240.0 a9 9 0 1 0 -18 0 a9 9 0 1 0 18 0"/>
+                <path d="M487.0 248.0 a9 9 0 1 0 -18 0 a9 9 0 1 0 18 0"/>
+                <path d="M327.0 432.0 a9 9 0 1 0 -18 0 a9 9 0 1 0 18 0"/>
+                <path d="M495.0 444.0 a9 9 0 1 0 -18 0 a9 9 0 1 0 18 0"/>
+                <path d="M413.0 486.0 a9 9 0 1 0 -18 0 a9 9 0 1 0 18 0"/>
+                <path class="rg-fine" d="M388.0 318.0 L388.0 308.0"/>
+                <path class="rg-fine" d="M388.0 382.0 L388.0 392.0"/>
+                <path class="rg-fine" d="M370.0 336.0 L360.0 336.0"/>
+                <path class="rg-fine" d="M434.0 336.0 L444.0 336.0"/>
+                <path class="rg-fine" d="M402.0 318.0 L402.0 308.0"/>
+                <path class="rg-fine" d="M402.0 382.0 L402.0 392.0"/>
+                <path class="rg-fine" d="M370.0 350.0 L360.0 350.0"/>
+                <path class="rg-fine" d="M434.0 350.0 L444.0 350.0"/>
+                <path class="rg-fine" d="M416.0 318.0 L416.0 308.0"/>
+                <path class="rg-fine" d="M416.0 382.0 L416.0 392.0"/>
+                <path class="rg-fine" d="M370.0 364.0 L360.0 364.0"/>
+                <path class="rg-fine" d="M434.0 364.0 L444.0 364.0"/>
+                <path class="rg-fine" d="M360.0 336.0 C345.0 336.0 345.0 240.0 339.0 240.0"/>
+                <path class="rg-fine" d="M444.0 336.0 C461.0 336.0 461.0 248.0 469.0 248.0"/>
+                <path class="rg-fine" d="M360.0 364.0 C339.0 364.0 339.0 432.0 327.0 432.0"/>
+                <path class="rg-fine" d="M444.0 364.0 C465.0 364.0 465.0 444.0 477.0 444.0"/>
+                <path class="rg-fine" d="M402.0 392.0 C403.0 392.0 403.0 486.0 404.0 477.0"/>
+                <path class="rg-fine" d="M356 262 l0 16 M348 270 l16 0"/>
+                <path class="rg-fine" d="M455 298 l0 10 M450 303 l10 0"/>
+                <path class="rg-fine" d="M300 330 l0 12 M294 336 l12 0"/>
+                <path class="rg-fine" d="M333.0 240.0 a3 3 0 1 0 -6 0 a3 3 0 1 0 6 0"/>
+                <path class="rg-fine" d="M481.0 248.0 a3 3 0 1 0 -6 0 a3 3 0 1 0 6 0"/>
+              </g>
+              <g class="rg-stage" data-stage="website">
+                <path d="M495 444 C510 440 515 420 528 412"/>
+                <path d="M538.0 232.0 L714.0 232.0 Q724.0 232.0 724.0 242.0 L724.0 458.0 Q724.0 468.0 714.0 468.0 L538.0 468.0 Q528.0 468.0 528.0 458.0 L528.0 242.0 Q528.0 232.0 538.0 232.0 Z"/>
+                <path d="M528.0 256.0 L724.0 256.0"/>
+                <path d="M545.5 244.0 a3.5 3.5 0 1 0 -7.0 0 a3.5 3.5 0 1 0 7.0 0"/>
+                <path d="M557.5 244.0 a3.5 3.5 0 1 0 -7.0 0 a3.5 3.5 0 1 0 7.0 0"/>
+                <path d="M569.5 244.0 a3.5 3.5 0 1 0 -7.0 0 a3.5 3.5 0 1 0 7.0 0"/>
+                <path d="M544.0 284.0 L640.0 284.0"/>
+                <path d="M544.0 290.0 L622.0 290.0"/>
+                <path d="M553.0 316.0 L597.0 316.0 Q606.0 316.0 606.0 325.0 L606.0 325.0 Q606.0 334.0 597.0 334.0 L553.0 334.0 Q544.0 334.0 544.0 325.0 L544.0 325.0 Q544.0 316.0 553.0 316.0 Z"/>
+                <path d="M660.0 272.0 L704.0 272.0 Q708.0 272.0 708.0 276.0 L708.0 332.0 Q708.0 336.0 704.0 336.0 L660.0 336.0 Q656.0 336.0 656.0 332.0 L656.0 276.0 Q656.0 272.0 660.0 272.0 Z"/>
+                <path d="M656.0 326.0 L672.0 306.0 L682.0 318.0 L694.0 300.0 L708.0 320.0"/>
+                <path d="M701.0 286.0 a5 5 0 1 0 -10 0 a5 5 0 1 0 10 0"/>
+                <path class="rg-fine" d="M544.0 301.8 L551.2 302.3 L558.3 302.7 L565.5 302.8 L572.7 302.6 L579.8 302.2 L587.0 301.7 L594.2 301.3 L601.3 301.2 L608.5 301.4 L615.7 301.9 L622.8 302.4 L630.0 302.7"/>
+                <path class="rg-fine" d="M556.0 325.0 L590.0 325.0"/>
+                <path class="rg-fine" d="M548.0 356.0 L588.0 356.0 Q592.0 356.0 592.0 360.0 L592.0 404.0 Q592.0 408.0 588.0 408.0 L548.0 408.0 Q544.0 408.0 544.0 404.0 L544.0 360.0 Q544.0 356.0 548.0 356.0 Z"/>
+                <path class="rg-fine" d="M604.0 356.0 L644.0 356.0 Q648.0 356.0 648.0 360.0 L648.0 404.0 Q648.0 408.0 644.0 408.0 L604.0 408.0 Q600.0 408.0 600.0 404.0 L600.0 360.0 Q600.0 356.0 604.0 356.0 Z"/>
+                <path class="rg-fine" d="M660.0 356.0 L704.0 356.0 Q708.0 356.0 708.0 360.0 L708.0 404.0 Q708.0 408.0 704.0 408.0 L660.0 408.0 Q656.0 408.0 656.0 404.0 L656.0 360.0 Q656.0 356.0 660.0 356.0 Z"/>
+                <path class="rg-fine" d="M544.0 420.4 L547.8 420.5 L551.7 420.6 L555.5 420.6 L559.3 420.5 L563.2 420.4 L567.0 420.2 L570.8 420.0 L574.7 419.8 L578.5 419.6 L582.3 419.5 L586.2 419.4 L590.0 419.4"/>
+                <path class="rg-fine" d="M600.0 420.3 L603.3 420.4 L606.7 420.5 L610.0 420.6 L613.3 420.6 L616.7 420.6 L620.0 420.5 L623.3 420.3 L626.7 420.2 L630.0 420.0 L633.3 419.8 L636.7 419.7 L640.0 419.5"/>
+                <path class="rg-fine" d="M656.0 420.1 L659.7 420.3 L663.3 420.5 L667.0 420.6 L670.7 420.6 L674.3 420.6 L678.0 420.5 L681.7 420.4 L685.3 420.2 L689.0 420.0 L692.7 419.8 L696.3 419.6 L700.0 419.5"/>
+                <path class="rg-fine" d="M544.0 445.6 L553.7 445.2 L563.3 445.4 L573.0 446.0 L582.7 446.6 L592.3 446.8 L602.0 446.4 L611.7 445.7 L621.3 445.2 L631.0 445.3 L640.7 445.9 L650.3 446.5 L660.0 446.8"/>
+              </g>
+              <g class="rg-stage" data-stage="scaling">
+                <path d="M724 400 C740 404 748 420 760 430"/>
+                <path d="M760.0 250.0 L760.0 486.0 L892.0 486.0"/>
+                <path d="M774.0 446.0 L788.0 446.0 Q790.0 446.0 790.0 448.0 L790.0 484.0 Q790.0 486.0 788.0 486.0 L774.0 486.0 Q772.0 486.0 772.0 484.0 L772.0 448.0 Q772.0 446.0 774.0 446.0 Z"/>
+                <path d="M802.0 420.0 L816.0 420.0 Q818.0 420.0 818.0 422.0 L818.0 484.0 Q818.0 486.0 816.0 486.0 L802.0 486.0 Q800.0 486.0 800.0 484.0 L800.0 422.0 Q800.0 420.0 802.0 420.0 Z"/>
+                <path d="M830.0 384.0 L844.0 384.0 Q846.0 384.0 846.0 386.0 L846.0 484.0 Q846.0 486.0 844.0 486.0 L830.0 486.0 Q828.0 486.0 828.0 484.0 L828.0 386.0 Q828.0 384.0 830.0 384.0 Z"/>
+                <path d="M858.0 330.0 L872.0 330.0 Q874.0 330.0 874.0 332.0 L874.0 484.0 Q874.0 486.0 872.0 486.0 L858.0 486.0 Q856.0 486.0 856.0 484.0 L856.0 332.0 Q856.0 330.0 858.0 330.0 Z"/>
+                <path d="M768 452 C800 440 828 408 850 364 C862 340 872 312 884 274"/>
+                <path d="M870.0 284.0 L884.0 274.0 L888.0 292.0"/>
+                <path class="rg-fine" d="M884 222 l0 26 M871 235 l26 0"/>
+                <path class="rg-fine" d="M846 258 l0 12 M840 264 l12 0"/>
+                <path class="rg-fine" d="M774.0 476.0 L784.0 466.0"/>
+                <path class="rg-fine" d="M780.0 476.0 L790.0 466.0"/>
+                <path class="rg-fine" d="M804.0 484.0 L816.0 470.0"/>
+                <path class="rg-fine" d="M810.0 484.0 L822.0 470.0"/>
+                <path class="rg-fine" d="M830.0 484.0 L844.0 468.0"/>
+                <path class="rg-fine" d="M836.0 484.0 L850.0 468.0"/>
+                <path class="rg-fine" d="M858.0 484.0 L872.0 468.0"/>
+                <path class="rg-fine" d="M864.0 484.0 L878.0 468.0"/>
+                <path class="rg-fine" d="M770.0 506.7 L780.0 506.7 L790.0 506.1 L800.0 505.5 L810.0 505.2 L820.0 505.5 L830.0 506.2 L840.0 506.7 L850.0 506.7 L860.0 506.1 L870.0 505.4 L880.0 505.2 L890.0 505.6"/>
+              </g>
+
+            </g>
+            <circle class="rg-tip" r="5" fill="#FFFFFF"/>
+          </svg>
+          <ol class="rg-steps" aria-hidden="true">
+            <li data-step="branding">01 Branding</li>
+            <li data-step="ai">02 AI systems</li>
+            <li data-step="website">03 Website</li>
+            <li data-step="scaling">04 Scaling</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04b SERVICES (black, straight after the drawing): a title spread across the width, then a row of cards -->
+    <section class="svc" id="services" aria-labelledby="svc-title">
+      <h2 class="svc-title" id="svc-title"><span>What</span><span>we</span><span>do</span></h2>
+      <!-- Three offers. Each "Book" link jumps to the brief form (#brief) with the closest package picked.
+           The packages and prices are in the next section (#prices). -->
+      <div class="svc-row" data-drag tabindex="0" aria-label="Our three offers">
+        <article class="svc-card" data-rise>
+          <div class="svc-img"><img src="assets/img/offers/sprints.jpg" alt="Your brand/website in 1 day: a runner by the city river, in black and white" width="1080" height="1350" loading="lazy"></div>
+          <p class="mono">01 · Focused sprints</p>
+          <h3 class="svc-name">Sprints</h3>
+          <p class="svc-copy">Brand architecture, digital landing pages, <mark class="hl hl-blue">1&#8209;day <i class="sf">A</i>I we<i class="sf">b</i>sites</mark>, and email foundations delivered in focused sprints.</p>
+          <a class="pill pill-arrow pill-light svc-book" href="#brief" data-package="Sprint">Book a Sprint</a>
+        </article>
+        <article class="svc-card" data-rise>
+          <div class="svc-img"><img src="assets/img/offers/experiences.jpg" alt="Behind your brand: a brand board clipped into an open envelope, from your vision to a premium brand experience" width="1080" height="1350" loading="lazy"></div>
+          <p class="mono">02 · Full brand + digital</p>
+          <h3 class="svc-name">Experiences</h3>
+          <p class="svc-copy">Complete brand and digital transformations, including strategic identity, <mark class="hl hl-yellow"><i class="sf">p</i>remi<i class="sf">u</i>m websites</mark>, and ecommerce experiences.</p>
+          <a class="pill pill-arrow pill-light svc-book" href="#brief" data-package="Full Arquitecture">Book an Experience</a>
+        </article>
+        <article class="svc-card" data-rise>
+          <div class="svc-img"><img src="assets/img/offers/intelligence.jpg" alt="Your brand automated: a poster with large black AI letters, discover how AI can transform your business" width="1080" height="1350" loading="lazy"></div>
+          <p class="mono">03 · Monthly, ongoing</p>
+          <h3 class="svc-name">Intelligence</h3>
+          <p class="svc-copy"><mark class="hl hl-pink"><i class="sf">A</i>I work<i class="sf">f</i>lows</mark>, content production, CRM automation, optimization, and ongoing creative support.</p>
+          <a class="pill pill-arrow pill-light svc-book" href="#brief" data-package="Retainer">Book Intelligence</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 05 FEATURED (black, continues the letter): auto-playing slides, names split into big letter blocks -->
+    <section class="feat" aria-roledescription="carousel" aria-label="ARQUI experiments" data-feat>
+      <div class="fs fs-verdea is-on" data-name="VERDÉA" aria-roledescription="slide" aria-label="1 of 2">
+        <div class="fs-media">
+          <div class="fs-cards">
+            <figure class="fs-card"><img src="assets/img/experiments/verdea-1.jpg" alt="Verdéa Skincare logo in soft green over a woman walking among palms, seen from above" width="1000" height="1294" loading="lazy"></figure>
+            <figure class="fs-card"><img src="assets/img/experiments/verdea-2.jpg" alt="A green Verdéa Radiant Reset Serum dropper bottle with a motion blur" width="1000" height="1294" loading="lazy"></figure>
+            <figure class="fs-card"><img src="assets/img/experiments/verdea-3.jpg?v=2" alt="A Verdéa billboard on an office building: Healthy skin, a cleaner planet" width="1000" height="1286" loading="lazy"></figure>
+            <figure class="fs-card"><img src="assets/img/experiments/verdea-4.jpg" alt="A halved avocado behind large faint Verdéa lettering" width="1000" height="1294" loading="lazy"></figure>
+          </div>
+        </div>
+        <h2 class="fs-name"><span class="vh">Verdéa Skincare</span>
+          <span class="fs-logo fs-logo-verdea" aria-hidden="true"><b>VERDÉA</b><i>SKINCARE</i></span>
+        </h2>
+        <p class="fs-tag">Skincare, <mark class="hl hl-yellow">r<i class="sf">oo</i>ted</mark> in nature</p>
+        <p class="fs-meta mono">Experiment 01 · Skincare identity + campaign</p>
+      </div>
+      <div class="fs fs-cinder" data-name="CINDER" aria-roledescription="slide" aria-label="2 of 2" aria-hidden="true">
+        <div class="fs-media">
+          <div class="fs-cards">
+            <figure class="fs-card"><img src="assets/img/experiments/cinder-1.jpg" alt="A Cinder Coffee latte cup beside a cookie in a navy branded paper cone" width="1000" height="1294" loading="lazy"></figure>
+            <figure class="fs-card"><img src="assets/img/experiments/cinder-2.jpg" alt="Three navy Cinder Coffee bags with gingham sides, held against a cream jumper" width="1000" height="1294" loading="lazy"></figure>
+            <figure class="fs-card"><img src="assets/img/experiments/cinder-3.jpg?v=2" alt="A hand holding a Cinder Coffee takeaway cup with a croissant resting on the lid" width="1000" height="1294" loading="lazy"></figure>
+            <figure class="fs-card"><img src="assets/img/experiments/cinder-4.jpg" alt="Enamel Cinder Coffee keychain charms: a cup, a bean and a logo tag" width="1000" height="1294" loading="lazy"></figure>
+          </div>
+        </div>
+        <h2 class="fs-name"><span class="vh">Cinder Coffee</span>
+          <span class="fs-logo fs-logo-cinder" aria-hidden="true">
+            <svg class="fs-bean" viewBox="0 0 100 100"><defs><mask id="bean-cut"><rect width="100" height="100" fill="#fff"/><path d="M28 80 C44 66 40 52 50 44 S 62 30 76 20" fill="none" stroke="#000" stroke-width="7" stroke-linecap="round"/></mask></defs><circle cx="50" cy="50" r="48" fill="currentColor" mask="url(#bean-cut)"/></svg>
+            <b>CINDER</b><i>COFFEE</i>
+          </span>
+        </h2>
+        <p class="fs-tag">Coffee for better <mark class="hl hl-orange"><i class="sf">m</i>or<i class="sf">n</i>ings</mark></p>
+        <p class="fs-meta mono">Experiment 02 · Café identity + packaging</p>
+      </div>
+      <div class="fs-bar">
+        <a class="mono fs-all" href="#work">ARQUI Experiments</a>
+        <div class="fs-dots" role="tablist" aria-label="Choose a slide">
+          <button class="is-on" role="tab" aria-selected="true" aria-label="Verdéa"><i></i></button>
+          <button role="tab" aria-selected="false" aria-label="Cinder"><i></i></button>
+        </div>
+        <a class="pill pill-arrow pill-light" href="#brief">Explore</a>
+      </div>
+    </section>
+
+    <!-- 06b PACKAGES (black, no prices shown for now): three packages side by side, then the monthly retainer across the full width.
+         Every button jumps to the brief form (#brief) with that package picked (data-package, see v3.js). -->
+    <section class="pr" id="prices" aria-labelledby="pr-title">
+      <div class="pr-intro" data-pr-intro>
+        <p class="pr-kick mono"><span>Packages</span><span>Clear packages, no surprises</span></p>
+        <h2 class="svc-title pr-title" id="pr-title"><span>Pick</span><span>your</span><span>package</span></h2>
+        <i class="pr-rule" aria-hidden="true"></i>
+        <p class="pr-lead">Pick a starting point. We&rsquo;ll <mark class="hl hl-blue"><i class="sf">b</i>uild</mark> from there.</p>
+      </div>
+      <div class="pr-grid" data-drag tabindex="0" aria-label="Our packages">
+        <article class="pr-col pr-c1" data-rise>
+          <div class="pr-card">
+            <h3 class="pr-name">Sprint</h3>
+            <p class="pr-tag">When it&rsquo;s needed <i class="sf">y</i>esterday.</p>
+            <ul class="pr-list">
+            <li><b>Base Identity</b><span>Logo, typography, colour palette, graphic elements</span></li>
+            <li><b>Landing Page</b></li>
+            <li><b>1-Day AI Website</b></li>
+            <li><b>AI Imagery</b></li>
+            </ul>
+          </div>
+          <a class="pr-get pill-arrow" href="#brief" data-package="Sprint">Get this package</a>
+        </article>
+        <article class="pr-col pr-c2" data-rise>
+          <div class="pr-card">
+            <h3 class="pr-name">Start-Up</h3>
+            <p class="pr-tag">Start smart, <i class="sf">g</i>o far.</p>
+            <ul class="pr-list">
+            <li><b>Base Identity</b><span>Logo, typography, colour palette, graphic elements</span></li>
+            <li><b>Full Website</b></li>
+            <li><b>Social Media Content</b></li>
+            <li><b>Email Marketing</b></li>
+            <li><b>AI Workflows</b></li>
+            <li><b>AI Imagery</b></li>
+            </ul>
+          </div>
+          <a class="pr-get pill-arrow" href="#brief" data-package="Start-Up">Get this package</a>
+        </article>
+        <article class="pr-col pr-c4 pr-full" data-rise>
+          <div class="pr-card">
+            <h3 class="pr-name">Full Arquitecture</h3>
+            <p class="pr-tag">The <i class="sf">w</i>hole system.</p>
+            <ul class="pr-list">
+            <li><b>Full Brand Identity</b><span>Base identity + extra mockups</span></li>
+            <li><b>Full Brandbook</b></li>
+            <li><b>Premium Website</b><span>Shopify, Framer, AI or fully custom headless</span></li>
+            <li><b>Landing Pages</b><span>For ads testing</span></li>
+            <li><b>Ads Accelerator</b></li>
+            <li><b>AI Systems &amp; Workflows</b></li>
+            <li><b>AI Imagery</b></li>
+            <li><b>Social Media Content</b></li>
+            <li><b>Full CRM Setup</b></li>
+            </ul>
+          </div>
+          <a class="pr-get pill-arrow" href="#brief" data-package="Full Arquitecture">Get this package</a>
+        </article>
+      </div>
+      <article class="pr-ret" data-rise>
+        <div class="pr-ret-head">
+          <p class="mono">Monthly retainer</p>
+          <h3 class="pr-name">Retainer</h3>
+          <p class="pr-tag">We run your <i class="sf">w</i>hole brand system.</p>
+          <p class="pr-ret-note">Your brand and marketing team on call, every month. Priced to your scope.</p>
+        </div>
+        <ul class="pr-list pr-ret-list">
+            <li><b>Marketing Calendar &amp; Monthly Strategy</b></li>
+            <li><b>Email Marketing</b></li>
+            <li><b>Social Media Content</b></li>
+            <li><b>Ongoing Website Development</b></li>
+            <li><b>Ongoing Design Support</b></li>
+            <li><b>AI Imagery</b></li>
+        </ul>
+        <a class="pr-get pr-get-dark pill-arrow" href="#brief" data-package="Retainer">Ask about retainers</a>
+      </article>
+    </section>
+
+    <!-- 06c BRIEF (black): intro and other ways to reach us on the left, the enquiry form on the right. Each answer goes to a Google Sheet and Anna gets an email
+         (Google Apps Script: integrations/brief-to-sheet.gs; paste its web app URL into BRIEF_URL in v3.js).
+         Until BRIEF_URL is set, sending opens an email to Anna with the answers filled in. -->
+    <section class="bf" id="brief" aria-labelledby="bf-title">
+      <div class="bf-intro">
+        <p class="bf-kick mono">Start a project</p>
+        <h2 class="bf-title" id="bf-title">Let&rsquo;s <mark class="hl hl-blue">ar<i class="sf">qu</i>itect</mark> what&rsquo;s next.</h2>
+        <p class="bf-copy">A few details are all we need. One of the founders will come back to you personally.</p>
+        <div class="bf-alt">
+          <p class="mono">Rather talk first?</p>
+          <a href="https://calendly.com/anna-arquistudio/30min" target="_blank" rel="noopener">Book a call with the founder</a>
+          <a href="https://wa.me/6281215667208?text=Hi%20ARQUI%2C%20I%E2%80%99d%20love%20to%20talk%20about%20my%20brand." target="_blank" rel="noopener">Message us on WhatsApp</a>
+        </div>
+      </div>
+      <form class="bf-form" data-brief novalidate>
+        <label class="bf-field">
+          <span class="bf-label">Name</span>
+          <input name="name" type="text" autocomplete="name" placeholder="Your full name" required maxlength="120">
+          <span class="bf-err">Tell us your name</span>
+        </label>
+        <label class="bf-field">
+          <span class="bf-label">Email</span>
+          <input name="email" type="email" autocomplete="email" inputmode="email" placeholder="your@email.com" required maxlength="200">
+          <span class="bf-err">We need an email we can reply to</span>
+        </label>
+        <label class="bf-field bf-select">
+          <span class="bf-label">Package</span>
+          <select name="package" required>
+            <option value="" disabled selected>Select&hellip;</option>
+            <option>Sprint</option>
+            <option>Start-Up</option>
+            <option>Full Arquitecture</option>
+            <option>Retainer</option>
+            <option>Not sure yet</option>
+          </select>
+          <span class="bf-err">Pick a package, or &ldquo;Not sure yet&rdquo;</span>
+        </label>
+        <label class="bf-field">
+          <span class="bf-label">Phone / WhatsApp <small>optional</small></span>
+          <input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+62 812 3456 7890" maxlength="40">
+        </label>
+        <label class="bf-field">
+          <span class="bf-label">Your brand <small>optional</small></span>
+          <input name="brand" type="text" autocomplete="organization" placeholder="Brand name" maxlength="120">
+        </label>
+        <label class="bf-field">
+          <span class="bf-label">Website <small>optional</small></span>
+          <input name="website" type="text" inputmode="url" autocomplete="url" placeholder="yourbrand.com" maxlength="200">
+        </label>
+        <!-- spam trap: hidden from people, bots fill it in and get dropped -->
+        <label class="bf-trap" aria-hidden="true">Website <input name="company_website" type="text" tabindex="-1" autocomplete="off"></label>
+        <button class="bf-send pill-arrow" type="submit">Send brief</button>
+        <p class="bf-status" role="status" aria-live="polite"></p>
+      </form>
+      <div class="bf-done" hidden>
+        <p class="bf-done-title">Brief received. Thank you.</p>
+        <p class="bf-copy">We&rsquo;ll read it properly and come back to you very soon.</p>
+      </div>
+    </section>
+
+    <!-- 07 PLACE (white): Bali photo, rows of words sliding sideways with the scroll -->
+    <section class="place" aria-label="Where we are">
+      <img class="pl-img" src="assets/img/pavilion.jpg" alt="An open concrete pavilion among palm trees in Bali" width="1672" height="941" loading="lazy">
+      <div class="pl-rows" aria-hidden="true">
+        <div class="pl-row" data-dir="1">Bali based · Working worldwide · Bali based · Working worldwide · Bali based · Working worldwide ·</div>
+        <div class="pl-row" data-dir="-1">UTC+8 · Europe · Asia · Australia · Americas · UTC+8 · Europe · Asia · Australia · Americas ·</div>
+        <div class="pl-row" data-dir="1">Bali based · Working worldwide · Bali based · Working worldwide · Bali based · Working worldwide ·</div>
+        <div class="pl-row" data-dir="-1">UTC+8 · Europe · Asia · Australia · Americas · UTC+8 · Europe · Asia · Australia · Americas ·</div>
+      </div>
+      <p class="pl-now"><span class="pl-city">Bali</span><span class="mono">Local time <time data-clock>--:--</time></span></p>
+    </section>
+
+  </main>
+
+  <!-- FOOTER (black): slides out from under the page; the logo and STUDIO split apart to show the line between -->
+  <div class="ft-wrap">
+  <footer class="ft" id="contact">
+    <img class="ft-water" src="assets/arqui-a-lime.png" alt="" width="1120" height="1200" aria-hidden="true" loading="lazy">
+    <div class="ft-cols">
+      <div class="ft-col">
+        <p class="mono">Connect</p>
+        <a href="#brief">Send brief</a>
+        <a href="https://www.instagram.com/arquistudio.co/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://wa.me/6281215667208?text=Hi%20ARQUI%2C%20I%E2%80%99d%20love%20to%20talk%20about%20my%20brand." target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+      <nav class="ft-nav" aria-label="Footer">
+        <a href="#top">Home</a>
+        <a href="#work">Experiments</a>
+        <a href="#services">Services</a>
+        <a href="#prices">Packages</a>
+        <a href="#studio">Studio</a>
+      </nav>
+      <div class="ft-col">
+        <p class="mono">New project</p>
+        <p class="ft-line">Enough about us. What are we <mark class="hl hl-pink"><i class="sf">b</i>uil<i class="sf">d</i>ing</mark>?</p>
+        <a class="pill pill-arrow pill-light" href="#brief">Send brief</a>
+      </div>
+    </div>
+    <!-- Instagram: one row of the six latest posts. These are fixed images for now; set IG_FEED_URL in v3.js
+         (e.g. a free Behold.so JSON feed connected to @arquistudio.co) and the row fills itself with the real latest posts. -->
+    <div class="ft-ig">
+      <a class="ft-ig-head mono" href="https://www.instagram.com/arquistudio.co/" target="_blank" rel="noopener"><span>@arquistudio.co</span><span>Follow on Instagram &#8599;</span></a>
+      <ul class="ft-ig-grid" data-ig>
+        <li><a href="https://www.instagram.com/arquistudio.co/" target="_blank" rel="noopener"><img src="assets/img/instagram/arqui-notebook.jpg" alt="An ARQUI notebook held over a blurred face: independent creative and growth studio" width="480" height="600" loading="lazy"></a></li>
+        <li><a href="https://www.instagram.com/arquistudio.co/" target="_blank" rel="noopener"><img src="assets/img/instagram/a-new-way.jpg" alt="A new way: lime type over a freckled close-up portrait" width="480" height="600" loading="lazy"></a></li>
+        <li><a href="https://www.instagram.com/arquistudio.co/" target="_blank" rel="noopener"><img src="assets/img/instagram/point-of-view.jpg" alt="Your brand doesn’t need more noise. It needs a point of view." width="480" height="600" loading="lazy"></a></li>
+        <li><a href="https://www.instagram.com/arquistudio.co/" target="_blank" rel="noopener"><img src="assets/img/instagram/industries.jpg" alt="Fashion, beauty, lifestyle, hospitality, wellness, ecommerce: a white-liner portrait" width="480" height="600" loading="lazy"></a></li>
+        <li><a href="https://www.instagram.com/arquistudio.co/" target="_blank" rel="noopener"><img src="assets/img/instagram/red-editorial.jpg" alt="A red fashion editorial with the lime ARQUI a" width="480" height="600" loading="lazy"></a></li>
+        <li><a href="https://www.instagram.com/arquistudio.co/" target="_blank" rel="noopener"><img src="assets/img/instagram/make-a-promise.jpg" alt="Brand: make a promise. A braided portrait with purple paint" width="480" height="600" loading="lazy"></a></li>
+      </ul>
+    </div>
+    <div class="ft-legal">
+      <span><a href="#contact" data-todo="privacy page">Privacy</a><a href="#contact" data-todo="terms page">Terms</a></span>
+      <span>© ARQUI STUDIO <span data-year>2026</span></span>
+    </div>
+    <div class="ft-giant" aria-hidden="true">
+      <span class="ft-half ft-left"><span class="ft-logo"></span></span>
+      <span class="ft-mid mono">Branding, growth &amp;<br>intelligence agency</span>
+      <span class="ft-half ft-right"><span class="ft-studio">STUDIO</span></span>
+    </div>
+  </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
+  <script src="v3.js" defer></script>
 </body>
 </html>

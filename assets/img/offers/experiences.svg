@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <!-- ARQUI Experiences placeholder: a website on a monitor, warm stone room with an arched window -->
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#EDE4D7"/><stop offset=".55" stop-color="#E2D6C5"/><stop offset="1" stop-color="#CDBEA9"/>
+    </linearGradient>
+    <linearGradient id="arch" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFDF8"/><stop offset="1" stop-color="#F4EADB"/>
+    </linearGradient>
+    <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D8C9B3"/><stop offset="1" stop-color="#BBA88E"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9FB4BF"/><stop offset=".55" stop-color="#D9CDB8"/><stop offset="1" stop-color="#B49274"/>
+    </linearGradient>
+    <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#C9C6C0"/><stop offset=".5" stop-color="#F1EFEA"/><stop offset="1" stop-color="#A9A59D"/>
+    </linearGradient>
+    <filter id="blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14"/></filter>
+    <clipPath id="screen"><rect x="138" y="188" width="524" height="320" rx="6"/></clipPath>
+  </defs>
+
+  <!-- room -->
+  <rect width="800" height="800" fill="url(#wall)"/>
+  <path d="M40 620 V170 a150 150 0 0 1 300 0 V620 Z" fill="url(#arch)"/>
+  <path d="M340 620 V170 a150 150 0 0 0 -24 -82 L340 620 Z" fill="#000" opacity=".05"/>
+  <!-- palm shadow on the wall -->
+  <g fill="#6b5a44" opacity=".14" filter="url(#blur)">
+    <path d="M560 60 q120 60 200 170 q-110 -40 -200 -170z"/>
+    <path d="M600 40 q60 120 40 240 q-70 -110 -40 -240z"/>
+    <path d="M520 120 q150 20 250 120 q-140 -10 -250 -120z"/>
+  </g>
+
+  <!-- desk -->
+  <rect y="620" width="800" height="180" fill="url(#desk)"/>
+  <rect y="620" width="800" height="3" fill="#fff" opacity=".5"/>
+  <ellipse cx="400" cy="660" rx="170" ry="16" fill="#3d2f20" opacity=".25" filter="url(#blur)"/>
+
+  <!-- vase -->
+  <ellipse cx="110" cy="618" rx="44" ry="8" fill="#3d2f20" opacity=".25" filter="url(#blur)"/>
+  <path d="M84 616 q-24 -50 4 -96 q22 -18 44 0 q28 46 4 96 z" fill="#A86F4F"/>
+  <path d="M100 520 q10 -60 -6 -120 M106 520 q24 -50 40 -96 M104 520 q-30 -40 -40 -84" stroke="#5f6b4a" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+  <!-- monitor stand -->
+  <path d="M372 520 h56 l14 120 h-84 z" fill="url(#metal)"/>
+  <rect x="330" y="636" width="140" height="10" rx="5" fill="url(#metal)"/>
+  <!-- monitor body -->
+  <rect x="126" y="176" width="548" height="356" rx="16" fill="#E9E7E2"/>
+  <rect x="132" y="182" width="536" height="332" rx="10" fill="#111"/>
+
+  <!-- the website on screen -->
+  <g clip-path="url(#screen)">
+    <rect x="138" y="188" width="524" height="320" fill="url(#sky)"/>
+    <!-- pavilion: roof slab, columns, pool line -->
+    <rect x="250" y="300" width="380" height="34" fill="#C9B59B"/>
+    <rect x="250" y="334" width="380" height="8" fill="#000" opacity=".15"/>
+    <rect x="330" y="342" width="34" height="110" fill="#BFA98C"/>
+    <rect x="520" y="342" width="30" height="110" fill="#B49D80"/>
+    <rect x="138" y="452" width="524" height="56" fill="#A88A6C"/>
+    <rect x="138" y="452" width="230" height="10" fill="#7FB3BC" opacity=".8"/>
+    <g fill="#55663F" opacity=".85">
+      <circle cx="190" cy="350" r="40"/><circle cx="230" cy="380" r="30"/><circle cx="620" cy="360" r="34"/>
+    </g>
+    <rect x="138" y="188" width="524" height="320" fill="url(#shade)"/>
+    <!-- nav -->
+    <text x="156" y="210" font-family="Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="700" fill="#fff" letter-spacing="1.5">ARQUI</text>
+    <g font-family="Helvetica Neue, Arial, sans-serif" font-size="7" fill="#fff" opacity=".85" letter-spacing="1">
+      <text x="480" y="209">WORK</text><text x="516" y="209">STUDIO</text><text x="560" y="209">JOURNAL</text>
+    </g>
+    <rect x="606" y="200" width="42" height="13" rx="6.5" fill="#D9FF65"/>
+    <text x="614" y="209" font-family="Helvetica Neue, Arial, sans-serif" font-size="6.5" font-weight="700" fill="#111">CONTACT</text>
+    <!-- headline -->
+    <text x="156" y="456" font-family="Helvetica Neue, Arial, sans-serif" font-size="24" font-weight="700" fill="#fff" letter-spacing="-.5">Architecture with</text>
+    <text x="156" y="482" font-family="Helvetica Neue, Arial, sans-serif" font-size="24" font-weight="700" fill="#fff" letter-spacing="-.5">a sense of place.</text>
+    <rect x="156" y="492" width="64" height="2" fill="#D9FF65"/>
+  </g>
+  <!-- glass glare -->
+  <path d="M132 182 L360 182 L210 514 L132 514 Z" fill="#fff" opacity=".05"/>
+</svg>
