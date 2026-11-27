@@ -18,6 +18,8 @@ import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 const hero = document.querySelector('.hero');
 const canvas = document.querySelector('[data-a3d]');
 const motionOn = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// phones and tablets: no hover, so no water ripples, and a lower resolution — their GPUs can't afford the extra passes
+const touch = !window.matchMedia('(pointer: fine)').matches;
 
 function fail() { hero && hero.classList.add('no-3d'); }
 
@@ -27,11 +29,11 @@ async function start() {
   try {
     // with motion on, the scene is drawn (with its own multisampling) into an off-screen image and only a
     // flat quad reaches the canvas, so the canvas itself needs no antialiasing
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: !motionOn, alpha: true, powerPreference: 'high-performance' });
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: !motionOn || touch, alpha: true, powerPreference: 'high-performance' });
   } catch (e) { fail(); return; }
   // capped at 1.5: on retina screens 2× means 4× the pixels for the glass, the off-screen image and the
   // water, which is what made scrolling stutter; at 1.5 it looks the same and costs about half
-  renderer.setPixelRatio(Math.min(1.5, window.devicePixelRatio || 1));
+  renderer.setPixelRatio(Math.min(touch ? 1.25 : 1.5, window.devicePixelRatio || 1));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   // no tone mapping: the brand lime and the hero grey come out exactly as specified (#D9FF65, #1C1C1C)
   renderer.toneMapping = THREE.NoToneMapping;
@@ -265,7 +267,7 @@ async function start() {
   const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2));
   const flat = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
   const quadScene = new THREE.Scene(); quadScene.add(quad);
-  let sceneRT = null, simA = null, simB = null, water = motionOn;
+  let sceneRT = null, simA = null, simB = null, water = motionOn && !touch;
   const vert = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
   const simMat = new THREE.ShaderMaterial({
     uniforms: { uPrev: { value: null }, uTexel: { value: new THREE.Vector2() }, uMouse: { value: new THREE.Vector2(-1, -1) }, uDrop: { value: 0 }, uAspect: { value: 1 } },

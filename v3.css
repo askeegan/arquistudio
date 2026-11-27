@@ -378,6 +378,11 @@ main > section:not(.hero) { position: relative; z-index: 1; }
 .svc.is-h .svc-row { width: max-content; overflow: visible; scroll-snap-type: none; cursor: auto; gap: clamp(16px, 2vw, 32px); padding: 0 var(--gut); will-change: transform; }
 .svc.is-h .svc-card { flex: 0 0 min(30vw, 34svh); min-width: 0; }
 @media (max-width: 760px) { .svc.is-h .svc-card { flex-basis: min(78vw, 42svh); } }
+/* where supported, the slide is a scroll-driven animation (runs in step with the scroll; v3.js sets the distances).
+   "contain" = from the section's top reaching the top of the screen to its bottom reaching the bottom: the pinned stretch */
+.svc.is-sd { view-timeline: --svc block; }
+.svc.is-sd .svc-row { animation: svc-slide linear both; animation-timeline: --svc; animation-range: contain 0% contain 100%; }
+@keyframes svc-slide { from { transform: translate3d(var(--svc-from, 0px), 0, 0); } to { transform: translate3d(var(--svc-to, 0px), 0, 0); } }
 
 /* iPad portrait and phones: services and prices become swipeable rows of cards that snap into place,
    with the next card peeking in from the right so it is clear there is more */

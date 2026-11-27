@@ -22,6 +22,10 @@
   var svc = $('.svc'), svcPin = svc && $('.svc-pin', svc), svcRow = svc && $('.svc-row', svc);
   var svcFrom = 0, svcTravel = 0;
   if (svc && svcPin && svcRow && motionOn) svc.classList.add('is-h');
+  // Where the browser can tie an animation to the scroll itself (CSS scroll-driven animations), the row is
+  // moved by CSS: it then moves in the same frame as the page, with no lag behind fast touch scrolling.
+  var svcCSS = !!(window.CSS && CSS.supports && CSS.supports('animation-timeline: view()') && CSS.supports('animation-range: contain 0% contain 100%'));
+  if (svc && svc.classList.contains('is-h') && svcCSS) svc.classList.add('is-sd');
   function sizeSvc() {
     if (!svc || !svc.classList.contains('is-h')) return;
     var W = window.innerWidth, rowW = svcRow.scrollWidth;
@@ -29,9 +33,11 @@
     var to = Math.min(0, W - rowW);                 // ...and the row ends with its last card at the right edge
     svcTravel = svcFrom - to;
     svc.style.height = (window.innerHeight + svcTravel) + 'px';   // one screen pinned + 1px of scroll per px of travel
+    svcRow.style.setProperty('--svc-from', svcFrom.toFixed(1) + 'px');
+    svcRow.style.setProperty('--svc-to', to.toFixed(1) + 'px');
   }
   function svcFrame() {
-    if (!svcTravel) return;
+    if (!svcTravel || svcCSS) return;
     var p = clamp(-svc.getBoundingClientRect().top / svcTravel);
     svcRow.style.transform = 'translate3d(' + (svcFrom - p * svcTravel).toFixed(1) + 'px,0,0)';
   }
@@ -146,7 +152,7 @@
     // the copy and button stay sharp until the headline is already flying apart
     var ts = clamp((e - 0.25) / 0.45);
     blastSoft.forEach(function (el) {
-      el.style.filter = ts > 0 ? 'blur(' + (ts * 14).toFixed(1) + 'px)' : '';
+      el.style.filter = ts > 0 && finePointer ? 'blur(' + (ts * 14).toFixed(1) + 'px)' : '';   // blur is too heavy for phones
       el.style.transform = ts > 0 ? 'translateY(' + (ts * 90).toFixed(1) + 'px)' : '';
       el.style.opacity = ts > 0 ? (1 - ts).toFixed(3) : '';
     });
@@ -534,7 +540,8 @@
   // (The work list isn't moved itself: its posters are position: fixed and a transform would break them.)
   // (The "a" section is left out: it follows the white intro, so rising out of the depth there
   // opened a dark gap between two white sections. It now carries straight on from the intro.)
-  var depthEls = ['.intro', '.wk-head', '.svc', '.place'].map(function (s) { return $(s); }).filter(Boolean);
+  // (desktop only: on phones these big tilted, rounded-clipped layers were too heavy and stuttered)
+  var depthEls = finePointer ? ['.intro', '.wk-head', '.svc', '.place'].map(function (s) { return $(s); }).filter(Boolean) : [];
   depthEls.forEach(function (el) { el.setAttribute('data-depth', ''); });
   // letter zoom: the "a"-shaped mask grows 1 → 61× (eased) from --p .42 to .68, around a point in its thick
   // right stroke. Only the mask grows; the photos behind go from "fits the letter" to their real
