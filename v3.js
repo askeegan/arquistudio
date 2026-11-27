@@ -28,11 +28,17 @@
   if (svc && svc.classList.contains('is-h') && svcCSS) svc.classList.add('is-sd');
   function sizeSvc() {
     if (!svc || !svc.classList.contains('is-h')) return;
+    // measure the row in its pinned layout (cards sized to fit the screen's height, side by side)
+    svc.classList.add('is-pin');
     var W = window.innerWidth, rowW = svcRow.scrollWidth;
-    svcFrom = W * 0.65;                             // the first card starts 65% across the screen
-    var to = Math.min(0, W - rowW);                 // ...and the row ends with its last card at the right edge
+    // the row starts in its normal place (first card at the page margin) and slides left just far enough to
+    // bring the last card in; if all the cards already fit on screen there's nothing to slide, so no pin and
+    // the cards go back to filling the width as normal
+    svcFrom = 0;
+    var to = Math.min(0, W - rowW);
     svcTravel = svcFrom - to;
-    svc.style.height = (window.innerHeight + svcTravel) + 'px';   // one screen pinned + 1px of scroll per px of travel
+    svc.classList.toggle('is-pin', svcTravel > 1);
+    svc.style.height = svcTravel > 1 ? (window.innerHeight + svcTravel) + 'px' : '';   // one screen pinned + 1px of scroll per px of travel
     svcRow.style.setProperty('--svc-from', svcFrom.toFixed(1) + 'px');
     svcRow.style.setProperty('--svc-to', to.toFixed(1) + 'px');
   }
