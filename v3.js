@@ -18,6 +18,24 @@
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   var clamp = function (v) { return Math.min(1, Math.max(0, v)); };
 
+  // services scroll sideways as you scroll down (with motion on); set up first so the drag code below skips it
+  var svc = $('.svc'), svcPin = svc && $('.svc-pin', svc), svcRow = svc && $('.svc-row', svc);
+  var svcFrom = 0, svcTravel = 0;
+  if (svc && svcPin && svcRow && motionOn) svc.classList.add('is-h');
+  function sizeSvc() {
+    if (!svc || !svc.classList.contains('is-h')) return;
+    var W = window.innerWidth, rowW = svcRow.scrollWidth;
+    svcFrom = W * 0.65;                             // the first card starts 65% across the screen
+    var to = Math.min(0, W - rowW);                 // ...and the row ends with its last card at the right edge
+    svcTravel = svcFrom - to;
+    svc.style.height = (window.innerHeight + svcTravel) + 'px';   // one screen pinned + 1px of scroll per px of travel
+  }
+  function svcFrame() {
+    if (!svcTravel) return;
+    var p = clamp(-svc.getBoundingClientRect().top / svcTravel);
+    svcRow.style.transform = 'translate3d(' + (svcFrom - p * svcTravel).toFixed(1) + 'px,0,0)';
+  }
+
   // ---------- booking ----------
   // Paste the booking page address here (for example a Cal.com or Calendly link).
   // Every link marked data-book then goes straight to it; offer buttons also pass the offer name.
@@ -270,6 +288,7 @@
   // ---------- 6. sideways card rows (services, prices): drag with the mouse, dots show where you are ----------
   // On iPad and phone these rows slide (CSS); the dots appear only when a row is wider than the screen.
   $$('[data-drag]').forEach(function (row) {
+    if (row.closest('.is-h')) return;   // services: moved by the page scroll instead (svcFrame)
     var cards = Array.prototype.filter.call(row.children, function (c) { return c.nodeType === 1; });
     var dots = document.createElement('div');
     dots.className = 'sl-dots';
@@ -569,6 +588,7 @@
       drawRing(clamp((lp - 0.68) / 0.27));
     }
     workScroll();
+    svcFrame();
     footerScroll();
     // prices intro: 0 when its top is at the bottom of the screen, 1 once it is 45% of the way up
     if (prIntro) {
@@ -591,10 +611,10 @@
   // wasn't being given frames, e.g. a background tab or a hidden preview pane.
   function onScroll() { frame(); }
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', function () { sizeFooter(); measureBlast(); onScroll(); });
-  window.addEventListener('load', function () { sizeFooter(); measureBlast(); onScroll(); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { sizeFooter(); measureBlast(); onScroll(); });
-  sizeFooter(); measureBlast(); onScroll();
+  window.addEventListener('resize', function () { sizeSvc(); sizeFooter(); measureBlast(); onScroll(); });
+  window.addEventListener('load', function () { sizeSvc(); sizeFooter(); measureBlast(); onScroll(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { sizeSvc(); sizeFooter(); measureBlast(); onScroll(); });
+  sizeSvc(); sizeFooter(); measureBlast(); onScroll();
 
   // ---------- smooth scroll on desktop ----------
   // Lenis drives scrolling from animation frames, so it only starts once a frame has actually run;
@@ -604,6 +624,8 @@
     if (!motionOn || !finePointer || typeof window.Lenis !== 'function') return;
     var lenis = new window.Lenis({ duration: 1.15, easing: function (t) { return 1 - Math.pow(1 - t, 4); } });
     window.arquiLenis = lenis;   // the burger menu pauses it while open
+    // Lenis reports every scroll step itself; keeping the window listener too ran every effect twice a frame
+    window.removeEventListener('scroll', onScroll);
     lenis.on('scroll', onScroll);
     (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(0);
     $$('a[href^="#"]').forEach(function (a) {

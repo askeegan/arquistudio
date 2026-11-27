@@ -320,6 +320,8 @@
 
     <!-- 04b SERVICES (black, straight after the drawing): a title spread across the width, then a row of cards -->
     <section class="svc" id="services" aria-labelledby="svc-title">
+      <!-- .svc-pin holds still while you scroll; the row of offers slides in from the right and moves left (v3.js) -->
+      <div class="svc-pin">
       <h2 class="svc-title" id="svc-title"><span>What</span><span>we</span><span>do</span></h2>
       <!-- Three offers. Each "Book" link jumps to the brief form (#brief) with the closest package picked.
            The packages and prices are in the next section (#prices). -->
@@ -346,6 +348,7 @@
           <a class="pill pill-arrow pill-light svc-book" href="#brief" data-package="Retainer">Book Intelligence</a>
         </article>
       </div>
+      </div>
     </section>
 
     <!-- 05 FEATURED (black, continues the letter): auto-playing slides, names split into big letter blocks -->
@@ -362,7 +365,7 @@
         <h2 class="fs-name"><span class="vh">Verdéa Skincare</span>
           <span class="fs-logo fs-logo-verdea" aria-hidden="true"><b>VERDÉA</b><i>SKINCARE</i></span>
         </h2>
-        <p class="fs-tag">Skincare, <mark class="hl hl-yellow">r<i class="sf">oo</i>ted</mark> in nature</p>
+        <p class="fs-tag fs-tag-verdea"><em>Healthy skin,</em> <span>a cleaner planet</span></p>
         <p class="fs-meta mono">Experiment 01 · Skincare identity + campaign</p>
       </div>
       <div class="fs fs-cinder" data-name="CINDER" aria-roledescription="slide" aria-label="2 of 2" aria-hidden="true">
@@ -380,7 +383,7 @@
             <b>CINDER</b><i>COFFEE</i>
           </span>
         </h2>
-        <p class="fs-tag">Coffee for better <mark class="hl hl-orange"><i class="sf">m</i>or<i class="sf">n</i>ings</mark></p>
+        <p class="fs-tag fs-tag-cinder"><span>Coffee for</span> <b>better mornings</b></p>
         <p class="fs-meta mono">Experiment 02 · Café identity + packaging</p>
       </div>
       <div class="fs-bar">

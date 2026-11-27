@@ -244,6 +244,16 @@ main > section:not(.hero) { position: relative; z-index: 1; }
 .fs-meta { position: absolute; left: 50%; bottom: 22px; z-index: 3; transform: translateX(-50%); opacity: 0; transition: opacity .8s var(--ease) .7s; }
 .fs.is-on .fs-tag { opacity: 1; transform: none; }
 .fs.is-on .fs-meta { opacity: .7; }
+/* slide headlines, each in its own brand's voice (not ARQUI's):
+   Verdéa: soft sage, an elegant serif italic over light, widely spaced Montserrat (like its logo and billboard);
+   Cinder: warm cream, a small spaced kicker over heavy Montserrat caps (like its cups and bags) */
+.fs-tag-verdea, .fs-tag-cinder { top: 88px; display: grid; justify-items: end; gap: .3em; letter-spacing: 0; }
+.fs-tag-verdea { color: #D3E2BA; }
+.fs-tag-verdea em { font: italic 400 clamp(2.2rem, 4.6vw, 4.8rem)/1 var(--serif); letter-spacing: -.01em; }
+.fs-tag-verdea span { font: 300 clamp(.8rem, 1.25vw, 1.25rem)/1 'Montserrat', sans-serif; letter-spacing: .42em; margin-right: -.42em; text-transform: uppercase; }
+.fs-tag-cinder { color: #F2E7D5; gap: .45em; }
+.fs-tag-cinder span { font: 500 clamp(.72rem, 1vw, 1rem)/1 'Montserrat', sans-serif; letter-spacing: .5em; margin-right: -.5em; text-transform: uppercase; }
+.fs-tag-cinder b { font: 800 clamp(1.9rem, 4vw, 4.2rem)/.92 'Montserrat', sans-serif; letter-spacing: -.01em; text-transform: uppercase; }
 .fs-bar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; padding: 18px var(--gut); display: flex; justify-content: space-between; align-items: center; }
 .fs-dots { display: flex; gap: 6px; position: absolute; left: 50%; bottom: 48px; transform: translateX(-50%); }
 .fs-dots button { width: 34px; height: 14px; display: grid; align-items: center; }
@@ -359,6 +369,15 @@ main > section:not(.hero) { position: relative; z-index: 1; }
 .sl-dots button { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 999px; background: rgba(255, 255, 255, .3); cursor: pointer; transition: width .4s var(--ease), background .4s var(--ease); }
 .sl-dots button.is-on { width: 22px; background: var(--white); }
 .pr-grid.is-drag { cursor: grabbing; scroll-snap-type: none; }
+
+/* services, scroll-driven (class is-h, added by v3.js when motion is on): the title and cards hold still
+   on screen while you scroll down, and the row of cards slides in from the right and travels left.
+   The section's height (set by v3.js) is one screen plus that sideways travel. */
+.svc.is-h { padding: 0; }
+.svc.is-h .svc-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding: clamp(84px, 8vw, 116px) 0 clamp(20px, 3vw, 40px); }
+.svc.is-h .svc-row { width: max-content; overflow: visible; scroll-snap-type: none; cursor: auto; gap: clamp(16px, 2vw, 32px); padding: 0 var(--gut); will-change: transform; }
+.svc.is-h .svc-card { flex: 0 0 min(30vw, 34svh); min-width: 0; }
+@media (max-width: 760px) { .svc.is-h .svc-card { flex-basis: min(78vw, 42svh); } }
 
 /* iPad portrait and phones: services and prices become swipeable rows of cards that snap into place,
    with the next card peeking in from the right so it is clear there is more */
@@ -490,6 +509,10 @@ main > section:not(.hero) { position: relative; z-index: 1; }
   .fs-name { font-size: 2.8rem; letter-spacing: .1em; top: 76px; }
   .fs-tag { top: 128px; left: var(--gut); right: auto; text-align: left; font-size: 1.2rem; }
   .fs-cinder .fs-tag { top: 140px; }   /* clears the taller Cinder logo (bean + name + COFFEE) */
+  .fs-tag-verdea, .fs-tag-cinder { justify-items: start; }
+  .fs-tag-verdea em { font-size: 2rem; }
+  .fs-tag-verdea span, .fs-tag-cinder span { font-size: .7rem; }
+  .fs-tag-cinder b { font-size: 1.7rem; }
   /* phones: the cards sit in the space between the tagline (--top) and the dots/caption at the bottom,
      sized so two rows of two always fit there, so they can never slide up under the tagline */
   .fs-media { --top: 198px; place-items: start center; padding-top: var(--top);

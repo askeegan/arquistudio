@@ -25,9 +25,13 @@ async function start() {
   if (!canvas) return;
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    // with motion on, the scene is drawn (with its own multisampling) into an off-screen image and only a
+    // flat quad reaches the canvas, so the canvas itself needs no antialiasing
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: !motionOn, alpha: true, powerPreference: 'high-performance' });
   } catch (e) { fail(); return; }
-  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  // capped at 1.5: on retina screens 2× means 4× the pixels for the glass, the off-screen image and the
+  // water, which is what made scrolling stutter; at 1.5 it looks the same and costs about half
+  renderer.setPixelRatio(Math.min(1.5, window.devicePixelRatio || 1));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   // no tone mapping: the brand lime and the hero grey come out exactly as specified (#D9FF65, #1C1C1C)
   renderer.toneMapping = THREE.NoToneMapping;
@@ -390,12 +394,21 @@ async function start() {
   hero.classList.add('has-3d');
   render(0);
   if (!motionOn) return;
+  // The hero is sticky for the whole page, so it never leaves the screen as far as the browser is concerned:
+  // it sits under every later section. Render only while part of it can actually be seen, i.e. until the
+  // intro that follows it has fully slid over it (and while the page tab is visible). Once covered it keeps
+  // showing its last frame, which is what peeks out darkened around the later sections.
+  const cover = hero.nextElementSibling;
+  const visible = () => !document.hidden && (!cover || cover.getBoundingClientRect().top > 0);
   let running = false, raf = 0;
-  const loop = (t) => { render(t); if (running) raf = requestAnimationFrame(loop); };
-  new IntersectionObserver((e) => {
-    if (e[0].isIntersecting && !running) { running = true; raf = requestAnimationFrame(loop); }
-    else if (!e[0].isIntersecting) { running = false; cancelAnimationFrame(raf); }
-  }).observe(hero);
+  const loop = (t) => {
+    if (!visible()) { running = false; return; }
+    render(t); raf = requestAnimationFrame(loop);
+  };
+  const wake = () => { if (!running && visible()) { running = true; raf = requestAnimationFrame(loop); } };
+  window.addEventListener('scroll', wake, { passive: true });
+  document.addEventListener('visibilitychange', wake);
+  wake();
 }
 
 start().catch(fail);
