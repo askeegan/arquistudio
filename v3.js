@@ -302,6 +302,8 @@
     });
   }
   var linkW = [], workOut = false;
+  var workBar = $('.wk-bar'), posterH = 0;
+  function sizePoster() { var p = $('.wk-poster'); posterH = p ? p.offsetHeight : 0; }
   function sizeWork() { linkW = rows.map(function (row) { return $('.wk-link', row).offsetWidth; }); }
   function workScroll() {
     if (!work || !rows.length) return;
@@ -312,7 +314,7 @@
       return;
     }
     workOut = false;
-    if (linkW.length !== rows.length) sizeWork();
+    if (linkW.length !== rows.length) { sizeWork(); sizePoster(); }
     // read every position first, then write: mixing the two forced a fresh layout for each row, every frame
     var mid = vh / 2, best = -1, bestD = Infinity;
     var tops = rows.map(function (row) { return row.getBoundingClientRect(); });
@@ -323,7 +325,11 @@
     // while the middle of the screen is within the list, the nearest name is on (rows have gaps between them,
     // so this keeps a poster up the whole way through instead of blinking off between names)
     var first = tops[0], last = tops[tops.length - 1];
-    setWork(mid >= first.top - 40 && mid <= last.bottom + 40 ? best : -1);
+    // ...but the image switches off before the bar under the list ("ARQUI Experiments | Send brief") reaches it,
+    // so they never overlap (with room for the image's fade-out)
+    var bar = workBar && workBar.getBoundingClientRect(), posterBottom = mid + (posterH || 0) / 2;
+    var clear = !bar || bar.top > posterBottom + 60;
+    setWork(mid >= first.top - 40 && mid <= last.bottom + 40 && clear ? best : -1);
     if (motionOn && finePointer) {
       // Each row drifts on its own clock: 0 when the row's top enters at the bottom of the screen,
       // 5% of its width once its top is 7% of a screen above the top, eased out. Even rows go left, odd rows right.
