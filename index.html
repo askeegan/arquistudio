@@ -20,11 +20,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&family=Baskervville:ital,wght@0,400;1,400&family=Space+Mono&family=Montserrat:wght@300;500;800&display=swap" rel="stylesheet">
   <link rel="preload" href="assets/fonts/open-sauce-sans-500.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="v3.css">
+  <link rel="stylesheet" href="v3.css?v=20261129e">
   <script>document.documentElement.classList.add('js', 'is-loading');</script>
   <!-- three.js for the 3D "a" in the hero, loaded as modules from the CDN (version pinned) -->
   <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
-  <script type="module" src="v3-a3d.js"></script>
+  <script type="module" src="v3-a3d.js?v=20261129e"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -58,11 +58,11 @@
   <!-- full-screen menu for iPad and phone (opened by .hd-burger, see v3.js) -->
   <div class="mnav" id="mnav" aria-label="Menu" role="dialog" aria-modal="true" hidden>
     <nav class="mnav-links" aria-label="Main">
-      <a href="#work"><span class="mono">01</span>Experiments</a>
-      <a href="#services"><span class="mono">02</span>Services</a>
-      <a href="#prices"><span class="mono">03</span>Packages</a>
-      <a href="#studio"><span class="mono">04</span>Studio</a>
-      <a href="#brief"><span class="mono">05</span>Contact</a>
+      <a href="#work">Experiments</a>
+      <a href="#services">Services</a>
+      <a href="#prices">Packages</a>
+      <a href="#studio">Studio</a>
+      <a href="#brief">Contact</a>
     </nav>
     <div class="mnav-foot">
       <a class="hero-cta" href="https://calendly.com/anna-arquistudio/30min" target="_blank" rel="noopener">Chat to Founder <i aria-hidden="true"></i></a>
@@ -102,7 +102,7 @@
       <div class="in-wave" aria-hidden="true"></div>
       <h2 class="intro-title" id="intro-title">
         <span class="it-line" data-rise>Brand arquitectures.</span>
-        <span class="it-img" data-rise data-flick aria-hidden="true">
+        <span class="it-img" data-rise data-flick="scroll" aria-hidden="true">
           <img class="is-on" src="assets/img/intro-freckles.jpg" alt="" width="1000" height="1294" style="object-position: 50% 42%" loading="lazy">
           <img src="assets/img/intro-diary.jpg?v=2" alt="" width="1080" height="1350" style="object-position: 50% 50%" loading="lazy">
           <img src="assets/img/intro-motion.jpg" alt="" width="1000" height="1174" style="object-position: 50% 48%" loading="lazy">
@@ -110,7 +110,7 @@
         <span class="it-line" data-rise>Digital futures.</span>
       </h2>
       <p class="intro-copy" data-rise>We combine <mark class="hl hl-blue">h<i class="sf">u</i>man imagi<i class="sf">n</i>ation</mark> with <mark class="hl hl-yellow"><i class="sf">a</i>rtificial in<i class="sf">te</i>lligence</mark> to create distinctive identities, immersive <mark class="hl hl-pink"><i class="sf">b</i>rand w<i class="sf">o</i>rlds</mark> and exceptional digital experiences. No recycled ideas. No predictable aesthetics. We don&rsquo;t follow the future. We <mark class="hl hl-orange"><i class="sf">d</i>es<i class="sf">i</i>gn</mark> it.</p>
-      <a class="pill pill-arrow" href="#brief" data-rise>Send brief</a>
+      <a class="pill" href="#brief" data-rise>Send brief</a>
       </div>
     </section>
 
@@ -121,53 +121,53 @@
     <section class="work" data-light id="work" aria-labelledby="work-title">
       <header class="wk-head">
         <h2 class="mono" id="work-title">ARQUI Experiments</h2>
-        <p class="mono">Self-initiated brand concepts · Fictional brands, not clients</p>
+        <p class="mono">Self-initiated brand concepts | Fictional brands, not clients</p>
       </header>
       <ol class="wk-list" data-work>
         <li class="wk-row" style="--x: -5vw; --ink-d: #F4D6CF; --ink-l: #B8645A">
-          <a class="wk-link" href="#work" aria-label="Bad Muse, lingerie label concept"><span class="wk-n">01</span><span class="wk-t">Bad Muse</span></a>
+          <a class="wk-link" href="#work" aria-label="Bad Muse, lingerie label concept"><span class="wk-t">Bad Muse</span></a>
           <div class="wk-poster" aria-hidden="true">
             <img src="assets/img/experiments/bad-muse.jpg" alt="" width="1000" height="1294" loading="lazy">
           </div>
-          <span class="wk-ink" aria-hidden="true"><span><span class="wk-n">01</span><span class="wk-t">Bad Muse</span></span></span>
-          <span class="wk-ink is-l" aria-hidden="true"><span><span class="wk-n">01</span><span class="wk-t">Bad Muse</span></span></span>
+          <span class="wk-ink" aria-hidden="true"><span><span class="wk-t">Bad Muse</span></span></span>
+          <span class="wk-ink is-l" aria-hidden="true"><span><span class="wk-t">Bad Muse</span></span></span>
         </li>
         <li class="wk-row" style="--x: 6vw; --ink-d: #F2F2F2; --ink-l: #3A3A3A">
-          <a class="wk-link" href="#work" aria-label="Court Cult, tennis club concept"><span class="wk-n">02</span><span class="wk-t">Court Cult</span></a>
+          <a class="wk-link" href="#work" aria-label="Court Cult, tennis club concept"><span class="wk-t">Court Cult</span></a>
           <div class="wk-poster" aria-hidden="true">
             <img src="assets/img/experiments/court-cult.jpg" alt="" width="1000" height="1294" loading="lazy">
           </div>
-          <span class="wk-ink" aria-hidden="true"><span><span class="wk-n">02</span><span class="wk-t">Court Cult</span></span></span>
-          <span class="wk-ink is-l" aria-hidden="true"><span><span class="wk-n">02</span><span class="wk-t">Court Cult</span></span></span>
+          <span class="wk-ink" aria-hidden="true"><span><span class="wk-t">Court Cult</span></span></span>
+          <span class="wk-ink is-l" aria-hidden="true"><span><span class="wk-t">Court Cult</span></span></span>
         </li>
         <li class="wk-row" style="--x: -2vw; --ink-d: #E9C98A; --ink-l: #1A1A1A">
-          <a class="wk-link" href="#work" aria-label="Somé, jewellery studio concept"><span class="wk-n">03</span><span class="wk-t">Somé</span></a>
+          <a class="wk-link" href="#work" aria-label="Somé, jewellery studio concept"><span class="wk-t">Somé</span></a>
           <div class="wk-poster" aria-hidden="true">
             <img src="assets/img/experiments/some.jpg" alt="" width="1000" height="1294" loading="lazy">
           </div>
-          <span class="wk-ink" aria-hidden="true"><span><span class="wk-n">03</span><span class="wk-t">Somé</span></span></span>
-          <span class="wk-ink is-l" aria-hidden="true"><span><span class="wk-n">03</span><span class="wk-t">Somé</span></span></span>
+          <span class="wk-ink" aria-hidden="true"><span><span class="wk-t">Somé</span></span></span>
+          <span class="wk-ink is-l" aria-hidden="true"><span><span class="wk-t">Somé</span></span></span>
         </li>
         <li class="wk-row" style="--x: 9vw; --ink-d: #FF4A3D; --ink-l: #8B3A1E">
-          <a class="wk-link" href="#work" aria-label="mu, creative studio concept"><span class="wk-n">04</span><span class="wk-t">mu</span></a>
+          <a class="wk-link" href="#work" aria-label="mu, creative studio concept"><span class="wk-t">mu</span></a>
           <div class="wk-poster" aria-hidden="true">
             <img src="assets/img/experiments/mu.jpg" alt="" width="1000" height="1294" loading="lazy">
           </div>
-          <span class="wk-ink" aria-hidden="true"><span><span class="wk-n">04</span><span class="wk-t">mu</span></span></span>
-          <span class="wk-ink is-l" aria-hidden="true"><span><span class="wk-n">04</span><span class="wk-t">mu</span></span></span>
+          <span class="wk-ink" aria-hidden="true"><span><span class="wk-t">mu</span></span></span>
+          <span class="wk-ink is-l" aria-hidden="true"><span><span class="wk-t">mu</span></span></span>
         </li>
         <li class="wk-row" style="--x: -7vw; --ink-d: #23FFE6; --ink-l: #6A5CFF">
-          <a class="wk-link" href="#work" aria-label="Aftr Human, future-tech brand concept"><span class="wk-n">05</span><span class="wk-t">Aftr Human</span></a>
+          <a class="wk-link" href="#work" aria-label="Aftr Human, future-tech brand concept"><span class="wk-t">Aftr Human</span></a>
           <div class="wk-poster" aria-hidden="true">
             <img src="assets/img/experiments/aftr-human.jpg" alt="" width="1000" height="1294" loading="lazy">
           </div>
-          <span class="wk-ink" aria-hidden="true"><span><span class="wk-n">05</span><span class="wk-t">Aftr Human</span></span></span>
-          <span class="wk-ink is-l" aria-hidden="true"><span><span class="wk-n">05</span><span class="wk-t">Aftr Human</span></span></span>
+          <span class="wk-ink" aria-hidden="true"><span><span class="wk-t">Aftr Human</span></span></span>
+          <span class="wk-ink is-l" aria-hidden="true"><span><span class="wk-t">Aftr Human</span></span></span>
         </li>
       </ol>
       <div class="wk-bar">
-        <span class="mono">ARQUI Experiments · 05 brand concepts</span>
-        <a class="pill pill-arrow" href="#brief">Send brief</a>
+        <span class="mono">ARQUI Experiments | Brand concepts</span>
+        <a class="pill" href="#brief">Send brief</a>
       </div>
     </section>
 
@@ -328,21 +328,21 @@
       <div class="svc-row" data-drag tabindex="0" aria-label="Our three offers">
         <article class="svc-card" data-rise>
           <div class="svc-img"><img src="assets/img/offers/sprints.jpg" alt="Your brand/website in 1 day: a runner by the city river, in black and white" width="1080" height="1350" loading="lazy"></div>
-          <p class="mono">01 · Focused sprints</p>
+          <p class="mono">Focused sprints</p>
           <h3 class="svc-name">Sprints</h3>
           <p class="svc-copy">Brand architecture, digital landing pages, <mark class="hl hl-blue">1&#8209;day <i class="sf">A</i>I we<i class="sf">b</i>sites</mark>, and email foundations delivered in focused sprints.</p>
           <a class="pill pill-arrow pill-light svc-book" href="#brief" data-package="Sprint">Book a Sprint</a>
         </article>
         <article class="svc-card" data-rise>
           <div class="svc-img"><img src="assets/img/offers/experiences.jpg" alt="Behind your brand: a brand board clipped into an open envelope, from your vision to a premium brand experience" width="1080" height="1350" loading="lazy"></div>
-          <p class="mono">02 · Full brand + digital</p>
+          <p class="mono">Full brand + digital</p>
           <h3 class="svc-name">Experiences</h3>
           <p class="svc-copy">Complete brand and digital transformations, including strategic identity, <mark class="hl hl-yellow"><i class="sf">p</i>remi<i class="sf">u</i>m websites</mark>, and ecommerce experiences.</p>
           <a class="pill pill-arrow pill-light svc-book" href="#brief" data-package="Full Arquitecture">Book an Experience</a>
         </article>
         <article class="svc-card" data-rise>
           <div class="svc-img"><img src="assets/img/offers/intelligence.jpg" alt="Your brand automated: a poster with large black AI letters, discover how AI can transform your business" width="1080" height="1350" loading="lazy"></div>
-          <p class="mono">03 · Monthly, ongoing</p>
+          <p class="mono">Monthly, ongoing</p>
           <h3 class="svc-name">Intelligence</h3>
           <p class="svc-copy"><mark class="hl hl-pink"><i class="sf">A</i>I work<i class="sf">f</i>lows</mark>, content production, CRM automation, optimization, and ongoing creative support.</p>
           <a class="pill pill-arrow pill-light svc-book" href="#brief" data-package="Retainer">Book Intelligence</a>
@@ -366,7 +366,7 @@
           <span class="fs-logo fs-logo-verdea" aria-hidden="true"><b>VERDÉA</b><i>SKINCARE</i></span>
         </h2>
         <p class="fs-tag fs-tag-verdea"><em>Healthy skin,</em> <span>a cleaner planet</span></p>
-        <p class="fs-meta mono">Experiment 01 · Skincare identity + campaign</p>
+        <p class="fs-meta mono">Experiment 01 | Skincare identity + campaign</p>
       </div>
       <div class="fs fs-cinder" data-name="CINDER" aria-roledescription="slide" aria-label="2 of 2" aria-hidden="true">
         <div class="fs-media">
@@ -384,7 +384,7 @@
           </span>
         </h2>
         <p class="fs-tag fs-tag-cinder"><span>Coffee for</span> <b>better mornings</b></p>
-        <p class="fs-meta mono">Experiment 02 · Café identity + packaging</p>
+        <p class="fs-meta mono">Experiment 02 | Café identity + packaging</p>
       </div>
       <div class="fs-bar">
         <a class="mono fs-all" href="#work">ARQUI Experiments</a>
@@ -523,7 +523,7 @@
         </label>
         <!-- spam trap: hidden from people, bots fill it in and get dropped -->
         <label class="bf-trap" aria-hidden="true">Website <input name="company_website" type="text" tabindex="-1" autocomplete="off"></label>
-        <button class="bf-send pill-arrow" type="submit">Send brief</button>
+        <button class="bf-send" type="submit">Send brief</button>
         <p class="bf-status" role="status" aria-live="polite"></p>
       </form>
       <div class="bf-done" hidden>
@@ -567,7 +567,7 @@
       <div class="ft-col">
         <p class="mono">New project</p>
         <p class="ft-line">Enough about us. What are we <mark class="hl hl-pink"><i class="sf">b</i>uil<i class="sf">d</i>ing</mark>?</p>
-        <a class="pill pill-arrow pill-light" href="#brief">Send brief</a>
+        <a class="pill pill-light" href="#brief">Send brief</a>
       </div>
     </div>
     <!-- Instagram: one row of the six latest posts. These are fixed images for now; set IG_FEED_URL in v3.js
@@ -584,7 +584,7 @@
       </ul>
     </div>
     <div class="ft-legal">
-      <span><a href="#contact" data-todo="privacy page">Privacy</a><a href="#contact" data-todo="terms page">Terms</a></span>
+      <span><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></span>
       <span>© ARQUI STUDIO <span data-year>2026</span></span>
     </div>
     <div class="ft-giant" aria-hidden="true">
@@ -596,6 +596,6 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
-  <script src="v3.js" defer></script>
+  <script src="v3.js?v=20261129e" defer></script>
 </body>
 </html>

@@ -14,6 +14,9 @@
   var root = document.documentElement;
   var motionOn = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var finePointer = window.matchMedia('(pointer: fine)').matches;
+  // On iPhone, Safari scrolls at 120 Hz on its own thread but scroll-tied effects only update at ~60 Hz,
+  // so anything moved on every scroll step visibly lags the page. Phones get timed versions instead (is-touch).
+  if (!finePointer) document.documentElement.classList.add('is-touch');
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   var clamp = function (v) { return Math.min(1, Math.max(0, v)); };
@@ -38,7 +41,7 @@
     var to = Math.min(0, W - rowW);
     svcTravel = svcFrom - to;
     svc.classList.toggle('is-pin', svcTravel > 1);
-    svc.style.height = svcTravel > 1 ? (window.innerHeight + svcTravel) + 'px' : '';   // one screen pinned + 1px of scroll per px of travel
+    svc.style.height = svcTravel > 1 ? 'calc(100svh + ' + svcTravel.toFixed(0) + 'px)' : '';   // svh: phones' toolbars sliding in/out must not change the page height   // one screen pinned + 1px of scroll per px of travel
     svcRow.style.setProperty('--svc-from', svcFrom.toFixed(1) + 'px');
     svcRow.style.setProperty('--svc-to', to.toFixed(1) + 'px');
   }
@@ -189,16 +192,41 @@
     risers.forEach(function (el) { io.observe(el); });
   } else risers.forEach(function (el) { el.classList.add('is-in'); });
 
-  // ---------- 3. image flicks (intro inset, letter window): hard cuts every ~0.8s while on screen ----------
+  // ---------- 3. image changes (intro inset, letter window): a slow, clean cross-fade every few seconds while on screen.
+  // The next image fades in on top while the current one stays fully visible underneath, so there's no dip or flash. ----------
   function flicker(box, ms) {
     var imgs = $$('img', box), i = 0, t = null;
     if (imgs.length < 2 || !motionOn) return { start: function () {}, stop: function () {} };
     return {
-      start: function () { if (t) return; t = setInterval(function () { imgs[i].classList.remove('is-on'); i = (i + 1) % imgs.length; imgs[i].classList.add('is-on'); }, ms); },
+      show: show, count: imgs.length,
+      start: function () { if (t || !ms) return; t = setInterval(function () { show((i + 1) % imgs.length); }, ms); },
       stop: function () { clearInterval(t); t = null; }
     };
+    function show(n) {
+      if (n === i) return;
+      var prev = imgs[i];
+      imgs.forEach(function (im) { im.classList.remove('is-prev'); });
+      prev.classList.remove('is-on'); prev.classList.add('is-prev');
+      i = n; imgs[i].classList.add('is-on');
+    }
   }
-  var flicks = $$('[data-flick]').map(function (box) { return { box: box, f: flicker(box, 800) }; });
+  // data-flick="scroll": the images follow the scroll instead of a timer, so none are missed (intro photo)
+  var flicks = $$('[data-flick]').map(function (box) { return { box: box, f: flicker(box, box.getAttribute('data-flick') === 'scroll' ? 0 : 2400) }; });
+  var introFlick = flicks.filter(function (x) { return x.box.getAttribute('data-flick') === 'scroll'; })[0];
+  function introImages() {
+    if (!introFlick || !introFlick.f.show) return;
+    // equal turns on screen: from when the photo is fully in view (as the intro rises) until the words
+    // blast apart (35% of its pinned scroll), each photo gets the same amount of scrolling
+    // (layout positions, not on-screen boxes: the section's tilt-in and the photo's rise would skew the first turn)
+    var vh = window.innerHeight, span = Math.max(1, blast.offsetHeight - vh);
+    var top = -window.scrollY;
+    for (var el = blast; el; el = el.offsetParent) top += el.offsetTop;
+    var box = introFlick.box, pin = box.closest('.in-stick'), off = box.offsetHeight;   // photo's bottom within the pinned screen
+    for (el = box; el && el !== pin; el = el.offsetParent) off += el.offsetTop;
+    var from = vh - off, to = -0.35 * span;                                  // section-top positions: start, end
+    var t = clamp((from - top) / (from - to));
+    introFlick.f.show(Math.min(introFlick.f.count - 1, Math.floor(t * introFlick.f.count)));
+  }
   if ('IntersectionObserver' in window) {
     var fio = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
@@ -273,28 +301,39 @@
         Math.max(0, a.bottom - b.bottom) + 'px ' + Math.max(0, b.left - a.left) + 'px)');
     });
   }
+  var linkW = [], workOut = false;
+  function sizeWork() { linkW = rows.map(function (row) { return $('.wk-link', row).offsetWidth; }); }
   function workScroll() {
     if (!work || !rows.length) return;
-    var mid = window.innerHeight / 2, best = -1, bestD = Infinity;
-    rows.forEach(function (row, i) {
-      var r = row.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - mid);
+    // skip all of this while the section is off screen (it used to measure 15 rows on every frame of the page)
+    var wb = work.getBoundingClientRect(), vh = window.innerHeight;
+    if (wb.bottom < -vh * 0.2 || wb.top > vh * 1.2) {
+      if (!workOut) { workOut = true; setWork(-1); }
+      return;
+    }
+    workOut = false;
+    if (linkW.length !== rows.length) sizeWork();
+    // read every position first, then write: mixing the two forced a fresh layout for each row, every frame
+    var mid = vh / 2, best = -1, bestD = Infinity;
+    var tops = rows.map(function (row) { return row.getBoundingClientRect(); });
+    tops.forEach(function (r, i) {
+      var d = Math.abs(r.top + r.height / 2 - mid);
       if (d < bestD) { bestD = d; best = i; }
     });
-    // only while a row is actually at the middle of the screen; otherwise no poster
-    setWork(bestD <= rows[0].offsetHeight ? best : -1);
-    if (motionOn) {
-      // Each row drifts on its own clock, as measured on the reference: 0 when the row's top enters at the
-      // bottom of the screen, 5% of its width once its top is 7% of a screen above the top, eased out (power2.out).
-      // Even rows go left, odd rows go right.
-      var vh = window.innerHeight;
+    // while the middle of the screen is within the list, the nearest name is on (rows have gaps between them,
+    // so this keeps a poster up the whole way through instead of blinking off between names)
+    var first = tops[0], last = tops[tops.length - 1];
+    setWork(mid >= first.top - 40 && mid <= last.bottom + 40 ? best : -1);
+    if (motionOn && finePointer) {
+      // Each row drifts on its own clock: 0 when the row's top enters at the bottom of the screen,
+      // 5% of its width once its top is 7% of a screen above the top, eased out. Even rows go left, odd rows right.
       rows.forEach(function (row, i) {
-        var link = $('.wk-link', row);
-        var t = clamp((vh - row.getBoundingClientRect().top) / (vh * 1.07));
+        var t = clamp((vh - tops[i].top) / (vh * 1.07));
         var e = 1 - (1 - t) * (1 - t);
-        row.style.setProperty('--d', ((i % 2 ? 1 : -1) * 0.05 * link.offsetWidth * e).toFixed(1) + 'px');
+        row.style.setProperty('--d', ((i % 2 ? 1 : -1) * 0.05 * linkW[i] * e).toFixed(1) + 'px');
       });
     }
-    clipInk();
+    if (finePointer) clipInk();
   }
 
   // ---------- 6. sideways card rows (services, prices): drag with the mouse, dots show where you are ----------
@@ -352,7 +391,7 @@
     ft.style.setProperty('--sl', Math.max(0, half - ftLeft.offsetWidth) + 'px');
     ft.style.setProperty('--sr', Math.max(0, half - ftRight.offsetWidth) + 'px');
     // a footer taller than the screen would have its top cut off, so it just scrolls normally then
-    ftParallax = motionOn && ft.offsetHeight < window.innerHeight;
+    ftParallax = motionOn && finePointer && ft.offsetHeight < window.innerHeight;
   }
   function footerScroll() {
     if (!ft) return;
@@ -360,6 +399,9 @@
     if (ftParallax) {
       var r = ftWrap.getBoundingClientRect();
       t = clamp((window.innerHeight - r.top) / r.height);
+    } else if (motionOn && !finePointer) {
+      // phones: the logo halves slide in as one timed move (CSS transition) once the footer is well in view
+      t = ftWrap.getBoundingClientRect().top < window.innerHeight * 0.6 ? 1 : 0;
     }
     var split = motionOn ? 1 - Math.pow(1 - t, 2) : 1;
     var mid = motionOn ? clamp((t - .1) / .4) : 1;
@@ -404,13 +446,14 @@
   var yr = $('[data-year]'); if (yr) yr.textContent = new Date().getFullYear();
 
   // ---------- header: white over dark sections and the film, black over the white ones (data-light) ----------
+  var hdSecs = null;
   function headerTheme() {
     var hd = $('.hd');
     if (!hd) return;
     // the hero is sticky and stays under everything, so use the last (topmost) section under the header;
     // data-light is looked up each time because the letter section switches it as it turns black
     var y = hd.offsetHeight / 2, light = false;
-    $$('main > section').forEach(function (sec) { var r = sec.getBoundingClientRect(); if (r.top <= y && r.bottom > y) light = sec.hasAttribute('data-light'); });
+    (hdSecs || (hdSecs = $$('main > section'))).forEach(function (sec) { var r = sec.getBoundingClientRect(); if (r.top <= y && r.bottom > y) light = sec.hasAttribute('data-light'); });
     hd.classList.toggle('is-light', light);
   }
 
@@ -529,8 +572,11 @@
     });
     if (tip) { ringTip.setAttribute('cx', tip.x.toFixed(1)); ringTip.setAttribute('cy', tip.y.toFixed(1)); }
     ringTip.style.opacity = t > 0 && t < 1 ? 1 : 0;
+    // each step's word fills with white from left to right, exactly as far as its part of the drawing has got
     ringSteps.forEach(function (li) {
       var st = ringStages.filter(function (s) { return s.name === li.getAttribute('data-step'); })[0];
+      var f = st ? clamp((t - st.from) / (st.to - st.from)) : 0;
+      li.style.setProperty('--f', (f * 100).toFixed(1) + '%');
       li.classList.toggle('is-on', !!st && st.name === current);
       li.classList.toggle('is-done', !!st && t >= st.to);
     });
@@ -568,13 +614,26 @@
   function depthFrame() {
     var vh = window.innerHeight;
     depthEls.forEach(function (el) {
+      if (!on(el)) return;
       var top = el.getBoundingClientRect().top;
       var t = clamp(top / vh);                    // 1 at the bottom edge of the screen, 0 at the top
       t = t * t * (3 - 2 * t);
-      if (t < 0.001) { if (el.style.transform) { el.style.transform = ''; el.style.clipPath = ''; } return; }
+      if (t < 0.001) { if (el.style.transform) { el.style.transform = ''; el.style.borderRadius = ''; } return; }
       el.style.transform = 'perspective(1200px) translate3d(0,' + (t * 6).toFixed(1) + 'vh,' + (-t * 700).toFixed(0) + 'px) rotateX(' + (t * 10).toFixed(2) + 'deg)';
-      el.style.clipPath = 'inset(0 round ' + (t * 40).toFixed(0) + 'px)';
+      el.style.borderRadius = (t * 40).toFixed(0) + 'px ' + (t * 40).toFixed(0) + 'px 0 0';
     });
+  }
+  // Only effects near the screen do any work (same approach as the portfolio): off-screen ones
+  // don't measure the page or touch styles. When one leaves, it gets one last update so it settles.
+  var near = new Map();
+  function on(el) { return !!el && near.get(el) !== false; }
+  if ('IntersectionObserver' in window) {
+    var nearIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { near.set(en.target, true); });
+      frame();
+      entries.forEach(function (en) { near.set(en.target, en.isIntersecting); });
+    }, { rootMargin: '160px 0px' });
+    [blast, letter, place, prIntro, svc, ft].concat(depthEls).forEach(function (el) { if (el) nearIO.observe(el); });
   }
   function frame() {
     queued = false;
@@ -584,10 +643,10 @@
     var hp = clamp(window.scrollY / window.innerHeight);
     hero.style.setProperty('--hp', hp.toFixed(3));
     if (vid) { var hidden = window.scrollY > window.innerHeight * 1.2; if (hidden && !vid.paused) vid.pause(); else if (!hidden && vid.paused && opened) vid.play().catch(function () {}); }
-    blastFrame();
+    if (on(blast)) { blastFrame(); introImages(); }
     depthFrame();
     // letter: draw → window → zoom → cross-fade to the first featured slide
-    if (letter) {
+    if (on(letter)) {
       // the "a" part (--p 0 → .68) runs through the first 53% of the scroll, so it's quicker;
       // the ring drawing keeps its own pace over the remaining 47%
       var lr = progress(letter), A = 0.53;
@@ -601,15 +660,16 @@
       drawRing(clamp((lp - 0.68) / 0.27));
     }
     workScroll();
-    svcFrame();
-    footerScroll();
+    if (on(svc)) svcFrame();
+    if (on(ft)) footerScroll();
     // prices intro: 0 when its top is at the bottom of the screen, 1 once it is 45% of the way up
-    if (prIntro) {
+    if (on(prIntro)) {
       var pt = clamp((window.innerHeight - prIntro.getBoundingClientRect().top) / (window.innerHeight * 0.55));
+      if (!finePointer) pt = pt > 0.4 ? 1 : 0;   // phones: one timed reveal (CSS transition), not tied to the scroll
       prIntro.style.setProperty('--sp', (pt * pt * (3 - 2 * pt)).toFixed(4));
     }
     // place: rows slide sideways in alternating directions, photo drifts
-    if (place) {
+    if (on(place) && finePointer) {
       var pp = passage(place);
       place.style.setProperty('--p', pp.toFixed(4));
       plRows.forEach(function (r) {
@@ -624,9 +684,16 @@
   // wasn't being given frames, e.g. a background tab or a hidden preview pane.
   function onScroll() { frame(); }
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', function () { sizeSvc(); sizeFooter(); measureBlast(); onScroll(); });
-  window.addEventListener('load', function () { sizeSvc(); sizeFooter(); measureBlast(); onScroll(); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { sizeSvc(); sizeFooter(); measureBlast(); onScroll(); });
+  // On phones the browser bar sliding away on scroll fires 'resize' with only the height changed;
+  // re-measuring then made sections jump, so only a width change counts there.
+  var lastW = window.innerWidth;
+  window.addEventListener('resize', function () {
+    if (!finePointer && window.innerWidth === lastW) { onScroll(); return; }
+    lastW = window.innerWidth;
+    sizeSvc(); linkW = []; sizeFooter(); measureBlast(); onScroll();
+  });
+  window.addEventListener('load', function () { sizeSvc(); linkW = []; sizeFooter(); measureBlast(); onScroll(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { sizeSvc(); linkW = []; sizeFooter(); measureBlast(); onScroll(); });
   sizeSvc(); sizeFooter(); measureBlast(); onScroll();
 
   // ---------- smooth scroll on desktop ----------
@@ -635,12 +702,15 @@
   window.addEventListener('load', function () { requestAnimationFrame(startLenis); });
   function startLenis() {
     if (!motionOn || !finePointer || typeof window.Lenis !== 'function') return;
-    var lenis = new window.Lenis({ duration: 1.15, easing: function (t) { return 1 - Math.pow(1 - t, 4); } });
+    var lenis = new window.Lenis({ lerp: 0.1, wheelMultiplier: 1, smoothWheel: true });
     window.arquiLenis = lenis;   // the burger menu pauses it while open
     // Lenis reports every scroll step itself; keeping the window listener too ran every effect twice a frame
     window.removeEventListener('scroll', onScroll);
     lenis.on('scroll', onScroll);
-    (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(0);
+    var lf = 0;
+    function tick(t) { lf = 0; if (document.hidden) return; lenis.raf(t); var h = window.arquiHeroTick; if (h) { window.arquiHeroTick = null; h(t); } lf = requestAnimationFrame(tick); }
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && !lf) lf = requestAnimationFrame(tick); });
+    lf = requestAnimationFrame(tick);
     $$('a[href^="#"]').forEach(function (a) {
       a.addEventListener('click', function (e) {
         var id = a.getAttribute('href');
@@ -652,4 +722,78 @@
       });
     });
   }
+  // ---------- pointer: dot + trailing ring + quiet label (computers only) ----------
+  // The dot sits right on the mouse; the thin ring glides after it and stretches a little in the
+  // direction of travel, like something with weight. Over anything clickable a small mono word appears
+  // (the dot and ring keep their size). Easing is time-based, so it feels the same on 60 and 120 Hz screens.
+  // All parts are white with "difference" blending: black on white sections, white on black ones.
+  // Text fields keep the normal text cursor. Phones, tablets and reduced motion keep the normal pointer.
+  (function () {
+    if (!finePointer || !motionOn) return;
+    function make(cls) { var d = document.createElement('div'); d.className = cls; d.setAttribute('aria-hidden', 'true'); document.body.appendChild(d); return d; }
+    var dot = make('cur-dot'), ring = make('cur-ring'), tag = make('cur-tag');
+    var ringIn = document.createElement('i'); ring.appendChild(ringIn);
+    document.documentElement.classList.add('has-cur');
+    function label(el) {
+      if (!el || !el.closest) return '';
+      if (el.closest('input, textarea, select, [contenteditable]')) return null;   // native text cursor
+      var own = el.closest('[data-cursor]');
+      if (own) return own.getAttribute('data-cursor');
+      var a = el.closest('a, button, [role="tab"]');
+      if (a) {
+        var h = a.getAttribute('href') || '';
+        if (a.classList.contains('wk-link')) return '';   // project names: just the pointer
+        if (/calendly\.com/.test(h)) return 'Book a call';
+        if (/wa\.me/.test(h)) return 'WhatsApp';
+        if (/instagram\.com/.test(h)) return 'Instagram';
+        if (a.hasAttribute('data-package')) return 'Book';
+        if (h === '#brief' || a.type === 'submit') return 'Send brief';
+        if (a.classList.contains('hd-burger')) return 'Menu';
+        if (/^mailto:/.test(h)) return 'Email';
+        if (/^https?:/.test(h) && a.target === '_blank') return 'Open';
+        return 'View';
+      }
+      // "Drag" only where there really is something to drag sideways
+      var row = el.closest('.svc-row:not(.is-h *), .pr-grid');
+      if (row && row.scrollWidth > row.clientWidth + 2) return 'Drag';
+      return '';
+    }
+    var tx = 0, ty = 0, dx = 0, dy = 0, rx = 0, ry = 0, lx = 0, ly = 0;
+    var running = false, shown = false, last = 0, stretch = 0, angle = 0;
+    function ease(k, dt) { return 1 - Math.pow(1 - k, dt / 16.67); }   // same feel at any frame rate
+    function step(now) {
+      var dt = Math.min(64, now - (last || now - 16.67)); last = now;
+      var kd = ease(0.55, dt), kr = ease(0.16, dt), kl = ease(0.2, dt);
+      dx += (tx - dx) * kd; dy += (ty - dy) * kd;
+      var vx = (tx - rx) * kr, vy = (ty - ry) * kr;
+      rx += vx; ry += vy;
+      lx += (tx - lx) * kl; ly += (ty - ly) * kl;
+      // the ring leans into its motion: up to 22% longer along the direction it's travelling
+      var speed = Math.hypot(vx, vy) / dt * 16.67;
+      stretch += (Math.min(0.22, speed / 90) - stretch) * ease(0.2, dt);
+      if (speed > 0.5) angle = Math.atan2(vy, vx) * 57.2958;
+      dot.style.transform = 'translate3d(' + dx.toFixed(2) + 'px,' + dy.toFixed(2) + 'px,0)';
+      ring.style.transform = 'translate3d(' + rx.toFixed(2) + 'px,' + ry.toFixed(2) + 'px,0) rotate(' + angle.toFixed(1) + 'deg) scale(' + (1 + stretch).toFixed(3) + ',' + (1 - stretch * 0.6).toFixed(3) + ')';
+      tag.style.transform = 'translate3d(' + lx.toFixed(2) + 'px,' + ly.toFixed(2) + 'px,0)';
+      // sleep once everything has settled, so a still mouse costs nothing
+      if (Math.abs(tx - rx) + Math.abs(ty - ry) + Math.abs(tx - lx) + Math.abs(ty - ly) + stretch > 0.15) requestAnimationFrame(step);
+      else { running = false; last = 0; }
+    }
+    window.addEventListener('pointermove', function (e) {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
+      tx = e.clientX; ty = e.clientY;
+      if (!shown) { dx = rx = lx = tx; dy = ry = ly = ty; shown = true; }
+      var l = label(e.target);
+      document.documentElement.classList.toggle('cur-off', l === null);
+      var hot = !!l;
+      if (hot && l.trim()) tag.textContent = l;
+      tag.classList.toggle('is-on', hot && !!l.trim());
+      dot.classList.toggle('is-hot', hot); ring.classList.toggle('is-hot', hot);
+      dot.classList.add('is-on'); ring.classList.add('is-on');
+      if (!running) { running = true; requestAnimationFrame(step); }
+    }, { passive: true });
+    document.addEventListener('mouseleave', function () { [dot, ring, tag].forEach(function (n) { n.classList.remove('is-on'); }); });
+    window.addEventListener('pointerdown', function () { dot.classList.add('is-down'); ring.classList.add('is-down'); }, { passive: true });
+    window.addEventListener('pointerup', function () { dot.classList.remove('is-down'); ring.classList.remove('is-down'); }, { passive: true });
+  })();
 })();

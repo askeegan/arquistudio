@@ -33,7 +33,7 @@ async function start() {
   } catch (e) { fail(); return; }
   // capped at 1.5: on retina screens 2× means 4× the pixels for the glass, the off-screen image and the
   // water, which is what made scrolling stutter; at 1.5 it looks the same and costs about half
-  renderer.setPixelRatio(Math.min(touch ? 1.25 : 1.5, window.devicePixelRatio || 1));
+  renderer.setPixelRatio(Math.min(1.25, window.devicePixelRatio || 1));   // 1.25 everywhere: the glass already renders the scene twice a frame
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   // no tone mapping: the brand lime and the hero grey come out exactly as specified (#D9FF65, #1C1C1C)
   renderer.toneMapping = THREE.NoToneMapping;
@@ -312,7 +312,7 @@ async function start() {
   function makeTargets() {
     const dpr = renderer.getPixelRatio();
     if (sceneRT) { sceneRT.dispose(); simA.dispose(); simB.dispose(); }
-    sceneRT = new THREE.WebGLRenderTarget(Math.round(W * dpr), Math.round(H * dpr), { type: THREE.HalfFloatType, samples: 4 });
+    sceneRT = new THREE.WebGLRenderTarget(Math.round(W * dpr), Math.round(H * dpr), { type: THREE.HalfFloatType, samples: 2 });
     const sw = Math.max(64, Math.round(W / 4)), sh = Math.max(64, Math.round(H / 4));
     const opts = { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false };
     simA = new THREE.WebGLRenderTarget(sw, sh, opts); simB = new THREE.WebGLRenderTarget(sw, sh, opts);
@@ -403,9 +403,14 @@ async function start() {
   const cover = hero.nextElementSibling;
   const visible = () => !document.hidden && (!cover || cover.getBoundingClientRect().top > 0);
   let running = false, raf = 0;
-  const loop = (t) => {
+  // with smooth scrolling on, draw from its frame (after it has moved the page) so the 3D never lags a frame behind
+  const draw = (t) => {
     if (!visible()) { running = false; return; }
     render(t); raf = requestAnimationFrame(loop);
+  };
+  const loop = (t) => {
+    if (window.arquiLenis && !document.hidden) { window.arquiHeroTick = draw; return; }
+    draw(t);
   };
   const wake = () => { if (!running && visible()) { running = true; raf = requestAnimationFrame(loop); } };
   window.addEventListener('scroll', wake, { passive: true });

@@ -49,6 +49,8 @@ html.lenis, html.lenis body { height: auto; }
 :root { --arrow-ne: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.6' stroke-linecap='square'%3E%3Cpath d='M6 18 17.5 6.5M8.5 6H18v9.5'/%3E%3C/svg%3E"); }
 .pill-arrow::after { content: ''; width: 11px; height: 11px; margin-right: -2px; background: currentColor; -webkit-mask: var(--arrow-ne) center / contain no-repeat; mask: var(--arrow-ne) center / contain no-repeat; transition: transform .3s var(--ease); }
 .pill-arrow:hover::after { transform: translate(2px, -2px); }
+/* no arrows on any button or link (the arrow styles above are kept but switched off) */
+.pill-arrow::after, a.hero-cta i, .bf-alt a::after { display: none; }
 
 /* ---------- loader: ARQUI / STUDIO split apart, then the black lifts ---------- */
 .ld { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; align-content: center; gap: 0; background: var(--black); color: var(--white); font: 500 clamp(15px, 1.5vw, 20px)/1 var(--head); letter-spacing: .02em; pointer-events: none; transition: opacity .7s var(--ease) .75s, visibility 0s linear 1.5s; }
@@ -86,7 +88,6 @@ html:not(.js) .ld { display: none; }
 .menu-open .mnav { opacity: 1; visibility: visible; transition: opacity .45s var(--ease), visibility 0s; }
 .mnav-links { display: flex; flex-direction: column; }
 .mnav-links a { display: flex; align-items: baseline; gap: 14px; padding: 6px 0; border-bottom: 1px solid rgba(255, 255, 255, .14); font: 500 clamp(2.4rem, 9.5vw, 5.4rem)/1 var(--head); letter-spacing: -.05em; text-transform: uppercase; opacity: 0; transform: translateY(24px); transition: opacity .6s var(--ease), transform .7s var(--ease), color .3s var(--ease); }
-.mnav-links a .mono { width: 2.4em; flex: none; letter-spacing: .1em; opacity: .5; transform: translateY(-.9em); }
 .mnav-links a:hover, .mnav-links a:focus-visible { color: var(--lime); }
 .menu-open .mnav-links a { opacity: 1; transform: none; }
 .menu-open .mnav-links a:nth-child(2) { transition-delay: .05s; }
@@ -132,10 +133,10 @@ main { position: relative; z-index: 1; background: var(--black); }
 .is-open .hw-1 { transition-delay: .9s; } .is-open .hw-2 { transition-delay: 1s; } .is-open .hw-3 { transition-delay: 1.1s; } .is-open .hw-4 { transition-delay: 1.2s; }
 /* while the intro covers it, the headline rushes towards you and past, as the 3D camera dives in */
 .hero { --hp: 0; perspective: 900px; }
-.hero-title { transform: translate3d(0, calc(var(--hp) * -40px), calc(var(--hp) * 520px)); opacity: calc(1 - var(--hp) * 1.6); }
-.hero-foot { transform: translate3d(0, 0, calc(var(--hp) * 300px)); opacity: calc(1 - var(--hp) * 2.4); }
+.hero-title { transform: translate3d(0, calc(var(--hp) * -40px), calc(var(--hp) * 520px)); opacity: calc(1 - var(--hp) * 1.6); will-change: transform, opacity; }
+.hero-foot { transform: translate3d(0, 0, calc(var(--hp) * 300px)); opacity: calc(1 - var(--hp) * 2.4); will-change: transform, opacity; }
 /* …and dims behind the incoming section, so the white card stands out against it */
-.hero::after { content: ""; position: absolute; inset: 0; z-index: 3; background: var(--black); opacity: calc(var(--hp) * .6); pointer-events: none; }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: 3; background: var(--black); opacity: calc(var(--hp) * .6); pointer-events: none; will-change: opacity; }
 /* sections after the hero rise out of the depth as they come up the screen (transform set in v3.js) */
 [data-depth] { transform-origin: 50% 0; will-change: transform; }
 
@@ -145,26 +146,31 @@ main > section:not(.hero) { position: relative; z-index: 1; }
 /* ---------- 02 intro (white) ---------- */
 /* the intro is taller than the screen so its content can stay pinned while it blows apart (see v3.js "intro blast") */
 .intro { height: 280vh; background: var(--white); color: var(--black); }
-.in-stick { position: sticky; top: 0; height: 100svh; display: grid; justify-items: center; align-content: center; text-align: center; padding: 80px var(--gut) 40px; overflow: hidden; perspective: 1000px; }
+.in-stick { position: sticky; top: 0; height: 100svh; display: grid; justify-items: center; align-content: safe center; text-align: center; padding: clamp(56px, 10svh, 80px) var(--gut) clamp(16px, 4svh, 40px); overflow: hidden; perspective: 1000px; }
 .ch { display: inline-block; white-space: pre; will-change: transform, opacity; }
 /* pass the 3D space down so letters and the photo really fly towards the viewer */
 .in-stick .intro-title, .in-stick .it-line { transform-style: preserve-3d; }
+.it-line { white-space: nowrap; }   /* never break inside "Arquitectures"; the font size above makes it fit */
 /* shockwave: a thick lime ring with a thin black ring chasing it */
 .in-wave { position: absolute; left: 50%; top: 50%; width: 46vmin; aspect-ratio: 1; border-radius: 50%; border: 14px solid var(--lime); box-shadow: 0 0 80px rgba(217, 255, 101, .55), inset 0 0 60px rgba(217, 255, 101, .45); transform: translate(-50%, -50%) scale(var(--w, 0)); opacity: var(--wo, 0); pointer-events: none; }
 .in-wave::after { content: ''; position: absolute; inset: 30%; border-radius: 50%; border: 2px solid var(--black); }
-.intro-title { display: grid; justify-items: center; gap: clamp(10px, 1.2vw, 18px); font: 500 clamp(2.2rem, 6.4vw, 7rem)/.88 var(--head); letter-spacing: -.055em; text-transform: uppercase; }
+.intro-title { display: grid; justify-items: center; gap: clamp(10px, 1.2vw, 18px); font: 500 min(clamp(2.2rem, 6.4vw, 7rem), calc((100vw - 2 * var(--gut)) / 11.8))/.88 var(--head); letter-spacing: -.055em; text-transform: uppercase; }
 /* frame: two stacked bars, top one rounded on the right, bottom one rounded on the left */
-.it-img { position: relative; width: clamp(160px, 21vw, 330px); aspect-ratio: 224 / 200; overflow: hidden; background: #EDEDED; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 224 200'%3E%3Cpath d='M0 0H174A50 50 0 0 1 174 100H0Z'/%3E%3Cpath d='M50 100H224V200H50A50 50 0 0 1 50 100Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 224 200'%3E%3Cpath d='M0 0H174A50 50 0 0 1 174 100H0Z'/%3E%3Cpath d='M50 100H224V200H50A50 50 0 0 1 50 100Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+.it-img { position: relative; width: clamp(130px, min(21vw, 30svh), 330px); aspect-ratio: 224 / 200; overflow: hidden; background: #EDEDED; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 224 200'%3E%3Cpath d='M0 0H174A50 50 0 0 1 174 100H0Z'/%3E%3Cpath d='M50 100H224V200H50A50 50 0 0 1 50 100Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 224 200'%3E%3Cpath d='M0 0H174A50 50 0 0 1 174 100H0Z'/%3E%3Cpath d='M50 100H224V200H50A50 50 0 0 1 50 100Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
 .it-img img, .lt-slides img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
 .it-img img { object-position: 50% 30%; }   /* in full colour */
 .it-img img.is-on, .lt-slides img.is-on { opacity: 1; }
-.intro-copy { max-width: 31ch; margin-top: clamp(28px, 3vw, 44px); font: 300 clamp(1.05rem, 1.55vw, 1.5rem)/1.35 var(--body); letter-spacing: -.01em; text-align: left; text-indent: 4.6em; }
+/* slow cross-fade: the incoming image fades in on top; the outgoing one stays put underneath */
+.it-img img, .lt-slides img { transition: opacity .8s cubic-bezier(.45, 0, .2, 1); }
+.it-img img.is-prev, .lt-slides img.is-prev { opacity: 1; z-index: 1; transition: none; }
+.it-img img.is-on, .lt-slides img.is-on { z-index: 2; }
+.intro-copy { max-width: 31ch; margin-top: clamp(18px, min(3vw, 3.5svh), 44px); font: 300 clamp(1rem, min(1.55vw, 2.6svh), 1.5rem)/1.35 var(--body); letter-spacing: -.01em; text-align: left; text-indent: 4.6em; }
 /* base-text style: light sans, with a few letters swapped for serif italics and soft highlight blocks behind key words */
 .sf { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: 0; }
 .hero-title .hl { display: inline-block; line-height: .8; padding: .07em .04em 0; }   /* block only as tall as the tight headline line */
 .hl { color: var(--black); padding: 0 .06em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .hl-blue { background: #D7EAFF; } .hl-yellow { background: #FFF2B3; } .hl-pink { background: #FFD9E6; } .hl-orange { background: #FFDDBF; }   /* pastels */
-.intro .pill { margin-top: 26px; }
+.intro .pill { margin-top: clamp(14px, 3svh, 26px); }
 .js [data-rise] { opacity: 0; transform: translateY(32px); transition: opacity 1s var(--ease), transform 1.2s var(--ease); }
 .js [data-rise].is-in { opacity: 1; transform: none; }
 
@@ -197,9 +203,8 @@ main > section:not(.hero) { position: relative; z-index: 1; }
 .rg-tip { opacity: 0; }
 /* the four steps of the process; the current one lights up */
 .rg-steps { display: flex; gap: clamp(14px, 3vw, 40px); justify-content: center; margin: 0; padding: 0; list-style: none; font: 400 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .3); }
-.rg-steps li { transition: color .3s var(--ease); }
-.rg-steps li.is-on { color: var(--white); text-decoration: underline; text-underline-offset: 6px; }
-.rg-steps li.is-done { color: var(--white); }
+/* no underline: each word fills white from left to right in step with its part of the drawing (--f, set in v3.js) */
+.rg-steps li { --f: 0%; color: transparent; background: linear-gradient(90deg, var(--white) var(--f), rgba(255, 255, 255, .3) var(--f)); -webkit-background-clip: text; background-clip: text; }
 
 /* ---------- 04 featured slides (black) ---------- */
 .feat { height: 100svh; min-height: 560px; background: var(--black); overflow: hidden; }
@@ -280,13 +285,18 @@ main > section:not(.hero) { position: relative; z-index: 1; }
 .wk-list { list-style: none; margin: 0; padding: 18vh 0 20vh; }
 /* Values measured on the reference: every row is black at 10% opacity except the active one (0.1s fade);
    the poster swaps instantly (no wipe); the active row's number sits 5px further left. */
-.wk-row { position: relative; z-index: 1; display: flex; justify-content: center; opacity: .1; transition: opacity .1s cubic-bezier(.19, 1, .22, 1); }
-.wk-row.is-on { z-index: 3; opacity: 1; }
+.wk-row + .wk-row { margin-top: clamp(14px, 3.5vh, 40px); }   /* a little air between names */
+/* only the name dims, not the whole row: the row also holds the poster, and dimming the row made the outgoing
+   poster drop to 10% at once, which flashed white between projects */
+.wk-row { position: relative; z-index: 1; display: flex; justify-content: center; }
+.wk-row.is-on { z-index: 3; }
+.wk-link { opacity: .1; transition: opacity .1s cubic-bezier(.19, 1, .22, 1); }
+.wk-row.is-on .wk-link { opacity: 1; }
 .wk-link, .wk-ink > span { position: relative; display: block; left: calc(var(--x) * var(--xs, 1) + var(--d, 0px)); }
 .wk-t { display: block; font: 500 clamp(2.4rem, 8vw, 9.6rem)/.8 var(--head); letter-spacing: -.055em; text-transform: uppercase; white-space: nowrap; color: var(--black); }
 .wk-n { position: absolute; right: 100%; bottom: .9em; margin-right: 8px; font: 500 14px/1 var(--head); color: var(--black); transform: translateX(15px); }
 .wk-row.is-on .wk-n { transform: translateX(10px); }
-.wk-poster { position: fixed; left: 50%; top: 50%; width: clamp(200px, 25vw, 440px); aspect-ratio: 256 / 333; transform: translate(-50%, -50%); overflow: hidden; pointer-events: none; opacity: 0; background: #EDEDED; }
+.wk-poster { position: fixed; left: 50%; top: 50%; width: clamp(200px, 25vw, 440px); aspect-ratio: 256 / 333; transform: translate(-50%, -50%); overflow: hidden; pointer-events: none; opacity: 0; background: #EDEDED; transition: opacity .35s ease; }
 .wk-row.is-on .wk-poster { opacity: 1; }
 .wk-poster img { width: 100%; height: 100%; object-fit: cover; }
 .wk-poster img.wk-crop { object-position: 52% 0; transform-origin: 50% 35%; transform: scale(1.3); }
@@ -379,7 +389,20 @@ main > section:not(.hero) { position: relative; z-index: 1; }
 .svc.is-pin .svc-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding: clamp(84px, 8vw, 116px) 0 clamp(20px, 3vw, 40px); }
 .svc.is-pin .svc-row { width: max-content; overflow: visible; scroll-snap-type: none; cursor: auto; gap: clamp(16px, 2vw, 32px); padding: 0 var(--gut); will-change: transform; }
 .svc.is-pin .svc-card { flex: 0 0 min(30vw, 34svh); min-width: 0; }
-@media (max-width: 760px) { .svc.is-pin .svc-card { flex-basis: min(78vw, 42svh); } }
+@media (max-width: 760px) {
+  .svc.is-pin .svc-card { flex-basis: 78vw; }
+  /* the image gives way on short screens so the button never drops below the pinned screen */
+  .svc.is-pin .svc-img { aspect-ratio: auto; height: min(97.5vw, calc(100svh - 430px)); min-height: 150px; }
+}
+/* desktop: each offer is a wide card (image left, text right, bottom-aligned), so the row is always wider than
+   the screen and slides; heights follow the screen height so the whole card always fits */
+@media (min-width: 1024px) {
+  .svc.is-pin .svc-card { flex: 0 0 auto; display: grid; grid-template-columns: auto clamp(240px, 21vw, 320px); grid-template-rows: 1fr auto auto auto auto; column-gap: clamp(20px, 2vw, 32px); }
+  .svc.is-pin .svc-img { grid-column: 1; grid-row: 1 / -1; height: min(52svh, 600px); width: auto; aspect-ratio: 4 / 5; margin: 0; }
+  .svc.is-pin .svc-card > :not(.svc-img) { grid-column: 2; }
+  .svc.is-pin .svc-card .mono { grid-row: 2; } .svc.is-pin .svc-name { grid-row: 3; } .svc.is-pin .svc-copy { grid-row: 4; } .svc.is-pin .svc-book { grid-row: 5; margin-top: 0; justify-self: start; }
+  .svc.is-pin .svc-row { gap: clamp(40px, 5vw, 90px); }
+}
 /* where supported, the slide is a scroll-driven animation (runs in step with the scroll; v3.js sets the distances).
    "contain" = from the section's top reaching the top of the screen to its bottom reaching the bottom: the pinned stretch */
 .svc.is-sd.is-pin { view-timeline: --svc block; }
@@ -513,6 +536,10 @@ main > section:not(.hero) { position: relative; z-index: 1; }
   .hx-fallback { top: 34%; width: 52vw; }
   .lt-outline { width: 58vw; }
   .lt-final img { height: min(52svh, 96vw); margin-top: 90px; }
+  /* the drawing only fills the middle of the screen here, so "What we do" slides up over the empty lower part
+     and its title sits at the top of its screen instead of the middle */
+  .svc.is-h { margin-top: -30svh; }
+  .svc.is-pin .svc-pin { justify-content: flex-start; }
   .fs-name { font-size: 2.8rem; letter-spacing: .1em; top: 76px; }
   .fs-tag { top: 128px; left: var(--gut); right: auto; text-align: left; font-size: 1.2rem; }
   .fs-cinder .fs-tag { top: 140px; }   /* clears the taller Cinder logo (bean + name + COFFEE) */
@@ -549,7 +576,7 @@ main > section:not(.hero) { position: relative; z-index: 1; }
   .js .hw { opacity: var(--o); transform: none; transition: none; }
   .hx-3d { opacity: 1; transform: none; transition: none; }
   .hero { position: relative; }
-  .hero-title, .hero-foot, [data-depth] { transform: none !important; opacity: 1 !important; clip-path: none !important; }
+  .hero-title, .hero-foot, [data-depth] { transform: none !important; opacity: 1 !important; clip-path: none !important; border-radius: 0 !important; }
   .js [data-rise] { opacity: 1; transform: none; transition: none; }
   .letter { display: none; }
   .intro { height: auto; }
@@ -560,3 +587,40 @@ main > section:not(.hero) { position: relative; z-index: 1; }
   .pl-img, .pl-row { transform: none !important; }
   .ft { transform: none; }
 }
+
+/* ---------- pointer (computers only, set up in v3.js): dot + trailing ring + quiet mono label ---------- */
+.has-cur, .has-cur * { cursor: none !important; }
+.has-cur.cur-off input, .has-cur.cur-off textarea, .has-cur.cur-off [contenteditable] { cursor: text !important; }
+.has-cur.cur-off select { cursor: pointer !important; }
+.cur-dot, .cur-ring, .cur-tag { position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none; mix-blend-mode: difference; opacity: 0; transition: opacity .4s ease; will-change: transform; }
+.cur-dot.is-on, .cur-ring.is-on, .cur-tag.is-on { opacity: 1; }
+.cur-off .cur-dot, .cur-off .cur-ring { opacity: 0; }
+.cur-dot { width: 0; height: 0; }
+.cur-dot::before { content: ""; position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: #fff; transition: transform .5s cubic-bezier(.19, 1, .22, 1); }
+.cur-dot.is-down::before { transform: scale(.7); }
+.cur-ring { width: 0; height: 0; }
+.cur-ring i { position: absolute; left: -10px; top: -10px; width: 20px; height: 20px; border: 1px solid #fff; border-radius: 50%; transition: width .6s cubic-bezier(.19, 1, .22, 1), height .6s cubic-bezier(.19, 1, .22, 1), left .6s cubic-bezier(.19, 1, .22, 1), top .6s cubic-bezier(.19, 1, .22, 1), transform .3s cubic-bezier(.19, 1, .22, 1); }
+.cur-ring.is-down i { transform: scale(.82); }
+.cur-tag { margin: 10px 0 0 15px; font: 400 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #fff; white-space: nowrap; transition: opacity .35s ease, margin .6s cubic-bezier(.19, 1, .22, 1); }
+@media (prefers-reduced-motion: reduce) { .cur-dot, .cur-ring, .cur-tag { display: none; } }
+
+/* ---------- phones (is-touch, set in v3.js): timed versions of effects that would lag Safari's scrolling ---------- */
+@property --sp { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --fe { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --fm { syntax: '<number>'; inherits: true; initial-value: 1; }
+.is-touch .pr-intro { transition: --sp 1.3s cubic-bezier(.22, 1, .36, 1); }
+.is-touch .ft { transition: --fe 1.4s cubic-bezier(.22, 1, .36, 1), --fm 1.1s cubic-bezier(.22, 1, .36, 1) .1s; }
+.is-touch .wk-ink { display: none; }
+.is-touch .pl-row { animation: pl-drift 22s linear infinite alternate; }
+.is-touch .pl-row[data-dir="-1"] { animation-direction: alternate-reverse; }
+@keyframes pl-drift { from { transform: translateX(0); } to { transform: translateX(calc(100vw - 100%)); } }
+@media (prefers-reduced-motion: reduce) { .is-touch .pl-row { animation: none; } }
+/* project list on phones: the inverted name over the image without re-cutting it every frame.
+   The active name is white with "difference" blending against the section itself, so it reads black on the
+   white page and inverted over the image, and it moves with Safari's own scrolling. */
+.is-touch .wk-row, .is-touch .wk-row.is-on { z-index: auto; }
+.is-touch .wk-row.is-on .wk-poster { z-index: 1; }   /* incoming poster fades in over the outgoing one */
+/* every name keeps its blending all the time (switching it on and off per row made iPhone redraw layers: flicker) */
+.is-touch .wk-link { z-index: 0; mix-blend-mode: difference; }
+.is-touch .wk-row.is-on .wk-link { z-index: 2; }
+.is-touch .wk-t { color: #fff; }
