@@ -282,7 +282,7 @@ main > section:not(.hero) { position: relative; z-index: 1; }
 .wk-head { display: flex; justify-content: space-between; gap: 20px; padding: clamp(90px, 10vw, 140px) var(--gut) 0; }
 .wk-head h2 { margin: 0; color: var(--black); }
 .wk-head p { opacity: .55; text-align: right; }
-.wk-list { list-style: none; margin: 0; padding: 18vh 0 clamp(240px, 40vh, 420px); }   /* room under the last name so its image gets a full turn before the bar arrives */
+.wk-list { list-style: none; margin: 0; padding: clamp(48px, 8vh, 110px) 0 clamp(220px, 30vh, 300px); }   /* room under the last name so its image gets a full turn before the bar arrives */
 /* Values measured on the reference: every row is black at 10% opacity except the active one (0.1s fade);
    the poster swaps instantly (no wipe); the active row's number sits 5px further left. */
 .wk-row + .wk-row { margin-top: clamp(14px, 3.5vh, 40px); }   /* a little air between names */
@@ -311,7 +311,10 @@ main > section:not(.hero) { position: relative; z-index: 1; }
 .wk-ink.is-l .wk-t, .wk-ink.is-l .wk-n { color: var(--ink-l, #000); }
 .wk-row.is-on .wk-ink { visibility: visible; }
 /* bottom bar: sits right after the list (it used to stick to the screen bottom, so it showed before the list) */
-.wk-bar { position: relative; z-index: 5; display: flex; justify-content: space-between; align-items: center; padding: 16px var(--gut); }
+.wk-bar { position: relative; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px var(--gut); }
+.wk-bar::before { content: ''; position: absolute; left: var(--gut); right: var(--gut); top: 0; height: 1px; background: rgba(0, 0, 0, .15); transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.2s cubic-bezier(.22, 1, .36, 1); }
+.wk-bar:has(.is-in)::before, html:not(.js) .wk-bar::before { transform: scaleX(1); }
+.wk-bar .mono { white-space: nowrap; }
 
 /* placeholders */
 .ph { display: grid; place-items: center; background: repeating-linear-gradient(135deg, rgba(0, 0, 0, .06) 0 1px, transparent 1px 12px), #EDEDED; color: rgba(0, 0, 0, .5); font: 400 10px/1.5 var(--mono); letter-spacing: .12em; text-transform: uppercase; text-align: center; }
@@ -624,3 +627,9 @@ main > section:not(.hero) { position: relative; z-index: 1; }
 .is-touch .wk-link { z-index: 0; mix-blend-mode: difference; }
 .is-touch .wk-row.is-on .wk-link { z-index: 2; }
 .is-touch .wk-t { color: #fff; }
+
+/* project list on phones: names always stay on top of the image (inverted over it), so none vanish behind it
+   while scrolling; the bar drops "ARQUI Experiments |" so it fits on one line */
+.is-touch .wk-link, .is-touch .wk-row.is-on .wk-link { z-index: 2; }
+@media (max-width: 760px) { .wk-bar-long { display: none; } }
+@media (prefers-reduced-motion: reduce) { .wk-bar::before { transform: scaleX(1); transition: none; } }
