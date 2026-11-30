@@ -18,5 +18,14 @@ h2 { margin: 48px 0 12px; font: 500 1.35rem/1.2 var(--head); letter-spacing: -.0
 p, li { color: rgba(255, 255, 255, .82); }
 ul { padding-left: 1.1em; }
 li { margin: 6px 0; }
-.lg-foot { display: flex; justify-content: space-between; gap: 16px; padding: 16px var(--gut); border-top: 1px solid rgba(255, 255, 255, .2); font: 400 10px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
-.lg-foot a { margin-right: 18px; text-decoration: none; }
+.lg-foot { padding: 0 var(--gut); font: 400 10px/1.6 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.lg-foot a { text-decoration: none; }
+.lg-company { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 14px 32px; padding: 40px 0 24px; border-top: 1px solid rgba(255, 255, 255, .2); color: rgba(255, 255, 255, .6); }
+.lg-company p { margin: 0; color: inherit; }
+.lg-company b { font-weight: 400; color: #fff; }
+.lg-company a { text-transform: none; letter-spacing: .04em; }
+.lg-row { display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-top: 1px solid rgba(255, 255, 255, .2); }
+.lg-row a { margin-right: 18px; }
+.lg-box { margin: 32px 0; padding: 20px 22px; border: 1px solid rgba(255, 255, 255, .2); }
+.lg-box p { margin: 0; }
+@media (max-width: 760px) { .lg-company { grid-template-columns: 1fr; } }

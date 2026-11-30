@@ -513,6 +513,14 @@ main > section:not(.hero) { position: relative; z-index: 1; }
 .ft-ig-grid:hover img { opacity: .55; } .ft-ig-grid a:hover img { opacity: 1; }
 .ft-legal { position: relative; display: flex; justify-content: space-between; margin-top: clamp(70px, 8vw, 110px); padding: 16px 0; border-top: 1px solid rgba(255, 255, 255, .2); font: 400 10px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--white); }
 .ft-legal a { margin-right: 18px; }
+/* company details (needed for payment compliance): small mono lines above the legal row */
+.ft-company { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 14px 32px; margin-top: clamp(56px, 6vw, 90px); font: 400 10px/1.6 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: rgba(255, 255, 255, .6); }
+.ft-company p { margin: 0; display: grid; }
+.ft-company b { font-weight: 400; color: var(--white); }
+.ft-company a { text-transform: none; letter-spacing: .04em; }
+.ft-company a:hover { color: var(--lime); }
+.ft-company + .ft-legal { margin-top: 20px; }
+@media (max-width: 760px) { .ft-company { grid-template-columns: 1fr; } }
 .ft-legal a:hover { color: var(--lime); }
 /* giant row: logo on the left, STUDIO on the right, both anchored to the centre line */
 .ft-giant { --gh: clamp(3rem, 11vw, 13rem); position: relative; height: var(--gh); margin: clamp(36px, 4vw, 60px) 0 clamp(18px, 2vw, 30px); }
