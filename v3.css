@@ -375,6 +375,9 @@ main > section:not(.hero) { position: relative; z-index: 1; }
 .pr-ret .mono { margin-bottom: 12px; opacity: .6; }
 .pr-ret .pr-tag { border: 0; padding-bottom: 0; }
 .pr-ret-note { margin-top: 10px; max-width: 34ch; font-size: 14px; color: rgba(0, 0, 0, .6); }
+.pr-pay { margin: clamp(20px, 2vw, 28px) var(--gut) 0; max-width: 70ch; font: 400 10px/1.6 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: rgba(255, 255, 255, .6); }
+.pr-pay a { text-decoration: none; color: var(--white); }
+.pr-pay a:hover { color: var(--lime); }
 .pr-ret-list { margin-top: 0; grid-template-columns: 1fr 1fr; gap: 14px 24px; }
 .pr-ret .pr-get { grid-column: 1 / -1; justify-self: start; padding: 0 30px; }
 
