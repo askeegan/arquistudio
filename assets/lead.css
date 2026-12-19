@@ -1,0 +1,101 @@
+/* ARQUI free resources (/prompts, /ai-workflow): built from the v3 site system (v3.css).
+   White and black sections, lime as the only accent, pastel highlights with serif letters,
+   Open Sauce Sans Medium headings, Hanken Grotesk body, Space Mono labels, outline pills. */
+@font-face { font-family: 'Open Sauce Sans'; src: url('fonts/open-sauce-sans-500.woff2') format('woff2'), url('fonts/open-sauce-sans-500.woff') format('woff'); font-weight: 500; font-display: swap; }
+:root { --white:#FFFFFF; --black:#000000; --lime:#D9FF65;
+  --head:'Open Sauce Sans','Hanken Grotesk',system-ui,sans-serif; --serif:'Baskervville','Baskerville',Georgia,serif; --body:'Hanken Grotesk',system-ui,sans-serif; --mono:'Space Mono',ui-monospace,monospace;
+  --gut: clamp(16px, 2.4vw, 36px); --ease: cubic-bezier(0.22, 1, 0.36, 1); }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--black); color: var(--white); font: 300 15px/1.5 var(--body); -webkit-font-smoothing: antialiased; font-synthesis: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+h1, h2, h3, p, ol, ul { margin: 0; }
+.mono { font: 400 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.sf { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: 0; }
+.hl { color: var(--black); padding: 0 .06em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.hl-blue { background: #D7EAFF; } .hl-yellow { background: #FFF2B3; } .hl-pink { background: #FFD9E6; } .hl-orange { background: #FFDDBF; }
+
+/* pills, as on the site */
+.pill { display: inline-flex; align-items: center; gap: 8px; height: 26px; padding: 0 11px; border: 1px solid currentColor; border-radius: 999px; font: 500 11px/1 var(--head); letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; transition: background .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease); }
+.pill:hover { background: var(--black); color: var(--white); border-color: var(--black); }
+.pill-light:hover { background: var(--white); color: var(--black); border-color: var(--white); }
+.pill-lime { background: var(--lime); color: var(--black); border-color: var(--lime); }
+.pill.is-done { background: var(--lime); color: var(--black); border-color: var(--lime); }
+
+/* header: wordmark + pill nav (white page under it) */
+.hd { display: flex; justify-content: space-between; align-items: center; padding: 18px var(--gut); }
+.wordmark { display: block; width: 92px; aspect-ratio: 1320 / 450; background: currentColor; -webkit-mask: url('arqui-wordmark.png') center / contain no-repeat; mask: url('arqui-wordmark.png') center / contain no-repeat; }
+.hd-nav { display: flex; gap: 6px; }
+.hd-nav .pill { background: var(--black); color: var(--white); border-color: var(--black); }
+.hd-nav .pill:hover { background: transparent; color: var(--black); }
+
+/* white opener */
+.lw { background: var(--white); color: var(--black); }
+.lw-hero { padding: clamp(70px, 12vw, 170px) var(--gut) clamp(60px, 8vw, 110px); }
+.lw-hero .mono { opacity: .55; }
+.lw-title { margin-top: 18px; font: 500 clamp(2.6rem, 8.2vw, 8rem)/.86 var(--head); letter-spacing: -.055em; text-transform: uppercase; }
+.lw-title .hl, .lw-h2 .hl, .ft-line .hl { display: inline-block; line-height: .8; padding: .07em .04em 0; }
+.lw-copy { max-width: 31ch; margin-top: clamp(28px, 3vw, 44px); font: 300 clamp(1.05rem, 1.55vw, 1.5rem)/1.35 var(--body); letter-spacing: -.01em; }
+.lw-formula { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 30px; padding: 0; list-style: none; }
+
+/* black list section */
+.lb { padding: clamp(70px, 8vw, 120px) var(--gut); }
+.lb-head { display: flex; justify-content: space-between; gap: 20px; padding-bottom: 16px; }
+.lb-head .mono:last-child { opacity: .55; text-align: right; }
+.rows { list-style: none; padding: 0; }
+.row { display: block; padding: 26px 0 28px; border-top: 1px solid rgba(255, 255, 255, .2); }
+.row:last-child { border-bottom: 1px solid rgba(255, 255, 255, .2); }
+.row-n { opacity: .55; padding-top: .55em; }
+.row-name { font: 500 clamp(1.6rem, 3.4vw, 3rem)/.95 var(--head); letter-spacing: -.045em; text-transform: uppercase; }
+.row-copy { margin-top: 12px; max-width: 62ch; font-size: 15px; color: rgba(255, 255, 255, .72); }
+.prompt { margin-top: 14px; max-width: 62ch; font: 400 13px/1.7 var(--mono); color: var(--white); }
+.row .pill { margin-top: 16px; }
+
+/* how-to, white */
+.lw-how { padding: clamp(70px, 8vw, 120px) var(--gut); }
+.lw-h2 { font: 500 clamp(2.2rem, 6.4vw, 6rem)/.88 var(--head); letter-spacing: -.055em; text-transform: uppercase; }
+.steps { list-style: none; padding: 0; margin-top: clamp(30px, 4vw, 56px); display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 30px var(--gut); }
+.steps li { border-top: 1px solid rgba(0, 0, 0, .2); padding-top: 16px; }
+.steps .mono { opacity: .55; }
+.steps h3 { margin-top: 0; font: 500 1.6rem/.95 var(--head); letter-spacing: -.045em; text-transform: uppercase; }
+.steps p { margin-top: 10px; font-size: 15px; max-width: 34ch; }
+
+/* closing, black, like the site footer */
+.ft { padding: clamp(80px, 10vw, 150px) var(--gut) 0; }
+.ft .mono { opacity: .55; }
+.ft-line { margin-top: 14px; max-width: 16ch; font: 500 clamp(2.2rem, 6.4vw, 6rem)/.88 var(--head); letter-spacing: -.055em; text-transform: uppercase; }
+.ft-copy { margin-top: 22px; max-width: 40ch; font-size: 15px; color: rgba(255, 255, 255, .72); }
+.ft-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 26px; }
+.ft-legal { display: flex; justify-content: space-between; margin-top: clamp(70px, 8vw, 110px); padding: 16px 0; border-top: 1px solid rgba(255, 255, 255, .2); font: 400 10px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.ft-legal a { margin-right: 18px; }
+.ft-legal a:hover { color: var(--lime); }
+.ft-giant { padding: 8px 0 var(--gut); }
+.ft-logo { display: block; width: 100%; aspect-ratio: 1320 / 450; background: var(--white); -webkit-mask: url('arqui-wordmark.png') left center / contain no-repeat; mask: url('arqui-wordmark.png') left center / contain no-repeat; }
+:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+
+/* image banner (top of page) with the main call to action */
+.bn { position: relative; min-height: min(92vh, 980px); display: flex; align-items: flex-end; color: var(--white); overflow: hidden; background: var(--black); }
+.bn-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.bn::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 35%, rgba(0,0,0,.62) 100%); }
+.bn-in { position: relative; z-index: 1; width: 100%; padding: 0 var(--gut) clamp(28px, 4vw, 56px); }
+.bn .mono { opacity: .8; }
+.bn-title { margin-top: 14px; font: 500 clamp(2.6rem, 8.2vw, 8rem)/.86 var(--head); letter-spacing: -.055em; text-transform: uppercase; max-width: 12ch; }
+.bn-title .hl { display: inline-block; line-height: .8; padding: .07em .04em 0; }
+.bn-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: clamp(24px, 3vw, 40px); }
+.pill-big { height: 46px; padding: 0 20px; font-size: 13px; }
+.bn-cta .mono { opacity: .8; }
+.hd-over { position: absolute; inset: 0 0 auto; z-index: 2; color: var(--white); }
+.hd-over .hd-nav .pill { background: var(--white); color: var(--black); border-color: var(--white); }
+.hd-over .hd-nav .pill:hover { background: transparent; color: var(--white); }
+
+/* image strip: four images, 4:5, side by side (swipe on phones) */
+.strip { padding: clamp(50px, 6vw, 90px) var(--gut) clamp(60px, 7vw, 110px); }
+.strip-head { display: flex; justify-content: space-between; gap: 20px; padding-bottom: 16px; }
+.strip-head .mono:last-child { opacity: .55; }
+.strip-row { display: flex; gap: 6px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.strip-row::-webkit-scrollbar { display: none; }
+.strip-row figure { margin: 0; flex: 1 0 calc((100% - 18px) / 4); min-width: 220px; aspect-ratio: 4 / 5; overflow: hidden; scroll-snap-align: start; }
+.strip-row img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1s var(--ease); }
+.strip-row figure:hover img { transform: scale(1.04); }
+.lw-intro { padding: clamp(60px, 8vw, 120px) var(--gut) 0; }
