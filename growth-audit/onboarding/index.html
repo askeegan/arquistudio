@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Audit onboarding | ARQUI STUDIO</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-a-32.png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&family=Baskervville:ital,wght@0,400;1,400&family=Space+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/lead.css?v=20261219a">
+  <link rel="stylesheet" href="../../assets/audit.css?v=20261219a">
+</head>
+<body class="au ob">
+  <div class="ap-bar">
+    <a href="https://arquistudio.co/" aria-label="ARQUI STUDIO home"><span class="wordmark" aria-hidden="true"></span></a>
+    <p class="mono">Brand &amp; Growth Audit onboarding</p>
+  </div>
+
+  <main class="ap-form" id="main">
+    <div data-ob-gate>
+      <p class="mono ap-step-n">Onboarding</p>
+      <h1 class="ap-h" data-ob-hello>Let&rsquo;s get to know your brand.</h1>
+      <p class="ob-copy" data-ob-msg>Checking your link&hellip;</p>
+    </div>
+
+    <form data-ob-form hidden novalidate>
+      <p class="ob-copy">These answers shape your audit, so the more honest the better. Rough numbers are fine, and anything you don&rsquo;t know can stay empty. <b>We never need your passwords.</b> Where we ask for access, it&rsquo;s a read only invite you can remove at any time.</p>
+
+      <h2 class="ob-h">Your brand</h2>
+      <label class="ap-f ap-wide"><span>Your brand in a few sentences</span><textarea name="brand_story" rows="3" required maxlength="2000"></textarea><em>A few sentences is plenty</em></label>
+      <label class="ap-f ap-wide"><span>Hero products and price points</span><textarea name="hero_products" rows="2" maxlength="2000"></textarea></label>
+      <label class="ap-f ap-wide"><span>Who is your ideal customer?</span><textarea name="customer" rows="2" maxlength="2000"></textarea></label>
+      <label class="ap-f ap-wide"><span>Your main competitors <small>Names or websites</small></span><textarea name="competitors" rows="2" maxlength="2000"></textarea></label>
+      <label class="ap-f ap-wide"><span>Brands you admire, in or outside your category</span><textarea name="admire" rows="2" maxlength="2000"></textarea></label>
+
+      <h2 class="ob-h">Your setup</h2>
+      <div class="ap-grid">
+        <label class="ap-f"><span>Website platform</span><input name="platform" placeholder="Shopify, WooCommerce&hellip;" maxlength="200"></label>
+        <label class="ap-f"><span>Email platform</span><input name="email_platform" placeholder="Klaviyo, Mailchimp&hellip;" maxlength="200"></label>
+        <label class="ap-f ap-wide"><span>Paid channels and rough monthly spend on each</span><input name="ad_channels" maxlength="2000"></label>
+      </div>
+
+      <h2 class="ob-h">Your numbers <small>If you know them</small></h2>
+      <div class="ap-grid">
+        <label class="ap-f"><span>Average order value</span><input name="aov" maxlength="120"></label>
+        <label class="ap-f"><span>Website conversion rate</span><input name="conversion" maxlength="120"></label>
+        <label class="ap-f"><span>Repeat purchase rate</span><input name="repeat" maxlength="120"></label>
+        <label class="ap-f"><span>Customer acquisition cost</span><input name="cac" maxlength="120"></label>
+      </div>
+
+      <h2 class="ob-h">Your growth so far</h2>
+      <label class="ap-f ap-wide"><span>What have you already tried, and what happened?</span><textarea name="tried" rows="3" maxlength="2000"></textarea></label>
+      <label class="ap-f ap-wide"><span>What would make this audit a success for you?</span><textarea name="success" rows="3" maxlength="2000"></textarea></label>
+
+      <h2 class="ob-h">Access</h2>
+      <p class="ob-copy">Read only access lets us look at real data instead of guesses. Invite <span data-ob-mail>anna@arquistudio.co</span> with the lowest permission each platform offers. Never send us a password. If you&rsquo;d rather not give access, screenshots are fine too.</p>
+      <div class="ap-opts is-multi ob-access">
+        <label><input type="checkbox" name="access" value="Store analytics (staff account, reports only)"><span>Store analytics, reports only</span></label>
+        <label><input type="checkbox" name="access" value="Google Analytics (Viewer)"><span>Google Analytics, Viewer</span></label>
+        <label><input type="checkbox" name="access" value="Meta Ads (Analyst)"><span>Meta Ads, Analyst</span></label>
+        <label><input type="checkbox" name="access" value="Klaviyo or email platform (read only)"><span>Email platform, read only</span></label>
+        <label><input type="checkbox" name="access" value="Screenshots instead"><span>I&rsquo;ll send screenshots instead</span></label>
+      </div>
+      <label class="ap-f ap-wide"><span>Link to a shared folder <small>Brand guidelines, decks, past campaigns</small></span><input name="files" inputmode="url" maxlength="400"></label>
+
+      <h2 class="ob-h">Your strategy session</h2>
+      <label class="ap-f ap-wide"><span>When suits you, and which time zone are you in?</span><textarea name="session_times" rows="2" maxlength="600"></textarea></label>
+      <label class="ap-f ap-wide"><span>Anything else we should know?</span><textarea name="other" rows="3" maxlength="2000"></textarea></label>
+
+      <p class="ap-status" role="alert" data-ob-status></p>
+      <div class="ap-nav"><button class="pill pill-lime pill-big ap-next" type="submit" data-ob-send>Send to ARQUI</button></div>
+    </form>
+
+    <div class="ap-done" data-ob-done hidden tabindex="-1">
+      <p class="mono">Received</p>
+      <h2 class="au-h1">Thank you. We&rsquo;re <mark class="hl hl-blue"><i class="sf">o</i>n it</mark>.</h2>
+      <div class="ap-done-copy"><p>Your audit is now in progress. We&rsquo;ll be in touch if we need anything else, and we&rsquo;ll confirm your strategy session time by email.</p></div>
+      <a class="pill" href="https://arquistudio.co/">Back to arquistudio.co</a>
+    </div>
+  </main>
+
+  <script src="../config.js?v=20261219a"></script>
+  <script>
+  (() => {
+    const C = window.AUDIT_CONFIG || {};
+    const $ = (s) => document.querySelector(s);
+    const id = new URLSearchParams(location.search).get('id') || '';
+    const msg = $('[data-ob-msg]'), form = $('[data-ob-form]'), status = $('[data-ob-status]');
+    const mail = C.contactEmail || 'anna@arquistudio.co';
+    $('[data-ob-mail]').textContent = mail;
+    const contact = `Please reply to our email, or write to <a href="mailto:${mail}">${mail}</a>.`;
+    const post = async (body) => {
+      const p = new URLSearchParams(body);
+      const r = await fetch(C.endpoint, { method: 'POST', body: p });
+      return r.json();
+    };
+    const KEY = 'arqui_audit_onboarding_' + id;
+
+    (async () => {
+      if (!id || !C.endpoint) { msg.innerHTML = `This page opens from the link in your onboarding email. ${contact}`; return; }
+      try {
+        const j = await post({ action: 'check', app_id: id });
+        if (!j.ok) { msg.innerHTML = `We couldn&rsquo;t find this link. ${contact}`; return; }
+        if (j.done) { msg.innerHTML = `We already have your answers, thank you. ${contact}`; return; }
+        if (!j.open) { msg.innerHTML = `This form opens once your payment is confirmed. ${contact}`; return; }
+        if (j.first_name) $('[data-ob-hello]').textContent = `Welcome, ${j.first_name}.`;
+        msg.textContent = `A few questions about ${j.brand || 'your brand'} so we can start your audit. It takes about fifteen minutes, and your answers are saved on this device as you go.`;
+        try { const d = JSON.parse(localStorage.getItem(KEY) || '{}'); Object.entries(d).forEach(([k, v]) => {
+          const els = form.querySelectorAll(`[name="${k}"]`);
+          els.forEach((el) => { if (el.type === 'checkbox') el.checked = [].concat(v).includes(el.value); else el.value = v; });
+        }); } catch {}
+        form.hidden = false;
+      } catch { msg.innerHTML = `Something went wrong loading this page. ${contact}`; }
+    })();
+
+    form.addEventListener('input', () => {
+      const fd = new FormData(form), d = {};
+      for (const k of new Set(fd.keys())) d[k] = k === 'access' ? fd.getAll(k) : fd.get(k);
+      try { localStorage.setItem(KEY, JSON.stringify(d)); } catch {}
+    });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const first = form.querySelector('[name=brand_story]');
+      const box = first.closest('.ap-f');
+      if (!first.value.trim()) { box.classList.add('is-bad'); first.focus(); return; }
+      box.classList.remove('is-bad');
+      const btn = $('[data-ob-send]'); btn.disabled = true; btn.textContent = 'Sending…'; status.textContent = '';
+      const fd = new FormData(form), body = { action: 'onboarding', app_id: id };
+      for (const k of new Set(fd.keys())) body[k] = k === 'access' ? fd.getAll(k).join(', ') : String(fd.get(k)).trim();
+      try {
+        const j = await post(body);
+        if (!j.ok) throw new Error(j.error);
+        try { localStorage.removeItem(KEY); } catch {}
+        (window.dataLayer = window.dataLayer || []).push({ event: 'onboarding_completed', funnel: 'growth_audit' });
+        $('[data-ob-gate]').hidden = true; form.hidden = true;
+        const done = $('[data-ob-done]'); done.hidden = false; done.focus(); scrollTo({ top: 0 });
+      } catch {
+        status.innerHTML = `Your answers didn&rsquo;t send. They&rsquo;re saved here, so please try again. ${contact}`;
+        btn.disabled = false; btn.textContent = 'Send to ARQUI';
+      }
+    });
+  })();
+  </script>
+</body>
+</html>
