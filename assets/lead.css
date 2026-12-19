@@ -4,8 +4,7 @@
 @font-face { font-family: 'Open Sauce Sans'; src: url('fonts/open-sauce-sans-500.woff2') format('woff2'), url('fonts/open-sauce-sans-500.woff') format('woff'); font-weight: 500; font-display: swap; }
 :root { --white:#FFFFFF; --black:#000000; --lime:#D9FF65;
   --head:'Open Sauce Sans','Hanken Grotesk',system-ui,sans-serif; --serif:'Baskervville','Baskerville',Georgia,serif; --body:'Hanken Grotesk',system-ui,sans-serif; --mono:'Space Mono',ui-monospace,monospace;
-  --gut: clamp(16px, 2.4vw, 36px); --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --arrow-ne: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.6' stroke-linecap='square'%3E%3Cpath d='M6 18 17.5 6.5M8.5 6H18v9.5'/%3E%3C/svg%3E"); }
+  --gut: clamp(16px, 2.4vw, 36px); --ease: cubic-bezier(0.22, 1, 0.36, 1); }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--black); color: var(--white); font: 300 15px/1.5 var(--body); -webkit-font-smoothing: antialiased; font-synthesis: none; }
@@ -21,8 +20,6 @@ h1, h2, h3, p, ol, ul { margin: 0; }
 .pill { display: inline-flex; align-items: center; gap: 8px; height: 26px; padding: 0 11px; border: 1px solid currentColor; border-radius: 999px; font: 500 11px/1 var(--head); letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; transition: background .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease); }
 .pill:hover { background: var(--black); color: var(--white); border-color: var(--black); }
 .pill-light:hover { background: var(--white); color: var(--black); border-color: var(--white); }
-.pill-arrow::after { content: ''; width: 11px; height: 11px; margin-right: -2px; background: currentColor; -webkit-mask: var(--arrow-ne) center / contain no-repeat; mask: var(--arrow-ne) center / contain no-repeat; transition: transform .3s var(--ease); }
-.pill-arrow:hover::after { transform: translate(2px, -2px); }
 .pill-lime { background: var(--lime); color: var(--black); border-color: var(--lime); }
 .pill.is-done { background: var(--lime); color: var(--black); border-color: var(--lime); }
 
@@ -71,6 +68,7 @@ h1, h2, h3, p, ol, ul { margin: 0; }
 .ft-copy { margin-top: 22px; max-width: 40ch; font-size: 15px; color: rgba(255, 255, 255, .72); }
 .ft-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 26px; }
 .ft-legal { display: flex; justify-content: space-between; margin-top: clamp(70px, 8vw, 110px); padding: 16px 0; border-top: 1px solid rgba(255, 255, 255, .2); font: 400 10px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.ft-legal a { margin-right: 18px; }
 .ft-legal a:hover { color: var(--lime); }
 .ft-giant { padding: 8px 0 var(--gut); }
 .ft-logo { display: block; width: 100%; aspect-ratio: 1320 / 450; background: var(--white); -webkit-mask: url('arqui-wordmark.png') left center / contain no-repeat; mask: url('arqui-wordmark.png') left center / contain no-repeat; }
@@ -86,7 +84,6 @@ h1, h2, h3, p, ol, ul { margin: 0; }
 .bn-title .hl { display: inline-block; line-height: .8; padding: .07em .04em 0; }
 .bn-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: clamp(24px, 3vw, 40px); }
 .pill-big { height: 46px; padding: 0 20px; font-size: 13px; }
-.pill-big.pill-arrow::after { width: 13px; height: 13px; }
 .bn-cta .mono { opacity: .8; }
 .hd-over { position: absolute; inset: 0 0 auto; z-index: 2; color: var(--white); }
 .hd-over .hd-nav .pill { background: var(--white); color: var(--black); border-color: var(--white); }
