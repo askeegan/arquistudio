@@ -99,3 +99,11 @@ h1, h2, h3, p, ol, ul { margin: 0; }
 .strip-row img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1s var(--ease); }
 .strip-row figure:hover img { transform: scale(1.04); }
 .lw-intro { padding: clamp(60px, 8vw, 120px) var(--gut) 0; }
+
+/* wide screens: the banner photo is portrait, so show it whole on the right instead of stretching it across the page */
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  .bn-img { left: auto; width: calc(min(92vh, 980px) * 1344 / 1800); }
+  .bn::after { display: none; }
+  .bn-in { padding-right: calc(min(92vh, 980px) * 1344 / 1800 + var(--gut)); }
+  .bn-title { font-size: clamp(2.6rem, 5.6vw, 8rem); }
+}
