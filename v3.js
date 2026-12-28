@@ -51,6 +51,40 @@
     svcRow.style.transform = 'translate3d(' + (svcFrom - p * svcTravel).toFixed(1) + 'px,0,0)';
   }
 
+  // prices: the same idea, but only when the three cards don't fit side by side (small windows, iPad, phones).
+  // If a card is taller than the screen it can't be held still, so the row stays swipeable instead.
+  var prSlide = $('.pr-slide'), prPin = prSlide && $('.pr-pin', prSlide), prRow = prSlide && $('.pr-grid', prSlide);
+  var prTravel = 0, prTop = 0;
+  if (prSlide && svcCSS) prSlide.classList.add('is-sd');
+  function sizePr() {
+    if (!prSlide || !motionOn) return;
+    prSlide.classList.add('is-pin');
+    var room = document.documentElement.clientHeight, h = prPin.offsetHeight, head = 64;
+    prTravel = Math.max(0, prRow.scrollWidth - document.documentElement.clientWidth);
+    var ok = window.matchMedia('(max-width: 1023px)').matches && prTravel > 1 && h + head + 8 <= room;
+    prSlide.classList.toggle('is-pin', ok);
+    if (!ok) { prTravel = 0; prSlide.style.height = ''; prRow.style.transform = ''; return; }
+    prRow.scrollLeft = 0;
+    prTop = Math.max(head, (room - h) / 2);
+    prSlide.style.height = (h + prTravel).toFixed(0) + 'px';
+    prSlide.style.setProperty('--pr-top', prTop.toFixed(0) + 'px');
+    prSlide.style.setProperty('--pr-end', (room - prTop - h).toFixed(0) + 'px');
+    prSlide.style.setProperty('--pr-to', (-prTravel).toFixed(1) + 'px');
+    prFrame();
+  }
+  function prFrame() {
+    if (!prTravel || svcCSS) return;
+    var p = clamp((prTop - prSlide.getBoundingClientRect().top) / prTravel);
+    prRow.style.transform = 'translate3d(' + (-p * prTravel).toFixed(1) + 'px,0,0)';
+  }
+  // tabbing to a button on a card that is still off to the side scrolls the page to where that card shows
+  if (prRow) prRow.addEventListener('focusin', function (e) {
+    var card = e.target.closest('.pr-col');
+    if (!prTravel || !card || !e.target.matches(':focus-visible')) return;
+    var y = window.scrollY + prSlide.getBoundingClientRect().top - prTop + Math.min(prTravel, card.offsetLeft);
+    if (window.arquiLenis) window.arquiLenis.scrollTo(y); else window.scrollTo(0, y);
+  });
+
   // ---------- booking ----------
   // Paste the booking page address here (for example a Cal.com or Calendly link).
   // Every link marked data-book then goes straight to it; offer buttons also pass the offer name.
@@ -667,6 +701,7 @@
     }
     workScroll();
     if (on(svc)) svcFrame();
+    prFrame();
     if (on(ft)) footerScroll();
     // prices intro: 0 when its top is at the bottom of the screen, 1 once it is 45% of the way up
     if (on(prIntro)) {
@@ -696,11 +731,11 @@
   window.addEventListener('resize', function () {
     if (!finePointer && window.innerWidth === lastW) { onScroll(); return; }
     lastW = window.innerWidth;
-    sizeSvc(); linkW = []; sizeFooter(); measureBlast(); onScroll();
+    sizeSvc(); sizePr(); linkW = []; sizeFooter(); measureBlast(); onScroll();
   });
-  window.addEventListener('load', function () { sizeSvc(); linkW = []; sizeFooter(); measureBlast(); onScroll(); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { sizeSvc(); linkW = []; sizeFooter(); measureBlast(); onScroll(); });
-  sizeSvc(); sizeFooter(); measureBlast(); onScroll();
+  window.addEventListener('load', function () { sizeSvc(); sizePr(); linkW = []; sizeFooter(); measureBlast(); onScroll(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { sizeSvc(); sizePr(); linkW = []; sizeFooter(); measureBlast(); onScroll(); });
+  sizeSvc(); sizePr(); sizeFooter(); measureBlast(); onScroll();
 
   // ---------- smooth scroll on desktop ----------
   // Lenis drives scrolling from animation frames, so it only starts once a frame has actually run;
@@ -760,7 +795,7 @@
         return 'View';
       }
       // "Drag" only where there really is something to drag sideways
-      var row = el.closest('.svc-row:not(.is-h *), .pr-grid');
+      var row = el.closest('.svc-row:not(.is-h *), .pr-grid:not(.is-pin *)');
       if (row && row.scrollWidth > row.clientWidth + 2) return 'Drag';
       return '';
     }

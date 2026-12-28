@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&family=Baskervville:ital,wght@0,400;1,400&family=Space+Mono&family=Montserrat:wght@300;500;800&display=swap" rel="stylesheet">
   <link rel="preload" href="assets/fonts/open-sauce-sans-500.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="v3.css?v=20261210a">
+  <link rel="stylesheet" href="v3.css?v=20261228g">
   <script>document.documentElement.classList.add('js', 'is-loading');</script>
   <!-- three.js for the 3D "a" in the hero, loaded as modules from the CDN (version pinned) -->
   <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
@@ -49,7 +49,8 @@
     <nav class="hd-nav" aria-label="Main">
       <a class="pill" href="#work">Experiments</a>
       <a class="pill" href="#services">Services</a>
-      <a class="pill" href="#prices">Packages</a>
+      <a class="pill" href="#audit">Audit</a>
+      <a class="pill" href="#prices">Pricing</a>
       <a class="pill" href="#studio">Studio</a>
       <a class="pill" href="#brief">Contact</a>
     </nav>
@@ -62,14 +63,15 @@
     <nav class="mnav-links" aria-label="Main">
       <a href="#work">Experiments</a>
       <a href="#services">Services</a>
-      <a href="#prices">Packages</a>
+      <a href="#audit">Audit</a>
+      <a href="#prices">Pricing</a>
       <a href="#studio">Studio</a>
       <a href="#brief">Contact</a>
     </nav>
     <div class="mnav-foot">
-      <a class="hero-cta" href="https://calendly.com/anna-arquistudio/30min" target="_blank" rel="noopener">Chat to Founder <i aria-hidden="true"></i></a>
+      <a class="hero-cta" href="growth-audit/">Get your $495 audit</a>
       <p class="mnav-social mono">
-        <a href="#brief">Send brief</a>
+        <a href="https://calendly.com/anna-arquistudio/30min" target="_blank" rel="noopener">Free call</a>
         <a href="https://www.instagram.com/arquistudio.co/" target="_blank" rel="noopener">Instagram</a>
         <a href="https://wa.me/6281215667208?text=Hi%20ARQUI%2C%20I%E2%80%99d%20love%20to%20talk%20about%20my%20brand." target="_blank" rel="noopener">WhatsApp</a>
       </p>
@@ -91,7 +93,7 @@
         <span class="hw hw-4">them.</span>
       </h1>
       <div class="hero-foot">
-        <a class="hero-cta" href="https://calendly.com/anna-arquistudio/30min" target="_blank" rel="noopener">Chat to Founder <i aria-hidden="true"></i></a>
+        <a class="hero-cta" href="growth-audit/">Get your $495 audit</a>
         <span>Scroll</span><span>Your time <time data-local-clock>--:--</time></span>
       </div>
     </section>
@@ -355,7 +357,22 @@
 
     <!-- 05 FEATURED (black, continues the letter): auto-playing slides, names split into big letter blocks -->
     <section class="feat" aria-roledescription="carousel" aria-label="ARQUI experiments" data-feat>
-      <div class="fs fs-verdea is-on" data-name="VERDÉA" aria-roledescription="slide" aria-label="1 of 2">
+      <div class="fs fs-some is-on" data-name="SOMÉ" aria-roledescription="slide" aria-label="1 of 2">
+        <div class="fs-media">
+          <div class="fs-cards">
+            <figure class="fs-card"><img src="assets/img/experiments/some-1.jpg" alt="Somé wordmark in white over a woman in a black ribbed top wearing a gold diamond ring" width="1080" height="1350" loading="lazy"></figure>
+            <figure class="fs-card"><img src="assets/img/experiments/some-2.jpg" alt="Two Somé business cards, one pale grey and one slate blue: Made for the last hour of light" width="1080" height="1350" loading="lazy"></figure>
+            <figure class="fs-card"><img src="assets/img/experiments/some-3.jpg" alt="A gold and diamond Somé ring resting on the stem of a red cherry" width="1080" height="1350" loading="lazy"></figure>
+            <figure class="fs-card"><img src="assets/img/experiments/some-4.jpg" alt="The Somé ring worn on a hand, beside the ring and wordmark on pale paper" width="1080" height="1350" loading="lazy"></figure>
+          </div>
+        </div>
+        <h2 class="fs-name"><span class="vh">Somé jewelry studio</span>
+          <span class="fs-logo fs-logo-some" aria-hidden="true"><b></b><i>JEWELRY STUDIO</i></span>
+        </h2>
+        <p class="fs-tag fs-tag-some"><em>Made for the last</em> <em>hour of light</em></p>
+        <p class="fs-meta mono">Experiment 01 | Jewelry identity + campaign</p>
+      </div>
+      <div class="fs fs-verdea" data-name="VERDÉA" aria-roledescription="slide" aria-label="2 of 2" aria-hidden="true">
         <div class="fs-media">
           <div class="fs-cards">
             <figure class="fs-card"><img src="assets/img/experiments/verdea-1.jpg" alt="Verdéa Skincare logo in soft green over a woman walking among palms, seen from above" width="1000" height="1294" loading="lazy"></figure>
@@ -368,46 +385,57 @@
           <span class="fs-logo fs-logo-verdea" aria-hidden="true"><b>VERDÉA</b><i>SKINCARE</i></span>
         </h2>
         <p class="fs-tag fs-tag-verdea"><em>Healthy skin,</em> <span>a cleaner planet</span></p>
-        <p class="fs-meta mono">Experiment 01 | Skincare identity + campaign</p>
-      </div>
-      <div class="fs fs-cinder" data-name="CINDER" aria-roledescription="slide" aria-label="2 of 2" aria-hidden="true">
-        <div class="fs-media">
-          <div class="fs-cards">
-            <figure class="fs-card"><img src="assets/img/experiments/cinder-1.jpg" alt="A Cinder Coffee latte cup beside a cookie in a navy branded paper cone" width="1000" height="1294" loading="lazy"></figure>
-            <figure class="fs-card"><img src="assets/img/experiments/cinder-2.jpg" alt="Three navy Cinder Coffee bags with gingham sides, held against a cream jumper" width="1000" height="1294" loading="lazy"></figure>
-            <figure class="fs-card"><img src="assets/img/experiments/cinder-3.jpg?v=2" alt="A hand holding a Cinder Coffee takeaway cup with a croissant resting on the lid" width="1000" height="1294" loading="lazy"></figure>
-            <figure class="fs-card"><img src="assets/img/experiments/cinder-4.jpg" alt="Enamel Cinder Coffee keychain charms: a cup, a bean and a logo tag" width="1000" height="1294" loading="lazy"></figure>
-          </div>
-        </div>
-        <h2 class="fs-name"><span class="vh">Cinder Coffee</span>
-          <span class="fs-logo fs-logo-cinder" aria-hidden="true">
-            <svg class="fs-bean" viewBox="0 0 100 100"><defs><mask id="bean-cut"><rect width="100" height="100" fill="#fff"/><path d="M28 80 C44 66 40 52 50 44 S 62 30 76 20" fill="none" stroke="#000" stroke-width="7" stroke-linecap="round"/></mask></defs><circle cx="50" cy="50" r="48" fill="currentColor" mask="url(#bean-cut)"/></svg>
-            <b>CINDER</b><i>COFFEE</i>
-          </span>
-        </h2>
-        <p class="fs-tag fs-tag-cinder"><span>Coffee for</span> <b>better mornings</b></p>
-        <p class="fs-meta mono">Experiment 02 | Café identity + packaging</p>
+        <p class="fs-meta mono">Experiment 02 | Skincare identity + campaign</p>
       </div>
       <div class="fs-bar">
         <a class="mono fs-all" href="#work">ARQUI Experiments</a>
         <div class="fs-dots" role="tablist" aria-label="Choose a slide">
-          <button class="is-on" role="tab" aria-selected="true" aria-label="Verdéa"><i></i></button>
-          <button role="tab" aria-selected="false" aria-label="Cinder"><i></i></button>
+          <button class="is-on" role="tab" aria-selected="true" aria-label="Somé"><i></i></button>
+          <button role="tab" aria-selected="false" aria-label="Verdéa"><i></i></button>
         </div>
         <a class="pill pill-arrow pill-light" href="#brief">Explore</a>
       </div>
     </section>
 
-    <!-- 06b PACKAGES (black, no prices shown for now): three packages side by side, then the monthly retainer across the full width.
-         Every button jumps to the brief form (#brief) with that package picked (data-package, see v3.js). -->
+    <!-- 06a AUDIT (black, lime card): the $495 Brand & Growth Audit, sold on its own page (growth-audit/).
+         The free call stays as the option for people who don't have a brand to audit yet. -->
+    <section class="au" id="audit" aria-labelledby="au-title">
+      <article class="au-card" data-rise>
+        <div class="au-main">
+          <p class="mono">Start here</p>
+          <h2 class="au-title" id="au-title">Brand &amp; Growth Audit</h2>
+          <p class="au-lead">Before we talk, find out what&rsquo;s holding your brand back and what to fix first.</p>
+          <ul class="au-list">
+            <li>Brand assessment</li>
+            <li>Website &amp; conversion</li>
+            <li>Customer journey</li>
+            <li>Growth opportunity matrix</li>
+            <li>90 day action plan</li>
+            <li>Private strategy session</li>
+          </ul>
+        </div>
+        <div class="au-buy">
+          <p class="au-price">$495 <small>USD</small></p>
+          <p class="au-note">Report in 1-2 business days once we have everything we need. The fee can be credited towards a qualifying ARQUI project.</p>
+          <a class="pr-get pr-get-dark au-get" href="growth-audit/">Get your audit</a>
+        </div>
+      </article>
+      <p class="au-free" data-rise>Just starting out, with no brand to audit yet? <a href="https://calendly.com/anna-arquistudio/30min" target="_blank" rel="noopener">Book a free call</a></p>
+    </section>
+
+    <!-- 06b PRICING (black): three categories side by side, then the monthly retainer across the full width. The prices are
+         "from" prices for each service in the category, not for the whole list.
+         Every button jumps to the brief form (#brief) with that category picked (data-package, see v3.js). -->
     <section class="pr" id="prices" aria-labelledby="pr-title">
       <div class="pr-intro" data-pr-intro>
-        <p class="pr-kick mono"><span>Packages</span><span>Clear packages, no surprises</span></p>
-        <h2 class="svc-title pr-title" id="pr-title"><span>Pick</span><span>your</span><span>package</span></h2>
+        <p class="pr-kick mono"><span>Pricing</span><span>Priced per service</span></p>
+        <h2 class="svc-title pr-title" id="pr-title"><span>Pick</span><span>your</span><span>service</span></h2>
         <i class="pr-rule" aria-hidden="true"></i>
         <p class="pr-lead">Pick a starting point. We&rsquo;ll <mark class="hl hl-blue"><i class="sf">b</i>uild</mark> from there.</p>
       </div>
-      <div class="pr-grid" data-drag tabindex="0" aria-label="Our packages">
+      <!-- When the three cards don't fit the screen, .pr-pin holds still and the row slides sideways as you scroll down (v3.js) -->
+      <div class="pr-slide"><div class="pr-pin">
+      <div class="pr-grid" data-drag tabindex="0" aria-label="Our services and prices">
         <article class="pr-col pr-c1" data-rise>
           <div class="pr-card">
             <h3 class="pr-name">Sprint</h3>
@@ -418,8 +446,9 @@
             <li><b>1-Day AI Website</b></li>
             <li><b>AI Imagery</b></li>
             </ul>
+            <p class="pr-from">From $2,000 <small>per service</small></p>
           </div>
-          <a class="pr-get pill-arrow" href="#brief" data-package="Sprint">Get this package</a>
+          <a class="pr-get pill-arrow" href="#brief" data-package="Sprint">Book Now</a>
         </article>
         <article class="pr-col pr-c2" data-rise>
           <div class="pr-card">
@@ -433,8 +462,9 @@
             <li><b>AI Workflows</b></li>
             <li><b>AI Imagery</b></li>
             </ul>
+            <p class="pr-from">From $4,000 <small>per service</small></p>
           </div>
-          <a class="pr-get pill-arrow" href="#brief" data-package="Start-Up">Get this package</a>
+          <a class="pr-get pill-arrow" href="#brief" data-package="Start-Up">Book Now</a>
         </article>
         <article class="pr-col pr-c4 pr-full" data-rise>
           <div class="pr-card">
@@ -451,10 +481,12 @@
             <li><b>Social Media Content</b></li>
             <li><b>Full CRM Setup</b></li>
             </ul>
+            <p class="pr-from">From $6,000 <small>per service</small></p>
           </div>
-          <a class="pr-get pill-arrow" href="#brief" data-package="Full Arquitecture">Get this package</a>
+          <a class="pr-get pill-arrow" href="#brief" data-package="Full Arquitecture">Book Now</a>
         </article>
       </div>
+      </div></div>
       <article class="pr-ret" data-rise>
         <div class="pr-ret-head">
           <p class="mono">Monthly retainer</p>
@@ -486,7 +518,8 @@
         <p class="bf-copy">A few details are all we need. One of the founders will come back to you personally.</p>
         <div class="bf-alt">
           <p class="mono">Rather talk first?</p>
-          <a href="https://calendly.com/anna-arquistudio/30min" target="_blank" rel="noopener">Book a call with the founder</a>
+          <a href="growth-audit/">Start with the $495 audit</a>
+          <a href="https://calendly.com/anna-arquistudio/30min" target="_blank" rel="noopener">Just starting out? Book a free call</a>
           <a href="https://wa.me/6281215667208?text=Hi%20ARQUI%2C%20I%E2%80%99d%20love%20to%20talk%20about%20my%20brand." target="_blank" rel="noopener">Message us on WhatsApp</a>
         </div>
       </div>
@@ -502,7 +535,7 @@
           <span class="bf-err">We need an email we can reply to</span>
         </label>
         <label class="bf-field bf-select">
-          <span class="bf-label">Package</span>
+          <span class="bf-label">Service</span>
           <select name="package" required>
             <option value="" disabled selected>Select&hellip;</option>
             <option>Sprint</option>
@@ -511,7 +544,7 @@
             <option>Retainer</option>
             <option>Not sure yet</option>
           </select>
-          <span class="bf-err">Pick a package, or &ldquo;Not sure yet&rdquo;</span>
+          <span class="bf-err">Pick a service, or &ldquo;Not sure yet&rdquo;</span>
         </label>
         <label class="bf-field">
           <span class="bf-label">Phone / WhatsApp <small>optional</small></span>
@@ -565,7 +598,8 @@
         <a href="#top">Home</a>
         <a href="#work">Experiments</a>
         <a href="#services">Services</a>
-        <a href="#prices">Packages</a>
+        <a href="#audit">Audit</a>
+        <a href="#prices">Pricing</a>
         <a href="#studio">Studio</a>
       </nav>
       <div class="ft-col">
@@ -604,7 +638,7 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
-  <script src="v3.js?v=20261210a" defer></script>
+  <script src="v3.js?v=20261228b" defer></script>
   <script src="assets/clicks.js?v=20261228a" defer></script>
 </body>
 </html>

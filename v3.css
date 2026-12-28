@@ -94,6 +94,7 @@ html:not(.js) .ld { display: none; }
 .menu-open .mnav-links a:nth-child(3) { transition-delay: .1s; }
 .menu-open .mnav-links a:nth-child(4) { transition-delay: .15s; }
 .menu-open .mnav-links a:nth-child(5) { transition-delay: .2s; }
+.menu-open .mnav-links a:nth-child(6) { transition-delay: .25s; }
 .mnav-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 22px; margin-top: 40px; }
 .mnav-social { display: flex; gap: 20px; }
 .mnav-social a { opacity: .7; transition: opacity .3s var(--ease); }
@@ -216,7 +217,7 @@ main > section:not(.hero) { position: relative; z-index: 1; }
 /* each experiment: four portrait images in a row on a backdrop in that brand's own deep colour;
    the 2nd and 4th sit a little lower, and they rise in one after another */
 .fs-verdea .fs-media { background: #1A2618; }
-.fs-cinder .fs-media { background: #16222B; }
+.fs-some .fs-media { background: #39434A; }
 .fs-cards { display: flex; align-items: flex-start; gap: var(--g); margin-top: clamp(90px, 15svh, 170px); }
 .fs-card { width: var(--cw); aspect-ratio: 1000 / 1294; margin: 0; overflow: hidden; border-radius: 4px; background: rgba(255, 255, 255, .05); box-shadow: 0 30px 60px rgba(0, 0, 0, .35); opacity: 0; transform: translateY(60px); transition: opacity .9s var(--ease), transform 1.2s var(--ease); }
 .fs-card:nth-child(even) { margin-top: 6svh; }
@@ -237,12 +238,11 @@ main > section:not(.hero) { position: relative; z-index: 1; }
 .fs.is-on .fs-logo { opacity: 1; transform: none; }
 .fs.is-out .fs-logo { opacity: 0; transform: translateY(-20px); transition-duration: .5s; transition-delay: 0s; }
 .fs-logo b, .fs-logo i { display: block; font-style: normal; font-family: 'Montserrat', var(--head), sans-serif; line-height: 1; }
+.fs-logo-some { gap: .3em; }
+.fs-logo-some b { width: 5.2em; aspect-ratio: 1206 / 362; background: currentColor; -webkit-mask: url('assets/img/experiments/some-wordmark.png') center / contain no-repeat; mask: url('assets/img/experiments/some-wordmark.png') center / contain no-repeat; }
+.fs-logo-some i { font-weight: 500; font-size: .24em; letter-spacing: .5em; margin-right: -.5em; }
 .fs-logo-verdea b { font-weight: 300; letter-spacing: .32em; margin-right: -.32em; }
 .fs-logo-verdea i { font-weight: 500; font-size: .2em; letter-spacing: .62em; margin-right: -.62em; }
-.fs-logo-cinder { gap: .1em; }
-.fs-logo-cinder .fs-bean { width: .62em; height: .62em; margin-bottom: .08em; }
-.fs-logo-cinder b { font-weight: 800; letter-spacing: .02em; }
-.fs-logo-cinder i { font-weight: 500; font-size: .26em; letter-spacing: .5em; margin-right: -.5em; }
 .fs-row { display: flex; gap: .16em; overflow: hidden; padding-top: .22em; margin-top: -.22em; }   /* room for accents (É) */
 .fs-row b { display: block; font-weight: inherit; transform: translateY(105%); transition: transform 1s var(--ease); }
 .fs.is-on .fs-row b { transform: none; }
@@ -253,14 +253,13 @@ main > section:not(.hero) { position: relative; z-index: 1; }
 .fs.is-on .fs-meta { opacity: .7; }
 /* slide headlines, each in its own brand's voice (not ARQUI's):
    Verdéa: soft sage, an elegant serif italic over light, widely spaced Montserrat (like its logo and billboard);
-   Cinder: warm cream, a small spaced kicker over heavy Montserrat caps (like its cups and bags) */
-.fs-tag-verdea, .fs-tag-cinder { top: 88px; display: grid; justify-items: end; gap: .3em; letter-spacing: 0; }
+   Somé: warm paper white, the line from its business card in the same kind of old-style italic */
+.fs-tag-verdea, .fs-tag-some { top: 88px; display: grid; justify-items: end; gap: .3em; letter-spacing: 0; }
 .fs-tag-verdea { color: #D3E2BA; }
+.fs-tag-some { color: #EDE5DC; gap: .02em; }
+.fs-tag-some em { font: italic 400 clamp(1.9rem, 3.8vw, 4rem)/1.05 var(--serif); letter-spacing: -.01em; }
 .fs-tag-verdea em { font: italic 400 clamp(2.2rem, 4.6vw, 4.8rem)/1 var(--serif); letter-spacing: -.01em; }
 .fs-tag-verdea span { font: 300 clamp(.8rem, 1.25vw, 1.25rem)/1 'Montserrat', sans-serif; letter-spacing: .42em; margin-right: -.42em; text-transform: uppercase; }
-.fs-tag-cinder { color: #F2E7D5; gap: .45em; }
-.fs-tag-cinder span { font: 500 clamp(.72rem, 1vw, 1rem)/1 'Montserrat', sans-serif; letter-spacing: .5em; margin-right: -.5em; text-transform: uppercase; }
-.fs-tag-cinder b { font: 800 clamp(1.9rem, 4vw, 4.2rem)/.92 'Montserrat', sans-serif; letter-spacing: -.01em; text-transform: uppercase; }
 .fs-bar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; padding: 18px var(--gut); display: flex; justify-content: space-between; align-items: center; }
 .fs-dots { display: flex; gap: 6px; position: absolute; left: 50%; bottom: 48px; transform: translateX(-50%); }
 .fs-dots button { width: 34px; height: 14px; display: grid; align-items: center; }
@@ -323,6 +322,8 @@ main > section:not(.hero) { position: relative; z-index: 1; }
 .ph-dark { background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .06) 0 1px, transparent 1px 12px), #141414; color: rgba(255, 255, 255, .4); }
 
 /* ---------- 06 services (black) ---------- */
+/* black under the services section while it tilts in, so the pinned hero never shows through around its edges */
+.letter::after { content: ''; position: absolute; left: 0; right: 0; top: calc(100% - 3px); height: 100vh; background: var(--black); pointer-events: none; }
 .svc { background: var(--black); padding: clamp(70px, 8vw, 120px) 0 clamp(70px, 8vw, 110px); }
 .svc-title { display: flex; justify-content: space-between; padding: 0 var(--gut); font: 500 clamp(2.4rem, 7.4vw, 8rem)/.86 var(--head); letter-spacing: -.055em; text-transform: uppercase; }
 .svc-title span { display: block; }
@@ -341,6 +342,22 @@ main > section:not(.hero) { position: relative; z-index: 1; }
 .svc-copy { margin-bottom: 22px; }
 
 /* ---------- 06b PRICES: white package cards on black, lime for the full package, pink retainer band ---------- */
+/* audit: the main product, a lime card above the prices */
+.au { background: var(--black); padding: clamp(80px, 9vw, 140px) var(--gut) 0; }
+.au-card { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(28px, 5vw, 90px); padding: clamp(24px, 3.4vw, 54px); border-radius: 26px; background: var(--lime); color: var(--black); }
+.au-title { margin-top: 16px; font: 500 clamp(2.5rem, 6vw, 6rem)/.9 var(--head); letter-spacing: -.055em; text-transform: uppercase; }
+.au-lead { margin-top: 20px; max-width: 32ch; font: 300 clamp(1.1rem, 1.6vw, 1.5rem)/1.35 var(--body); }
+.au-list { list-style: none; margin: clamp(26px, 3vw, 44px) 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+.au-list li { padding: 11px 0; border-top: 1px solid rgba(0, 0, 0, .2); font: 500 clamp(.95rem, 1.1vw, 1.1rem)/1.2 var(--head); letter-spacing: -.02em; }
+.au-buy { display: flex; flex-direction: column; justify-content: flex-end; }
+.au-price { font: 500 clamp(4.4rem, 9.4vw, 9.4rem)/.85 var(--head); letter-spacing: -.07em; white-space: nowrap; }
+.au-price small { margin-left: .1em; font: 400 13px/1 var(--mono); letter-spacing: .1em; }
+.au-note { margin: 22px 0 24px; max-width: 38ch; font-size: 14px; line-height: 1.45; color: rgba(0, 0, 0, .7); }
+.au-free { margin-top: 22px; color: rgba(255, 255, 255, .7); font-size: 15px; }
+.au-free a { color: var(--white); text-decoration: underline; text-underline-offset: 4px; }
+.au-free a:hover { color: var(--lime); }
+@media (max-width: 760px) { .au-card { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .au-list { grid-template-columns: 1fr; } }
 .pr { background: var(--black); padding: clamp(90px, 11vw, 170px) 0 clamp(80px, 9vw, 140px); scroll-margin-top: 0; }
 /* the way in: as the block comes up the screen (--sp 0 → 1, set in v3.js) the title words spread out
    from the middle to the edges, the rule draws across and the lead line rises in */
@@ -364,6 +381,8 @@ main > section:not(.hero) { position: relative; z-index: 1; }
 .pr-list li::before { content: ''; position: absolute; left: 0; top: .28em; width: 14px; height: 14px; border-radius: 50%; background: var(--dot, #FFD9E6); }
 .pr-list b { display: block; font: 500 clamp(1rem, 1.2vw, 1.22rem)/1.15 var(--head); letter-spacing: -.02em; }
 .pr-list span { display: block; margin-top: 4px; font-size: 13px; line-height: 1.35; color: rgba(0, 0, 0, .55); }
+.pr-from { margin-top: auto; padding-top: 34px; font: 500 clamp(1.7rem, 2.4vw, 2.5rem)/1 var(--head); letter-spacing: -.045em; }
+.pr-from small { margin-left: 2px; font: 300 14px/1 var(--body); letter-spacing: 0; opacity: .6; }
 .pr-c1 { --dot: #D7EAFF; } .pr-c2 { --dot: #FFF2B3; } .pr-full { --dot: var(--white); }
 .pr-c2 .pr-list li::before { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08); }
 .pr-get { display: flex; justify-content: center; align-items: center; gap: 10px; height: 54px; border-radius: 999px; background: var(--white); color: var(--black); font: 500 13px/1 var(--head); letter-spacing: .04em; text-transform: uppercase; transition: background .3s var(--ease), color .3s var(--ease); }
@@ -400,11 +419,11 @@ main > section:not(.hero) { position: relative; z-index: 1; }
   /* the image gives way on short screens so the button never drops below the pinned screen */
   .svc.is-pin .svc-img { aspect-ratio: auto; height: min(97.5vw, calc(100svh - 430px)); min-height: 150px; }
 }
-/* desktop: each offer is a wide card (image left, text right, bottom-aligned), so the row is always wider than
+/* tablets, small windows and desktop: each offer is a wide card (image left, text right, bottom-aligned), so the row is always wider than
    the screen and slides; heights follow the screen height so the whole card always fits */
-@media (min-width: 1024px) {
+@media (min-width: 761px) {
   .svc.is-pin .svc-card { flex: 0 0 auto; display: grid; grid-template-columns: auto clamp(240px, 21vw, 320px); grid-template-rows: 1fr auto auto auto auto; column-gap: clamp(20px, 2vw, 32px); }
-  .svc.is-pin .svc-img { grid-column: 1; grid-row: 1 / -1; height: min(52svh, 600px); width: auto; aspect-ratio: 4 / 5; margin: 0; }
+  .svc.is-pin .svc-img { grid-column: 1; grid-row: 1 / -1; height: min(52svh, 600px, 70vw); width: auto; aspect-ratio: 4 / 5; margin: 0; }
   .svc.is-pin .svc-card > :not(.svc-img) { grid-column: 2; }
   .svc.is-pin .svc-card .mono { grid-row: 2; } .svc.is-pin .svc-name { grid-row: 3; } .svc.is-pin .svc-copy { grid-row: 4; } .svc.is-pin .svc-book { grid-row: 5; margin-top: 0; justify-self: start; }
   .svc.is-pin .svc-row { gap: clamp(40px, 5vw, 90px); }
@@ -428,6 +447,28 @@ main > section:not(.hero) { position: relative; z-index: 1; }
   .svc-card, .pr-col { flex-basis: 80vw; }
   .svc-row, .pr-grid { gap: 12px; }
   .pr-card { padding: 24px; }
+}
+
+/* prices, scroll-driven (class is-pin, added by v3.js when the cards don't fit the screen): the row holds still
+   and slides left as you scroll down, so every card goes past */
+.pr-slide.is-pin .pr-pin { position: sticky; top: var(--pr-top, 64px); }
+.pr-slide.is-pin { margin-top: clamp(36px, 4vw, 60px); overflow-x: clip; }
+.pr-slide.is-pin .pr-grid { width: max-content; margin-top: 0; overflow: visible; scroll-snap-type: none; padding-bottom: 0; will-change: transform; }
+.pr-slide.is-pin .sl-dots { display: none; }
+.pr-slide.is-pin .pr-col { opacity: 1; transform: none; transition: none; }
+.pr-slide.is-sd.is-pin { view-timeline: --pr block; view-timeline-inset: var(--pr-top, 64px) var(--pr-end, 0px); }
+.pr-slide.is-sd.is-pin .pr-grid { animation: pr-slide linear both; animation-timeline: --pr; animation-range: contain 0% contain 100%; }
+@keyframes pr-slide { to { transform: translate3d(var(--pr-to, 0px), 0, 0); } }
+/* short screens: tighter cards, so the tallest one still fits while the row is held */
+@media (max-width: 1023px) and (max-height: 800px) {
+  .pr-slide.is-pin .pr-card { padding: 18px 20px; }
+  .pr-slide.is-pin .pr-name { font-size: 1.6rem; }
+  .pr-slide.is-pin .pr-tag { margin-top: 6px; padding-bottom: 12px; }
+  .pr-slide.is-pin .pr-list { margin-top: 12px; gap: 8px; }
+  .pr-slide.is-pin .pr-list b { font-size: 1rem; }
+  .pr-slide.is-pin .pr-list span { margin-top: 2px; font-size: 12px; }
+  .pr-slide.is-pin .pr-from { padding-top: 16px; font-size: 1.5rem; }
+  .pr-slide.is-pin .pr-get { height: 48px; }
 }
 
 /* ---------- 06c BRIEF: intro on the left, form on the right (stacked on phones) ---------- */
@@ -556,16 +597,15 @@ main > section:not(.hero) { position: relative; z-index: 1; }
   .svc.is-pin .svc-pin { justify-content: flex-start; }
   .fs-name { font-size: 2.8rem; letter-spacing: .1em; top: 76px; }
   .fs-tag { top: 128px; left: var(--gut); right: auto; text-align: left; font-size: 1.2rem; }
-  .fs-cinder .fs-tag { top: 140px; }   /* clears the taller Cinder logo (bean + name + COFFEE) */
-  .fs-tag-verdea, .fs-tag-cinder { justify-items: start; }
-  .fs-tag-verdea em { font-size: 2rem; }
-  .fs-tag-verdea span, .fs-tag-cinder span { font-size: .7rem; }
-  .fs-tag-cinder b { font-size: 1.7rem; }
+  .fs-tag-verdea, .fs-tag-some { justify-items: start; }
+  .fs-tag-verdea em, .fs-tag-some em { font-size: 1.9rem; }
+  .fs-tag-some { top: 134px; }
+  .fs-tag-verdea span { font-size: .7rem; }
   /* phones: the cards sit in the space between the tagline (--top) and the dots/caption at the bottom,
      sized so two rows of two always fit there, so they can never slide up under the tagline */
   .fs-media { --top: 198px; place-items: start center; padding-top: var(--top);
     --cw: min(calc((100vw - 2 * var(--gut) - var(--g)) / 2), calc((100svh - var(--top) - 124px - var(--g)) / 2 * .773)); }
-  .fs-cinder .fs-media { --top: 212px; }
+  .fs-some .fs-media { --top: 218px; }
   .fs-cards { flex-wrap: wrap; justify-content: center; width: calc(2 * var(--cw) + var(--g)); margin-top: 0; }
   .fs-card:nth-child(even) { margin-top: 0; }
   .fs-meta { bottom: 64px; white-space: nowrap; font-size: 10px; }
