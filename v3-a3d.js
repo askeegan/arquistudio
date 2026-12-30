@@ -83,15 +83,16 @@ async function start() {
     geo = mergeGeometries([caps, sides]);
   }
   geo.center();
-  // glass in the brand lime: light passes through (and bends the grid behind it), tinted green,
-  // with a glossy clear coat and a faint lime glow so it still reads as the brand colour on dark grey
+  // clear glass in the brand lime: nearly all the light passes through (and bends the grid and photos behind
+  // it), tinted green. No glossy coat and only a soft studio reflection, so there are no hard white highlights
   const LIME = new THREE.Color(0xd9ff65);
   const mat = new THREE.MeshPhysicalMaterial({
-    color: LIME, metalness: 0, roughness: 0.04,
-    transmission: 0.82, thickness: 1.0, ior: 1.52, attenuationColor: LIME, attenuationDistance: 2.5,
-    clearcoat: 1, clearcoatRoughness: 0.02, specularIntensity: 1, envMapIntensity: 2.2,
-    iridescence: 0.25, iridescenceIOR: 1.3,
-    emissive: LIME, emissiveIntensity: 0.18
+    color: touch ? 0xd9efb4 : 0xf1ffd0, metalness: 0, roughness: 0.06,
+    // computers: both sides, so the far edges show through the glass; phones draw one side (an extra pass is too heavy), tinted to match
+    side: touch ? THREE.FrontSide : THREE.DoubleSide,
+    transmission: 1, thickness: 1.5, ior: 1.5, attenuationColor: LIME, attenuationDistance: touch ? 1.8 : 4.2,
+    clearcoat: 0, specularIntensity: 0.7, envMapIntensity: touch ? 1.1 : 0.8,
+    emissive: LIME, emissiveIntensity: touch ? 0.02 : 0.1
   });
 
   // one copy, placed by screen position (fractions of the hero) and size (fraction of its height)
