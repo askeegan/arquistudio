@@ -2,6 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <!-- Security: only the places listed here can run scripts, load files or receive data on this page.
+       A new outside service must be added to this list, or the browser blocks it. Each 'sha256-...' matches one
+       script written in this page: if you change that script, even by a space, its code here must be updated too. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hQo8Ui1m5Q8W81DDrkEE0/P95EGoj4IDlrQiyTrzLAo=' 'sha256-ErkHxpvOiQoombz+I9Bo/x6Psi6zBH81BreGxgkK2GQ=' 'sha256-NUbdue+BRR7ragwGG1OQ3t2EejgEysTBDE7tO/w7QJk=' https://tracker.metricool.com/resources/be.js https://cdn.jsdelivr.net/npm/three@0.160.0/ https://cdn.jsdelivr.net/npm/lenis@1.1.14/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://tracker.metricool.com; connect-src 'self' https://tracker.metricool.com https://script.google.com https://script.googleusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ARQUI STUDIO — We arquitect brands</title>
   <meta name="description" content="ARQUI is a branding, growth &amp; intelligence agency: brand identity, websites, AI systems and growth. Based in Bali, working worldwide.">
