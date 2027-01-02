@@ -765,7 +765,7 @@
   }
   // ---------- pointer: dot + trailing ring + quiet label (computers only) ----------
   // The dot sits right on the mouse; the thin ring glides after it and stretches a little in the
-  // direction of travel, like something with weight. Over anything clickable a small mono word appears
+  // direction of travel, like something with weight. Over anything clickable a small word appears
   // (the dot and ring keep their size). Easing is time-based, so it feels the same on 60 and 120 Hz screens.
   // All parts are white with "difference" blending: black on white sections, white on black ones.
   // Text fields keep the normal text cursor. Phones, tablets and reduced motion keep the normal pointer.

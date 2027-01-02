@@ -1,7 +1,7 @@
 // =======================================================================
 // ARQUI STUDIO — v3 hero: a 3D version of the logo's "a" (three.js)
 // The "a" outline (assets/3d/a-shape.json, traced from the logo PNG) is extruded into a rounded,
-// bevelled solid in glossy ARQUI green, lit by a studio environment, floating in the dark hero.
+// bevelled solid in thick clear ARQUI lime glass, in soft even light, floating in the dark hero.
 // One copy in the middle, above the statement words. It turns slowly and leans towards the pointer.
 // Behind it, a light-grey tunnel of fine grid lines with ink streaks and photos set into random squares;
 // you dive into it on scroll.
@@ -9,7 +9,6 @@
 // If WebGL or the module can't load, the hero shows a flat fallback image instead (class "no-3d").
 // =======================================================================
 import * as THREE from 'three';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { mergeVertices, mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
 import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
@@ -31,9 +30,9 @@ async function start() {
     // flat quad reaches the canvas, so the canvas itself needs no antialiasing
     renderer = new THREE.WebGLRenderer({ canvas, antialias: !motionOn || touch, alpha: true, powerPreference: 'high-performance' });
   } catch (e) { fail(); return; }
-  // capped at 1.5: on retina screens 2× means 4× the pixels for the glass, the off-screen image and the
-  // water, which is what made scrolling stutter; at 1.5 it looks the same and costs about half
-  renderer.setPixelRatio(Math.min(1.25, window.devicePixelRatio || 1));   // 1.25 everywhere: the glass already renders the scene twice a frame
+  // sharpness: full retina on computers, a little less on phones, and never more than about 3.6 million pixels
+  // in total, so very large screens stay smooth too (set again in layout() when the window changes size)
+  const sharpness = (w, h) => Math.min(touch ? 1.75 : 2, window.devicePixelRatio || 1, Math.max(1, Math.sqrt(3.6e6 / (w * h))));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   // no tone mapping: the brand lime and the hero grey come out exactly as specified (#D9FF65, #1C1C1C)
   renderer.toneMapping = THREE.NoToneMapping;
@@ -42,10 +41,9 @@ async function start() {
   // an opaque background in the hero's light grey (same as the CSS), so the glass "a" has something to refract
   const HERO_GREY = 0xe9e9e6;
   scene.background = new THREE.Color(HERO_GREY);
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  const key = new THREE.DirectionalLight(0xffffff, 1.1); key.position.set(-3, 5, 6); scene.add(key);
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xbdb8ad, 0.5));
+  // the same grey as a real object: the glass only sees objects, not the scene background (it would see white)
+  const back = new THREE.Mesh(new THREE.SphereGeometry(70, 16, 8), new THREE.MeshBasicMaterial({ color: HERO_GREY, side: THREE.BackSide, fog: false, depthWrite: false }));
+  back.renderOrder = -10; back.frustumCulled = false; scene.add(back);
 
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
   camera.position.set(0, 0, 12);
@@ -54,7 +52,9 @@ async function start() {
   const data = await (await fetch('assets/3d/a-shape.json')).json();
   const toPts = (arr) => arr.map(([x, y]) => new THREE.Vector2(x, y));
   const shape = new THREE.Shape(toPts(data.outer));
-  data.holes.forEach((h) => shape.holes.push(new THREE.Path(toPts(h))));
+  // the hole has to run the opposite way round to the outline, or its inner walls come out inside out (invisible)
+  const cw = THREE.ShapeUtils.isClockWise(toPts(data.outer));
+  data.holes.forEach((h) => { const p = toPts(h); if (THREE.ShapeUtils.isClockWise(p) === cw) p.reverse(); shape.holes.push(new THREE.Path(p)); });
   // (the bevel is kept narrower than the thinnest notch of the letter, so it can't fold over itself)
   let geo = new THREE.ExtrudeGeometry(shape, {
     depth: 0.42, steps: 1, curveSegments: 4,
@@ -83,24 +83,62 @@ async function start() {
     geo = mergeGeometries([caps, sides]);
   }
   geo.center();
-  // clear glass in the brand lime: nearly all the light passes through (and bends the grid and photos behind
-  // it), tinted green. No glossy coat and only a soft studio reflection, so there are no hard white highlights
+  // Thick glass in the brand lime, in two layers that share the same shape:
+  // 1. "walls": the back and inner sides. They tint whatever is behind them, deeper where a wall is seen at an angle.
+  // 2. "mat": the front surface. It bends and tints a picture of what is behind it (the walls and the grid, not the
+  //    photos: they turn muddy through green), then adds the lime inside the glass, darker edges and a soft light.
+  // The picture (behindRT) is small, which is what leaves room to draw the "a" itself at a sharp resolution.
   const LIME = new THREE.Color(0xd9ff65);
-  const mat = new THREE.MeshPhysicalMaterial({
-    color: touch ? 0xd9efb4 : 0xf1ffd0, metalness: 0, roughness: 0.06,
-    // computers: both sides, so the far edges show through the glass; phones draw one side (an extra pass is too heavy), tinted to match
-    side: touch ? THREE.FrontSide : THREE.DoubleSide,
-    transmission: 1, thickness: 1.5, ior: 1.5, attenuationColor: LIME, attenuationDistance: touch ? 1.8 : 4.2,
-    clearcoat: 0, specularIntensity: 0.7, envMapIntensity: touch ? 1.1 : 0.8,
-    emissive: LIME, emissiveIntensity: touch ? 0.02 : 0.1
+  const walls = new THREE.ShaderMaterial({
+    side: THREE.BackSide, transparent: false, blending: THREE.MultiplyBlending, depthWrite: false, fog: false,
+    uniforms: { uFlat: { value: new THREE.Color(0.90, 0.97, 0.55) }, uEdge: { value: new THREE.Color(0.14, 0.42, 0) } },
+    vertexShader: 'varying vec3 n, v; void main(){ vec4 p = modelViewMatrix * vec4(position, 1.); n = normalMatrix * normal; v = -p.xyz; gl_Position = projectionMatrix * p; }',
+    fragmentShader: `uniform vec3 uFlat, uEdge; varying vec3 n, v;
+      void main(){ float away = 1. - abs(dot(normalize(n), normalize(v))); gl_FragColor = vec4(mix(uFlat, uEdge, smoothstep(.1, .95, away)), 1.); }`
   });
+  const mat = new THREE.ShaderMaterial({
+    fog: false,
+    uniforms: {
+      uBehind: { value: null }, uLime: { value: LIME }, uTint: { value: new THREE.Color(0xeaff88) }, uRim: { value: new THREE.Color(0.22, 0.54, 0.02) },
+      uBody: { value: 0 },   // 0 = clear glass, 1 = solid lime
+      uLine: { value: 0.5 }     // strength of the light along the edges
+    },
+    vertexShader: `varying vec3 wp, n; varying float scale;
+      void main(){ vec4 w = modelMatrix * vec4(position, 1.); wp = w.xyz; n = mat3(modelMatrix) * normal; scale = length(modelMatrix[0].xyz); gl_Position = projectionMatrix * viewMatrix * w; }`,
+    fragmentShader: `uniform sampler2D uBehind; uniform vec3 uLime, uTint, uRim; uniform float uBody, uLine; uniform mat4 projectionMatrix;
+      varying vec3 wp, n; varying float scale;
+      void main() {
+        vec3 gn = normalize(n), v = normalize(cameraPosition - wp);
+        float facing = abs(dot(gn, v)), away = 1. - facing;
+        vec4 q = projectionMatrix * viewMatrix * vec4(wp + refract(-v, gn, 1. / 1.45) * .9 * scale, 1.);       // where the bent ray comes out
+        vec3 c = texture2D(uBehind, q.xy / q.w * .5 + .5).rgb * uTint + uLime * .15;
+        vec3 d = reflect(-v, gn);
+        c += mix(.25, 1.25, smoothstep(-.7, 1., d.y - d.x * .25)) * .8 * mix(.024, .7, pow(away, 5.));          // reflects a plain soft sky, no lamps
+        c = mix(c, uLime, uBody);
+        c *= mix(vec3(1.), uRim, smoothstep(.15, 1., away));                                                    // thicker glass at the edges
+        float up = (viewMatrix * vec4(gn, 0.)).y;
+        c += vec3(.72, 1., .30) * uLine * smoothstep(.10, .30, away) * (1. - smoothstep(.30, .62, away)) * smoothstep(.0, .6, up);
+        gl_FragColor = vec4(c, 1.);
+        #include <colorspace_fragment>
+      }`
+  });
+  let behindRT = null;
+  function makeBehind() {
+    if (behindRT) behindRT.dispose();
+    const k = 0.75;   // small is enough: it is only ever seen through the glass
+    behindRT = new THREE.WebGLRenderTarget(Math.round(W * k), Math.round(H * k), { type: THREE.HalfFloatType, samples: 2 });
+    mat.uniforms.uBehind.value = behindRT.texture;
+  }
+  function renderBehind() {
+    mat.visible = false; walls.visible = true; gallery.visible = false; dotMat.visible = false;
+    renderer.setRenderTarget(behindRT); renderer.clear(); renderer.render(scene, camera);
+    mat.visible = true; walls.visible = false; gallery.visible = true; dotMat.visible = true;
+  }
 
   // one copy, placed by screen position (fractions of the hero) and size (fraction of its height)
   const pieces = [
     { sx: 0.5, sy: 0.4, size: 0.46, spin: 0.16, tilt: [0.18, -0.35, 0.06], phase: 0 }        // centre, above the words
-  ].map((p) => { const m = new THREE.Mesh(geo, mat); scene.add(m); return Object.assign(p, { mesh: m }); });
-
-  mat.fog = false;   // the fog is for the tunnel only
+  ].map((p) => { const m = new THREE.Mesh(geo, mat), w = new THREE.Mesh(geo, walls); w.renderOrder = 10; m.add(w); scene.add(m); return Object.assign(p, { mesh: m }); });
 
   // ---------- the tunnel: a grey line grid running far into the screen ----------
   // Built at unit size (walls at x = ±1, y = ±1) from just behind the camera into the distance, then
@@ -236,7 +274,7 @@ async function start() {
   function layout() {
     W = canvas.clientWidth; H = canvas.clientHeight;
     phone = W < 760;
-    renderer.setSize(W, H, false);
+    renderer.setPixelRatio(sharpness(W, H)); renderer.setSize(W, H, false);
     camera.aspect = W / H; camera.updateProjectionMatrix();
     const vh = 2 * Math.tan(THREE.MathUtils.degToRad(15)) * 12, vw = vh * camera.aspect;   // at rest: 30° lens, 12 units away
     pieces.forEach((p, i) => {
@@ -253,7 +291,8 @@ async function start() {
     const dpr = renderer.getPixelRatio();
     lineMat.resolution.set(W * dpr, H * dpr); lineMat.linewidth = 1 * dpr;
     streakMat.resolution.set(W * dpr, H * dpr); streakMat.linewidth = 1.6 * dpr;
-    dotMat.size = 1.8 * dpr;
+    dotMat.size = 2.25;   // three.js scales it by the pixel ratio itself
+    makeBehind();
   }
   layout();
   window.addEventListener('resize', layout);
@@ -313,7 +352,7 @@ async function start() {
   function makeTargets() {
     const dpr = renderer.getPixelRatio();
     if (sceneRT) { sceneRT.dispose(); simA.dispose(); simB.dispose(); }
-    sceneRT = new THREE.WebGLRenderTarget(Math.round(W * dpr), Math.round(H * dpr), { type: THREE.HalfFloatType, samples: 2 });
+    sceneRT = new THREE.WebGLRenderTarget(Math.round(W * dpr), Math.round(H * dpr), { type: THREE.HalfFloatType, samples: 4 });
     const sw = Math.max(64, Math.round(W / 4)), sh = Math.max(64, Math.round(H / 4));
     const opts = { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false };
     simA = new THREE.WebGLRenderTarget(sw, sh, opts); simB = new THREE.WebGLRenderTarget(sw, sh, opts);
@@ -383,6 +422,7 @@ async function start() {
     moveStreaks(dt * (1 + e * 2));
     tunnel.rotation.set(lean.y * 0.04, lean.x * 0.06, 0);
     gallery.rotation.copy(tunnel.rotation);
+    renderBehind();
     if (!water) { renderer.setRenderTarget(null); renderer.render(scene, camera); return; }
     renderer.setClearColor(0x000000, 0);
     renderer.setRenderTarget(sceneRT); renderer.clear(); renderer.render(scene, camera);

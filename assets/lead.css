@@ -1,9 +1,9 @@
 /* ARQUI free resources (/prompts, /ai-workflow): built from the v3 site system (v3.css).
    White and black sections, lime as the only accent, pastel highlights with serif letters,
-   Open Sauce Sans Medium headings, Hanken Grotesk body, Space Mono labels, outline pills. */
+   Open Sauce Sans Medium headings, Hanken Grotesk body and labels, outline pills. */
 @font-face { font-family: 'Open Sauce Sans'; src: url('fonts/open-sauce-sans-500.woff2') format('woff2'), url('fonts/open-sauce-sans-500.woff') format('woff'); font-weight: 500; font-display: swap; }
 :root { --white:#FFFFFF; --black:#000000; --lime:#D9FF65;
-  --head:'Open Sauce Sans','Hanken Grotesk',system-ui,sans-serif; --serif:'Baskervville','Baskerville',Georgia,serif; --body:'Hanken Grotesk',system-ui,sans-serif; --mono:'Space Mono',ui-monospace,monospace;
+  --head:'Open Sauce Sans','Hanken Grotesk',system-ui,sans-serif; --serif:'Baskervville','Baskerville',Georgia,serif; --body:'Hanken Grotesk',system-ui,sans-serif;
   --gut: clamp(16px, 2.4vw, 36px); --ease: cubic-bezier(0.22, 1, 0.36, 1); }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -11,7 +11,8 @@ body { margin: 0; background: var(--black); color: var(--white); font: 300 15px/
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 h1, h2, h3, p, ol, ul { margin: 0; }
-.mono { font: 400 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+/* small labels: the class is still called .mono, but the font is the body font (Hanken Grotesk) */
+.mono { font: 400 14px/1.4 var(--body); text-transform: none; letter-spacing: 0; }
 .sf { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: 0; }
 .hl { color: var(--black); padding: 0 .06em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .hl-blue { background: #D7EAFF; } .hl-yellow { background: #FFF2B3; } .hl-pink { background: #FFD9E6; } .hl-orange { background: #FFDDBF; }
@@ -49,7 +50,7 @@ h1, h2, h3, p, ol, ul { margin: 0; }
 .row-n { opacity: .55; padding-top: .55em; }
 .row-name { font: 500 clamp(1.6rem, 3.4vw, 3rem)/.95 var(--head); letter-spacing: -.045em; text-transform: uppercase; }
 .row-copy { margin-top: 12px; max-width: 62ch; font-size: 15px; color: rgba(255, 255, 255, .72); }
-.prompt { margin-top: 14px; max-width: 62ch; font: 400 13px/1.7 var(--mono); color: var(--white); }
+.prompt { margin-top: 14px; max-width: 62ch; font: 400 15px/1.7 var(--body); color: var(--white); }
 .row .pill { margin-top: 16px; }
 
 /* how-to, white */
@@ -67,7 +68,7 @@ h1, h2, h3, p, ol, ul { margin: 0; }
 .ft-line { margin-top: 14px; max-width: 16ch; font: 500 clamp(2.2rem, 6.4vw, 6rem)/.88 var(--head); letter-spacing: -.055em; text-transform: uppercase; }
 .ft-copy { margin-top: 22px; max-width: 40ch; font-size: 15px; color: rgba(255, 255, 255, .72); }
 .ft-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 26px; }
-.ft-legal { display: flex; justify-content: space-between; margin-top: clamp(70px, 8vw, 110px); padding: 16px 0; border-top: 1px solid rgba(255, 255, 255, .2); font: 400 10px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.ft-legal { display: flex; justify-content: space-between; margin-top: clamp(70px, 8vw, 110px); padding: 16px 0; border-top: 1px solid rgba(255, 255, 255, .2); font: 400 13px/1.25 var(--body); letter-spacing: 0; }
 .ft-legal a { margin-right: 18px; }
 .ft-legal a:hover { color: var(--lime); }
 .ft-giant { padding: 8px 0 var(--gut); }
