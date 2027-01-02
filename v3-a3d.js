@@ -30,9 +30,11 @@ async function start() {
     // flat quad reaches the canvas, so the canvas itself needs no antialiasing
     renderer = new THREE.WebGLRenderer({ canvas, antialias: !motionOn || touch, alpha: true, powerPreference: 'high-performance' });
   } catch (e) { fail(); return; }
-  // sharpness: full retina on computers, a little less on phones, and never more than about 3.6 million pixels
-  // in total, so very large screens stay smooth too (set again in layout() when the window changes size)
-  const sharpness = (w, h) => Math.min(touch ? 1.75 : 2, window.devicePixelRatio || 1, Math.max(1, Math.sqrt(3.6e6 / (w * h))));
+  // sharpness: full retina on computers, 2.5 on phones (their screens are 3, anything much lower looks pixelated),
+  // and never more than about 3.6 million pixels in total, so very large screens stay smooth too.
+  // Set in layout(); a phone that can't keep up is lowered once, to 2 (see draw()).
+  let maxRatio = touch ? 2.5 : 2;
+  const sharpness = (w, h) => Math.min(maxRatio, window.devicePixelRatio || 1, Math.max(1, Math.sqrt(3.6e6 / (w * h))));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   // no tone mapping: the brand lime and the hero grey come out exactly as specified (#D9FF65, #1C1C1C)
   renderer.toneMapping = THREE.NoToneMapping;
@@ -125,12 +127,21 @@ async function start() {
   let behindRT = null;
   function makeBehind() {
     if (behindRT) behindRT.dispose();
-    const k = 0.75;   // small is enough: it is only ever seen through the glass
+    const k = touch ? 1.75 : 1;
     behindRT = new THREE.WebGLRenderTarget(Math.round(W * k), Math.round(H * k), { type: THREE.HalfFloatType, samples: 2 });
     mat.uniforms.uBehind.value = behindRT.texture;
   }
   function renderBehind() {
     mat.visible = false; walls.visible = true; gallery.visible = false; dotMat.visible = false;
+    // only the part of the picture around the "a" is drawn, the rest is never looked at
+    const p = pieces[0].mesh, w = behindRT.width, h = behindRT.height, near = camera.position.z - p.position.z;
+    if (near > p.scale.x * 2) {
+      const f = h / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * near), rad = p.scale.x * 1.75 * f * near / (near - p.scale.x);
+      const x = w / 2 + p.position.x * f - rad, y = h / 2 + p.position.y * f - rad;
+      const x0 = Math.max(0, Math.floor(x)), y0 = Math.max(0, Math.floor(y));
+      behindRT.scissor.set(x0, y0, Math.max(1, Math.min(w, Math.ceil(x + 2 * rad)) - x0), Math.max(1, Math.min(h, Math.ceil(y + 2 * rad)) - y0));
+    } else behindRT.scissor.set(0, 0, w, h);
+    behindRT.scissorTest = true;
     renderer.setRenderTarget(behindRT); renderer.clear(); renderer.render(scene, camera);
     mat.visible = true; walls.visible = false; gallery.visible = true; dotMat.visible = true;
   }
@@ -270,11 +281,13 @@ async function start() {
     });
   }
 
-  let W = 0, H = 0, phone = false;
+  let W = 0, H = 0, phone = false, ratio = 0;
   function layout() {
-    W = canvas.clientWidth; H = canvas.clientHeight;
+    const w = canvas.clientWidth, h = canvas.clientHeight, q = sharpness(w, h);
+    if (w === W && h === H && q === ratio) return;   // phones fire "resize" whenever the address bar moves
+    W = w; H = h; ratio = q;
     phone = W < 760;
-    renderer.setPixelRatio(sharpness(W, H)); renderer.setSize(W, H, false);
+    renderer.setPixelRatio(ratio); renderer.setSize(W, H, false);
     camera.aspect = W / H; camera.updateProjectionMatrix();
     const vh = 2 * Math.tan(THREE.MathUtils.degToRad(15)) * 12, vw = vh * camera.aspect;   // at rest: 30° lens, 12 units away
     pieces.forEach((p, i) => {
@@ -443,10 +456,16 @@ async function start() {
   // showing its last frame, which is what peeks out darkened around the later sections.
   const cover = hero.nextElementSibling;
   const visible = () => !document.hidden && (!cover || cover.getBoundingClientRect().top > 0);
-  let running = false, raf = 0;
+  let running = false, raf = 0, checked = 0, late = 0, lastT = 0;
   // with smooth scrolling on, draw from its frame (after it has moved the page) so the 3D never lags a frame behind
   const draw = (t) => {
-    if (!visible()) { running = false; return; }
+    if (!visible()) { running = false; lastT = 0; return; }
+    // phones only: if more than half of the first 120 frames come late, draw a little less sharp from then on
+    if (touch && checked < 120) {
+      if (lastT) { checked++; if (t - lastT > 24) late++; }
+      lastT = t;
+      if (checked === 120 && late > 60) { maxRatio = 2; layout(); }
+    }
     render(t); raf = requestAnimationFrame(loop);
   };
   const loop = (t) => {
